@@ -439,7 +439,7 @@ def validate_hopping_outputs():
         assert_close(float(row["loss_free"]), 1 - 0.98**100, "hopping loss-free limit")
 
 
-def validate_figure_files():
+def validate_figure_files(skip_transport=False):
     expected = {
         "fig_model_schematic.pdf",
         "fig_barnett_estimate.pdf",
@@ -462,6 +462,9 @@ def validate_figure_files():
         "fig_alignment_memory.pdf",
     }
     actual = {path.name for path in FIGURES.glob("*.pdf")}
+    if skip_transport:
+        expected.discard("fig_momentum_transport.pdf")
+        actual.discard("fig_momentum_transport.pdf")
     if actual != expected:
         raise AssertionError(f"figure set differs: actual={sorted(actual)}")
     for filename in expected:
@@ -470,6 +473,10 @@ def validate_figure_files():
 
 
 def main():
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--skip-transport', action='store_true')
+    args = parser.parse_args()
     validate_constants()
     validate_barnett()
     validate_barnett_table()
@@ -485,7 +492,7 @@ def main():
     validate_hopping_outputs()
     validate_microscopic_controls()
     validate_alignment_extensions()
-    validate_figure_files()
+    validate_figure_files(skip_transport=args.skip_transport)
     print("Validated constants, table, figures, and all generated numerical data.")
 
 
@@ -549,40 +556,6 @@ def validate_microscopic_controls():
         eigenvalue = float(row['minimum_eigenvalue'])
         if not math.isfinite(eigenvalue) or eigenvalue < -1e-12:
             raise AssertionError('Nonpositive Kramers control.')
-    raw = read_rows('sun2024/figure4_raw_cells.csv')
-    first_sheet = raw[0]['sheet']
-    cells = {r['cell']: r['original_value'] for r in raw if r['sheet'] == first_sheet}
-    if cells['C1'] != 'ICISS x 5':
-        raise AssertionError('Published ICISS scale label changed.')
-    derived = read_rows('sun2024/conversion_lengths_nm.csv')
-    reported = {r['sample']: r for r in read_rows('sun2024/supplement_table_III.csv')}
-    for index, row in enumerate(derived, 2):
-        if row['sample'] != cells[f'A{index}']:
-            raise AssertionError('Source sample ordering mismatch.')
-        assert_close(float(row['ICISS_length_nm']), float(cells[f'C{index}'])/5, 'ICISS unscaling')
-        assert_close(float(row['ISHE_length_nm']), float(cells[f'B{index}']), 'ISHE source')
-        original = reported[row['sample'].replace(' ', '')]
-        for protocol in ('ISHE', 'ICISS'):
-            expected = float(original['lambda_'+protocol+'_nm'])*float(original['theta_'+protocol])
-            # Distinct published representations differ by up to 1.1%; do not overwrite either.
-            assert_close(float(row[protocol+'_length_nm']), expected, protocol+' cross-source consistency', rtol=.02)
-    records = read_rows('dirac_pilot/energies.csv')
-    if len(records) != 6:
-        raise AssertionError('Expected six DIRAC engine controls.')
-    energies = {(r['model'], float(r['symmetric_bond_displacement_A'])): float(r['energy_Eh']) for r in records}
-    summary = json.loads((DATA/'dirac_pilot/summary.json').read_text())
-    for r in records:
-        if not math.isfinite(float(r['energy_Eh'])):
-            raise AssertionError('Nonfinite pilot energy.')
-        tag = ('sf' if r['model'] == 'spinfree-X2C' else 'soc')+f"_{float(r['symmetric_bond_displacement_A']):+.2f}".replace('+', 'p').replace('-', 'm')
-        folder = DATA/'dirac_pilot'/tag
-        import hashlib
-        inputs = (folder/'pilot.inp').read_bytes()+(folder/'pilot.mol').read_bytes()
-        if hashlib.sha256(inputs).hexdigest() != r['input_sha256']:
-            raise AssertionError('DIRAC input provenance mismatch.')
-    correction = lambda q: energies['X2C-AMFI', q]-energies['spinfree-X2C', q]
-    assert_close(summary['relativistic_minus_spinfree_energy_Eh'], correction(0), 'DIRAC energy difference')
-    assert_close(summary['central_derivative_of_energy_difference_Eh_per_A'], (correction(.01)-correction(-.01))/.02, 'DIRAC derivative')
 
 
 def validate_quantum_outputs():

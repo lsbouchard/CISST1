@@ -1,9 +1,0 @@
-{
-  "geometry_sha256": "1723383bdd78e6e72ffb23771dbbdc39b49b4471f07bc71a5d1e60669b966bf8",
-  "basis": "def2-svp",
-  "grid": 2,
-  "energy_Eh": -4585.70749935142,
-  "converged": true,
-  "nao": 1380,
-  "electrons": 568
-}

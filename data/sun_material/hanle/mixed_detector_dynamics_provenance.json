@@ -1,9 +1,0 @@
-{
-  "status": "Conditional prediction from fitted Hanle parameters, not an independent microscopic T1 calculation.",
-  "initial": "zero-field steady prescribed injection at z=0, reflecting at z=d",
-  "after_removal": "zero-field reflecting at BOTH interfaces; no backflow or residual source",
-  "formula": "density=exp(-t/tau); flux=(4D/d)/[ell*tanh(d/2ell)] sum_{n odd>0} exp[-(1/tau+D(n*pi/d)^2)t]/(1/tau+D(n*pi/d)^2)",
-  "fits_sha256": "c5c0f190fa3b12d625181c722cf198a170d1915a07a196ea54d1fb1fcfd9f897",
-  "script_sha256": "fa9f58dabc3b6648e4ed4be784f48347071c39880d34addd6c7283826a62a03c",
-  "convergence": "2048 vs 4096 odd modes agree at stored nonzero times to rtol=1e-9, atol=1e-12; t=0 exact"
-}

@@ -1,5 +1,0 @@
-sample,D_inferred_nm2_ps,hop_distance_nm,total_hop_rate_per_ps,rotation_angle_rad,weight_x,weight_y,weight_z,transverse_fit_ps,longitudinal_fit_ps,unital_error,predicted_polarization_unpolarized_injection,status
-S-A,0.24881145714285718,0.5,1.9904916571428575,0.05490981817061855,0.04761904761904767,0.04761904761904767,0.9047619047619048,350.0,3500.0,0.0,0.0,"constructive fitted control, not a forward Hanle fit or SCBA limit prediction"
-S-B,0.33379506249999996,0.5,2.6703604999999997,0.07474211280203344,0.041916167664670656,0.041916167664670656,0.9161676646706587,140.0,1600.0,0.0,0.0,"constructive fitted control, not a forward Hanle fit or SCBA limit prediction"
-R-C,0.7266840833333335,0.5,5.813472666666668,0.06298567233065967,0.036144578313252906,0.036144578313252906,0.927710843373494,90.0,1200.0,1.5700924586837752e-16,0.0,"constructive fitted control, not a forward Hanle fit or SCBA limit prediction"
-R-D,1.55127025,0.5,12.410162,0.05004229304590703,0.08045977011494254,0.08045977011494254,0.8390804597701149,70.0,400.0,0.0,0.0,"constructive fitted control, not a forward Hanle fit or SCBA limit prediction"

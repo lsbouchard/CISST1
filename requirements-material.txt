@@ -1,7 +1,0 @@
-# Optional fragment calculation; not needed for the original manuscript figures.
--r requirements.txt
-rdkit==2025.9.1
-h5py==3.16.0
-pyscf==2.14.0
-tblite==0.7.0
-geometric==1.1.1

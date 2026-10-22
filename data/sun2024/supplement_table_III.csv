@@ -1,5 +1,0 @@
-sample,ISHE_ps,ISHE_uncertainty_ps,ICISS_ns,ICISS_uncertainty_ns,lambda_ISHE_nm,lambda_ICISS_nm,theta_ISHE,theta_ICISS
-S-A,350,50,3.5,0.5,8.13,29.51,0.00232,-6.4e-05
-S-B,140,10,1.6,0.2,7.34,23.11,0.00294,-0.000232
-R-C,90,10,1.2,0.1,7.74,29.53,0.00252,0.0002
-R-D,70,10,0.4,0.1,11.37,24.91,0.0101,0.000762
