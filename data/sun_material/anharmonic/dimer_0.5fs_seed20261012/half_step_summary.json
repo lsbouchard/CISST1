@@ -1,0 +1,10 @@
+{
+  "duration_fs": 200.0,
+  "coarse_dt_fs": 0.5,
+  "fine_dt_fs": 0.25,
+  "coarse_energy_span_eV": 0.008903366330741846,
+  "fine_energy_span_eV": 0.0025906892988132313,
+  "initial_cold_restart_energy_difference_eV": 0.0,
+  "fine_energy_drift_eV": -0.0007748700572847156,
+  "scope": "Identical saved initial coordinates/velocities, NVE. Integration check, not a second equilibrated ensemble."
+}

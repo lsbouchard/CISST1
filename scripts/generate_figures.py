@@ -82,34 +82,56 @@ def sci_tex(value):
 
 
 def generate_model_schematic():
-    fig, ax = plt.subplots(figsize=(7.0, 2.7), constrained_layout=True)
+    fig, ax = plt.subplots(figsize=(7.1, 3.05))
+    fig.subplots_adjust(left=.015, right=.985, bottom=.025, top=.985)
     ax.set_axis_off()
-    boxes = [
-        (.02, .37, .17, .28, "Left spin reservoir\n" + r"$h_L,\ I_L$"),
-        (.31, .35, .38, .32, "Chiral layer: physical spin\n" + r"$s_\parallel(z)=C_v h(z)$" + "\n" + r"$D_s,\ \Gamma,\ \beta$"),
-        (.81, .37, .17, .28, "Right spin reservoir\n" + r"$h_R,\ I_R$"),
-        (.37, .02, .26, .16, "Bath: angular-momentum sink"),
-        (.30, .83, .40, .15, "Charge port: voltage drive or passive load R"),
-    ]
-    for x, y, w, h, label in boxes:
-        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.006",
-                                   linewidth=.9, facecolor="white", edgecolor="#333333"))
-        ax.text(x+w/2, y+h/2, label, ha="center", va="center", fontsize=8)
-    arrows = [
-        ((.19, .51), (.31, .51), "<->"),
-        ((.69, .51), (.81, .51), "<->"),
-        ((.50, .35), (.50, .18), "->"),
-        ((.38, .83), (.38, .67), "<->"),
-        ((.62, .83), (.62, .67), "<->"),
-    ]
-    for start, end, style in arrows:
+    ink, spin, charge, bath = "#253438", "#137d81", "#685391", "#9a6828"
+
+    def block(x, y, width, height, face, edge):
+        ax.add_patch(FancyBboxPatch((x, y), width, height,
+                     boxstyle="round,pad=0.012,rounding_size=0.035",
+                     linewidth=1.1, facecolor=face, edgecolor=edge, zorder=2))
+
+    def label(x, y, text, color=ink, size=9, weight="normal"):
+        ax.text(x, y, text, ha="center", va="center", color=color,
+                fontsize=size, fontweight=weight, zorder=4)
+
+    def arrow(start, end, color, style="-|>"):
         ax.add_patch(FancyArrowPatch(start, end, arrowstyle=style,
-                                    mutation_scale=11, linewidth=1., color="#007c78"))
-    ax.text(.25, .60, r"$\kappa_L$", ha="center")
-    ax.text(.75, .60, r"$\kappa_R$", ha="center")
-    ax.text(.51, .265, r"$\Gamma C_vh$", va="center", ha="left")
-    ax.text(.50, .75, r"$V,\ j_c$", ha="center", va="center")
-    ax.set(xlim=(0, 1), ylim=(0, 1))
+                     mutation_scale=12, linewidth=1.5, color=color,
+                     shrinkA=2, shrinkB=2, zorder=3))
+
+    block(2.65, 1.45, 4.7, 1.30, "#eef7f6", spin)
+    label(5., 2.45, "CHIRAL LAYER", spin, 10, "bold")
+    label(5., 2.04, r"$s_\parallel(z)=C_v h(z)$", size=12)
+    label(5., 1.67, r"$D_s\quad\Gamma\quad\beta$", color=spin, size=10)
+
+    for x, side in [(.12, "L"), (8.38, "R")]:
+        block(x, 1.55, 1.5, 1.1, "#f3f5f6", "#a4afb3")
+        label(x+.75, 2.35, "LEFT" if side == "L" else "RIGHT", size=8, weight="bold")
+        label(x+.75, 2.12, "SPIN RESERVOIR", size=6.8)
+        label(x+.75, 1.80, rf"$h_{side}$", color=spin, size=11)
+    arrow((1.65, 2.1), (2.62, 2.1), spin)
+    arrow((8.35, 2.1), (7.38, 2.1), spin)
+    label(2.13, 2.42, r"$\kappa_L$", spin, 10)
+    label(7.87, 2.42, r"$\kappa_R$", spin, 10)
+    label(2.13, 1.81, r"$I_L$", spin, 10)
+    label(7.87, 1.81, r"$I_R$", spin, 10)
+
+    block(2.9, 3.45, 4.2, .66, "#f5f2f9", charge)
+    label(5., 3.91, "ELECTRICAL PORT", charge, 8, "bold")
+    label(5., 3.63, r"Voltage drive / passive load $R$", size=8.5)
+    for x in (3.55, 6.45):
+        arrow((x, 3.43), (x, 2.77), charge, "<->")
+    label(5., 3.10, r"$V,\ j_c$", charge, 11)
+
+    block(3.15, .10, 3.7, .60, "#fcf6ec", bath)
+    label(5., .50, "RELAXATION BATH", bath, 8, "bold")
+    label(5., .24, "Angular-momentum sink", size=8)
+    arrow((5., 1.43), (5., .72), bath)
+    ax.text(5.20, 1.07, r"$\Gamma C_vh$", va="center", ha="left",
+            color=bath, fontsize=10)
+    ax.set(xlim=(0, 10), ylim=(0, 4.20))
     save_pdf(fig, "fig_model_schematic.pdf")
 
 

@@ -1,0 +1,12 @@
+{
+  "neutral_at_neutral_Eh": -104.36618088704134,
+  "cation_at_neutral_Eh": -103.9476104389468,
+  "cation_at_cation_Eh": -103.95001777867652,
+  "neutral_at_cation_Eh": -104.36362527189264,
+  "hole_relaxation_eV": 0.06550705121094097,
+  "neutral_distortion_eV": 0.0695418309071884,
+  "inner_sphere_hole_reorganization_eV": 0.13504888211812938,
+  "max_cation_gradient_Eh_bohr": 8.850017308986135e-07,
+  "scope": "Single capped repeat, gas-phase GFN2-xTB, charge +1 and uhf=1, standard method without added spin-polarization correction; 300 K electronic occupations.",
+  "caveats": "No environment reorganization, transfer integral, rate, mobility or T1 is determined. Cation Hessian not evaluated; optimized point has not been checked for all unstable directions."
+}

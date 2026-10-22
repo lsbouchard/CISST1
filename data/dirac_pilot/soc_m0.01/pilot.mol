@@ -1,0 +1,12 @@
+INTGRL
+Achiral H2S engine pilot
+Chosen geometry, coordinates in bohr
+C   2
+       16.    1
+S      0.0 0.0 0.0
+LARGE BASIS cc-pVDZ
+        1.    2
+H1 1.804023337556 0.0 1.739085212322
+H2 -1.804023337556 0.0 1.739085212322
+LARGE BASIS cc-pVDZ
+FINISH

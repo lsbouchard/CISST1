@@ -1,0 +1,17 @@
+GENERATED SCAN INVENTORY
+
+Current cases: 38; converged: 38; numerical-screen passes: 36.
+The scan is not an exhaustive parameter-space maximum.
+
+All numerically screened cases:
+Largest |P_net| = 0.02872683 percent: compact_stress_dc.
+Self-energy/hopping = 0.603862; spectral error = 3.23432e-05.
+
+Subset with self-energy/hopping < 0.1:
+Largest |P_net| = 0.0014337238 percent: dilute_-1.0_dc.
+Self-energy/hopping = 0.0593927; spectral error = 0.000781929.
+
+Numerically rejected: compact_contact0.3_dc, polymer_geometry_contact0.3_dc
+Failed or timed out: none
+
+The original manuscript solver source fingerprints are unchanged.

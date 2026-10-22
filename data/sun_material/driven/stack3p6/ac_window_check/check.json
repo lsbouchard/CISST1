@@ -1,0 +1,64 @@
+{
+  "rows": [
+    {
+      "probe_energy_eV": 0.002,
+      "angular_frequency_ps_inverse": 3.0385348976190207,
+      "susceptibility_real_per_eV": 2.612877217645015,
+      "susceptibility_imag_per_eV": 0.15102905680526482,
+      "continuity_norm": 2.887449945395618e-06,
+      "iterations": 64,
+      "residual": 9.195428823250514e-12,
+      "phonon_charge_response_abs": 6.400458221988034e-14,
+      "spacing_eV": 0.002,
+      "tail_eV": 2.0,
+      "phase_time_ps": 0.019022924288981804,
+      "spectral_weight_error": 0.003379425138360797
+    },
+    {
+      "probe_energy_eV": 0.004,
+      "angular_frequency_ps_inverse": 6.0770697952380415,
+      "susceptibility_real_per_eV": 2.584502840047456,
+      "susceptibility_imag_per_eV": 0.29820748609407516,
+      "continuity_norm": 5.775166293843244e-06,
+      "iterations": 66,
+      "residual": 8.45156938308114e-12,
+      "phonon_charge_response_abs": 2.542485355023485e-13,
+      "spacing_eV": 0.002,
+      "tail_eV": 2.0,
+      "phase_time_ps": 0.0189866044871052,
+      "spectral_weight_error": 0.003379425138360797
+    },
+    {
+      "probe_energy_eV": 0.001,
+      "angular_frequency_ps_inverse": 1.5192674488095104,
+      "susceptibility_real_per_eV": 2.6190428637890086,
+      "susceptibility_imag_per_eV": 0.07570755652696742,
+      "continuity_norm": 1.4440645558138796e-06,
+      "iterations": 64,
+      "residual": 9.841100157531171e-12,
+      "phonon_charge_response_abs": 4.388061841028075e-15,
+      "spacing_eV": 0.001,
+      "tail_eV": 2.0,
+      "phase_time_ps": 0.01902665267377933,
+      "spectral_weight_error": 0.003372737394271539
+    },
+    {
+      "probe_energy_eV": 0.002,
+      "angular_frequency_ps_inverse": 3.0385348976190207,
+      "susceptibility_real_per_eV": 2.6118316090204288,
+      "susceptibility_imag_per_eV": 0.15092568919553576,
+      "continuity_norm": 2.8882680567404043e-06,
+      "iterations": 64,
+      "residual": 9.83238939824904e-12,
+      "phonon_charge_response_abs": 1.7430781108074297e-14,
+      "spacing_eV": 0.001,
+      "tail_eV": 2.0,
+      "phase_time_ps": 0.019017514918572356,
+      "spectral_weight_error": 0.003372737394271539
+    }
+  ],
+  "operator_sha256": "91c7f7e6671789add14858f1a4a27a7c828813a96a1d55e50d29282fdb1deed8",
+  "producer_sha256": "542712346d9534aea89ce4d2249c9a7b9aee028bbc68fb2bdf62829ac70f00b7",
+  "solver_sha256": "459a0afc17ab7ed63eee9d2b268877e16aefdf4d22590be3c84bad17c90eef09",
+  "limitation": "Contacted response with fixed phonon occupations during the probe; not intrinsic T1."
+}

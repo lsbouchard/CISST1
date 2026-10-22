@@ -1,0 +1,26 @@
+{
+  "records": [
+    {
+      "label": "slide_x_minus",
+      "axis": 0,
+      "displacement_angstrom": -0.02
+    },
+    {
+      "label": "slide_x_plus",
+      "axis": 0,
+      "displacement_angstrom": 0.02
+    },
+    {
+      "label": "slide_y_minus",
+      "axis": 1,
+      "displacement_angstrom": -0.02
+    },
+    {
+      "label": "slide_y_plus",
+      "axis": 1,
+      "displacement_angstrom": 0.02
+    }
+  ],
+  "definition": "Translate every atom of fragment 1 along x or y of the stored stack frame; fragment 0 and the 3.6 A plane spacing are fixed.",
+  "limitation": "Derivatives at the previously generated stack, not optimized film coordinates or a normal-mode assignment."
+}

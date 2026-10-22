@@ -1,5 +1,250 @@
 # Change log
 
+## GitHub synchronization - 2026-10-22
+
+- Published the verified October 17 code/data release, including finite-memory
+  alignment, the 15-point two-grid contact sweep, and all subsequent figure fixes.
+- Clarified the scope of the material pilot and updated stale README test counts.
+- Kept generated figures/tables and working caches outside version control;
+  the source generators and packaged input/output data remain reproducible.
+
+## Contact-symmetry plot clarification - 2026-10-17
+
+- Removed the duplicate legend from Figure 14(b), leaving the exact-zero
+  symmetric-contact curve unobstructed. Panel (a)'s color key serves both.
+- Clarified that the nearly flat ratio cancels the largely shared frequency
+  roll-off; the panel diagnoses contact asymmetry, not another relaxation time.
+- Changed the panel title to describe contact-asymmetry contrast. No model
+  parameters or response data were changed to exaggerate the variation.
+
+## Resolved contact dependence - 2026-10-17
+
+- Replaced Figure 9(d)'s three contact settings with 15 independently solved
+  settings from 0.70 to 1.40 in steps of 0.05, each on medium and fine grids.
+- Recomputed the three original anchor settings as consistency checks.
+- Added a shaded medium/fine numerical-grid range, not a statistical confidence
+  interval; its physical width is preserved even when below the line width.
+- Added contact_sweep.py, plot_momentum_contacts.py, generated CSV/provenance,
+  and make contact-sweep. The archived solver and original benchmark sources
+  remain unchanged so their recorded provenance is preserved.
+
+## Figure presentation - 2026-10-17
+
+- Moved Figure 3(c)'s legend below the upper curve, at the right.
+- Expressed Figure 4(b) in percent, removing the exponent/title collision.
+- Put Figure 5's near-sonic shading below all curves and calculated a continuous
+  collective reference, with its own generated CSV. The spatial-bath exclusion
+  remains explicit rather than interpolating across an unevaluated interval.
+- Redesigned Figure 13 with distinct electrical, spin and relaxation pathways,
+  inward-positive spin-current arrows, and clearer typographic hierarchy.
+- Retained the existing certified numerical-bound band. Deterministic curves
+  without estimated input uncertainty or sampling variance are not given
+  invented statistical bands.
+
+## Alignment budget and resolved bath memory - 2026-10-17
+
+- Derived the qubit polarizing source from the imaginary antisymmetric part of
+  a positive Kossakowski matrix and bounded it by directional relaxation.
+- Added a collinear relaxation budget separating aligning and unbiased rates.
+- Solved a finite-memory resonant spin-phonon model and independent active-exit
+  resolvent; retained the narrow-band thermal approximation explicitly.
+- Verified the vacuum analytic solution, quadratic onset, oscillator cutoff,
+  complete positivity, and exact projected memory-resolvent identity.
+- Added the molecular pilot's negative convergence result to the manuscript,
+  instead of presenting it as a quantitative explanation of Sun's data.
+- Updated the literature comparison for the October 2026 Acharya and van
+  Schilfgaarde preprint, distinguishing equilibrium from linear response.
+
+## Driven multiorbital phonon dressing - 2026-10-11
+
+- Added molecular multiorbital Fock-SCBA with causal self-energy and kinetic
+  phonon occupations computed from the same electron-hole transitions.
+- Retained orbital coherence and picture-changed physical spin for generated
+  intrachain and interchain geometries; supplied small projected operators.
+- Added matched DC charge/spin response, occupation feedback and AC electronic
+  vertex corrections, with explicit contact and fixed-phonon limitations.
+- Added charge/energy balance, equilibrium detailed-balance, finite-difference
+  response, operator symmetry and spin-charge reciprocity tests. The complete
+  suite passes 159 tests.
+- Corrected the finite-window retarded Fock discretization using a symmetric
+  principal-value difference kernel; added independent bare-spin conservation
+  tests that detect errors hidden by a closed total stationary spin budget.
+- Retained the earlier discretizations as labelled numerical controls. Reported
+  the unconverged orbital-basis dependence of the small spin signal and the
+  persistence of the contacted phase response when SOC is removed.
+- Added independent interchain sliding electronic derivatives and a local
+  structural force/curvature diagnostic rather than assigning assumed modes.
+- Distinguished scalar phonon heating from directed vibrational angular momentum.
+- Added canonical electronic orbital-moment and physical-spin torque diagnostics,
+  explicitly separating both from mechanical rotation and phonon angular momentum.
+- Added full-AO overlap alignment for nested interchain force operators, retaining
+  raw matrices and reporting the removed zero-field symmetry noise.
+- Preserved original experimental data and manuscript. No bulk mobility,
+  intrinsic T1 or absolute experimental inverse-voltage prediction is claimed.
+
+## Anharmonic dynamics and intersite transport - 2026-10-11
+
+- Added direct GFN2 dimer dynamics and an identical-initial-state NVE timestep
+  check, without a harmonic force approximation or a production thermostat.
+- Added a conditional inter-repeat torsional potential, refined near its
+  minimum, and independent periodic-grid/plane-wave quantum-rotor checks.
+- Constructed explicitly labelled slipped interchain pairs at public spacing
+  constraints, keeping this distinct from the covalent intrachain dimer.
+- Added scalar/SOC transfer projections, physical-spin picture change and an
+  energy-dependent, norm-corrected Feshbach projection check.
+- Separated equal-rank from population-threshold localization, tested the
+  full occupied space and varied the population cutoff instead of forcing
+  identical ranks on the two molecular sites.
+- Derived charge diffusion and spin decay from the same transfer operator,
+  distinguishing exact rate ratios from unvalidated absolute Marcus rates.
+- Corrected the interpretation of uniform spin-mode decay: static 1D links
+  support a conserved spin helix, so sqrt(D*tau) is not an attenuation length.
+- Added an elastic multiorbital contact-sensitivity control retaining coherence,
+  without claiming that it supplies a phonon self-energy or microscopic T1.
+- Added numerical tests, source data, operator definitions and a results report.
+  No experimental source values or manuscript claims were overwritten.
+
+## Projection, polymer modes and thermal validity - 2026-10-11
+
+- Extended relativistic fragment finite differences to +/-0.25, +/-0.125 and
+  +/-0.0625 degrees; preserved the original producer and caches.
+- Tested static SOC projection through all 690 scalar orbitals and explicitly
+  picture-changed physical Dirac spin, with independent integral checks.
+- Generated connected 1/2/4-repeat PII-2T oligomers with provenance and stable
+  MMFF local minima; implemented projected Hessians and timestep-tested dynamics.
+- Rejected quantitative MMFF vibrational matching after a public carbonyl
+  Raman benchmark; added stationary GFN2-xTB structures and Hessian refinement.
+- Added a geomeTRIC internal-coordinate geometry cross-check and isolated the
+  native force worker to avoid conflicting OpenMP runtimes.
+- Calculated charge-state reorganization, 198 scalar hole-mode couplings,
+  quantum displacement correlations, and a conditional hopping kernel.
+- Checked charge-mode derivatives against energy differences and tested the
+  harmonic expansion at thermal amplitudes. The soft Cartesian modes fail;
+  nominal harmonic hopping estimates are not accepted material predictions.
+- Added projection/downfolding and operator definitions, reproducible outputs
+  and tests. No material spin lifetime, polarization or agreement with Sun's
+  spin experiment is claimed. The manuscript and original source data remain
+  unchanged pending a validated spin-dependent transport calculation.
+
+## Polymer fragment and published Hanle source data - 2026-10-10
+
+- Added a labelled, generated E-isoindigo-bithiophene capped-repeat model and
+  five-point relativistic PBE calculation using the local PySCF installation.
+- Exported overlap-aligned scalar and one-electron SOC torsional derivatives
+  with displacement, Hermiticity and time-reversal diagnostics. These are not
+  quantized phonon vertices or a material-specific relaxation calculation.
+- Derived dimensioned electron-phonon vertices, including same-mode scalar/SOC
+  interference, active-space projection and physical-spin picture-change limits.
+- Added charge constraints from the published table without hiding conflicting
+  orientation labels or treating inferred carrier density as independent data.
+- Implemented the finite-film 3x3 Bloch-diffusion solution with Robin contacts;
+  fitted published Hanle cells under explicit thickness and detector scenarios.
+- Tested a shared-lifetime flux/density detector alternative without claiming
+  that a fitted amplitude derives the microscopic inverse-CISS mechanism.
+- Derived the corresponding pump-removal diffusion-mode expansion and exported
+  conditional flux/density transients with the same fitted lifetime.
+- Diagnosed a 28% scalar step sensitivity in full-AO transport; retained it as
+  an unconverged pilot. Added a separately defined moving spectral-active-space
+  derivative with approximately 0.06% scalar/SOC step changes and a projector test.
+- Tested 8/12/16/24-orbital windows and retained the remaining SOC sensitivity;
+  no converged material vertex or relaxation rate is claimed from the fragment.
+- Fixed restart log preservation and verified identical matrices on cache reuse.
+- Added fifteen independent tests and kept the manuscript sources unchanged.
+
+## Physical-scale feasibility study - 2026-10-10
+
+- Added room-temperature acoustic-bath scans in physical units, two geometry
+  scenarios, contact and coupling variations, and explicit numerical checks.
+- Added a thermal-balance-preserving FFT contraction backend. Quarantined an
+  exploratory off-grid interpolation scheme after an equilibrium-spin control
+  detected an artifact; the original manuscript solver remains unchanged.
+- Derived the dilute energy-secular limit of the same Kramers-resolved bath,
+  retained physical-spin projections, and tested lengths up to 64 nm.
+- Added matched-contact decay calculations, a completely positive fitted
+  hopping control, and conditional thermal length/relaxation constraints.
+- Kept conversion coefficients, transmitted polarization, bulk relaxation, and
+  contact-attached response distinct. No material-specific fit is asserted.
+
+## Finite-momentum transport and matched response - 2026-10-10
+
+- Computed finite-channel transport with reciprocal momentum-resolved thermal
+  SOC fluctuations and Fermi reservoirs, retaining all spatial/spin coherences.
+- Derived and solved the two-energy response vertex of the same self-consistent
+  Fock functional. Exported spin accumulation, drain-spin response, field-removal
+  dynamics and an integrated response time without inserting a fitted T1.
+- Specified the zero coherent phonon mean and omitted Hartree displacement in
+  both stationary and response equations. Kept the older Fock+Hartree benchmark
+  and its source data unchanged.
+- Added medium/fine dc and full frequency runs, finer-grid and cutoff/window
+  controls, a two-oscillator scattering reference, and 15 independent tests.
+- Checked elastic field-removal dynamics against direct unitary evolution in
+  a finite channel with long leads, independently of the frequency solver.
+- Derived and verified the regular weak-noise separation: spin output vanishes
+  quadratically while the contact-attached response time has a finite limit.
+- Added a full-width four-panel figure, finite-channel results in the main text,
+  and explicit operators/units/response derivations in Appendix P.
+- Removed the requested wording from the manuscript. Retained the distinction
+  between contact-attached spin decay and the active population alignment time.
+
+## Bath and field-transit audit - 2026-10-10
+
+- Derived the thermal field-transit bound, its unique sharp optimum, and its
+  small-budget asymptotics. Distinguished a pointwise bound from optimizing
+  speed with an unjustified constant experimental lifetime.
+- Derived wavevector-resolved sampled detailed balance and a spectral-support
+  criterion for preservation of the thermal alignment sign. Added an explicit
+  acoustic bath that can reverse the target and the finite-flight spin signal.
+- Added a calibrated polarization/lifetime/residence protocol for inferring
+  the sampled bath affinity, including domain and conditioning limitations.
+- Classified the acoustic sign-inversion threshold exactly, with an explicit
+  monotonicity argument and temperature/amplitude independence assumptions.
+- Added two figure generators, four CSVs, two parameter records, and 18 tests.
+  The new bath is synthetic; no material fit or parameter-free CISS magnitude
+  is claimed. All original experimental cells remain unchanged.
+- Added missing close prior work: Vittmann et al. (2023), Qin et al. (2025),
+  and the September 2026 Zhang et al. phonon-chirality preprint. Narrowed the
+  novelty statement to explicit alignment criteria and transport tests.
+- Fixed DIRAC pilot scratch/input collisions and stale-output exposure;
+  corrected its default output location and checked the installed executable.
+- Retained the distinctions between physical spin, orbital screw momentum,
+  mechanical rotation, Hanle-fit lifetimes, and dressed population relaxation.
+- Preserved REVTeX two-column format, author affiliations, GitHub data statement,
+  and separate minimal Overleaf and reproducible-code archives.
+
+## Microscopic feasibility and source audit - 2026-09-30
+
+- Added a single-Kramers-doublet incoherent hopping generator, six tests, and
+  200 reproducible finite-time controls. Spin-independent injection and escape
+  cannot polarize this reduction; doublet Pauli coordinates are not physical spin.
+- Preserved original Sun Figure 3 and 4 source cells and provenance. Removed
+  the plotted factor of five only in a separately labeled derived ICISS column.
+- Recorded the R-D 70 +/- 10 ps ISHE and 0.4 +/- 0.1 ns ICISS fitted times;
+  conversion coefficients are not transmitted spin-flux polarization.
+- Added a portable DIRAC finite-displacement engine pilot and a feasibility
+  report. This pilot is not a polymer spin-phonon calculation or a CISS fit.
+
+## Experimental constraints and event-resolved hopping - 2026-09-30
+
+- Promoted the verified Sun et al. main-text relaxation measurements into the
+  manuscript, distinguishing picosecond ISHE and nanosecond ICISS fit times
+  from the conditional dressed-state population relaxation time.
+- Added an exact directed hopping extension with explicit completely positive
+  trace-preserving spin maps, independent exponential waiting, and unbiased
+  waiting loss. Derived fixed-event exit polarization and the distinct Poisson
+  clock rate; identified when slowing transport leaves alignment unchanged or
+  reduces it. These are conditional predictions, not a microscopic hopping
+  mechanism or an experimental fit.
+- Added one two-panel figure, two generated CSVs, and eight operator and
+  numerical regression tests, integrated into `make validate` and CI.
+- Evaluated the helical Rashba noise projection exactly and distinguished
+  population transitions from dephasing and detector-weighted Hanle lifetimes.
+- Expanded the manuscript's experimental tests and retained the Hahn-inspired
+  angular-momentum and recoil derivations. Made the Barnett diagnostic figure
+  use the full column width.
+- Kept the self-contained TeX-plus-figures Overleaf delivery separate from the
+  lean reproducible code archive. Did not modify third-party data or claim
+  agreement with measured CISS magnitudes.
+
 ## Finite-junction transport benchmark - 2026-09-29
 
 - Added a finite static helical wire with spin-degenerate reservoirs and a

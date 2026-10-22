@@ -1,0 +1,63 @@
+{
+  "status": "engine and finite-displacement validation only; no polymer T1 or CISS prediction",
+  "basis": "uncontracted cc-pVDZ",
+  "radius_A": 1.336,
+  "angle_deg": 92.1,
+  "scf_error_vector_threshold": 1e-08,
+  "executable": "/Users/bouchard/Applications/DIRAC/install/share/dirac/dirac.x",
+  "executable_sha256": "b3d6b2674c80f08a0ed01100bf50e170b81341ce5964bfcc273d4a9d30b49763",
+  "samples": [
+    {
+      "model": "X2C-AMFI",
+      "symmetric_bond_displacement_A": -0.01,
+      "energy_Eh": -399.44393458934013,
+      "elapsed_s": 1.1072017920087092,
+      "input_sha256": "9b347e5362cf90c419c3801fa23582557d720cebd2c9cf99c57498ae5d59f35b",
+      "output_sha256": "2611c9c7ef8dc8ce75a6000f126b217e3f492134e5ecdd5ca606ebc3ccd9ffcd"
+    },
+    {
+      "model": "X2C-AMFI",
+      "symmetric_bond_displacement_A": 0.0,
+      "energy_Eh": -399.45207529327536,
+      "elapsed_s": 1.0129083750071004,
+      "input_sha256": "29e4766ff15581f3d669f8de5b2ab5958a623784c6359234cf630e063680c360",
+      "output_sha256": "dd79114942ca2ee452316c71e1a32220b16a75a8116758cdd40b996e39af460a"
+    },
+    {
+      "model": "X2C-AMFI",
+      "symmetric_bond_displacement_A": 0.01,
+      "energy_Eh": -399.4597827486947,
+      "elapsed_s": 1.0253128749900497,
+      "input_sha256": "52d655831a51e2af2cbb6c92a331c244727f9005cd7b47067205b519cd71dfc8",
+      "output_sha256": "b394203f3101ba0e71a6776c330808dd96e1cf9c1e485bde7a972ef7a018db32"
+    },
+    {
+      "model": "spinfree-X2C",
+      "symmetric_bond_displacement_A": -0.01,
+      "energy_Eh": -399.4435699779778,
+      "elapsed_s": 0.9283275419729762,
+      "input_sha256": "da49a68bceea8865fd5f2806f921ae7e6d93f4c0bede64e118df7b178ade6ad9",
+      "output_sha256": "917db54c961bff3f4506a6b41cf1fbbb09606c11eb4ca3d815eebbcc1693766e"
+    },
+    {
+      "model": "spinfree-X2C",
+      "symmetric_bond_displacement_A": 0.0,
+      "energy_Eh": -399.45171036974335,
+      "elapsed_s": 0.9450603749719448,
+      "input_sha256": "528bfe4ab1a980302a5241e6c012011ec1ba7fd5cf2df3fede5165a5700d3d38",
+      "output_sha256": "f78eea8bf71fdc2a6465de788c1bb38a4e5d7a385226aa275b9d0cb8250575ee"
+    },
+    {
+      "model": "spinfree-X2C",
+      "symmetric_bond_displacement_A": 0.01,
+      "energy_Eh": -399.4594174968536,
+      "elapsed_s": 0.9328689579851925,
+      "input_sha256": "5d38677752394e3c252a0e5d36f888960f9490d0589925609755a7eaf46a4866",
+      "output_sha256": "4edeb97aebfdb72e702bb7515cf3ebce3d674112971c746097dfd64cc1e5abcf"
+    }
+  ],
+  "relativistic_minus_spinfree_energy_Eh": -0.0003649235320040134,
+  "central_derivative_of_energy_difference_Eh_per_A": -3.202393941137416e-05,
+  "central_curvature_of_energy_difference_Eh_per_A2": -0.00016139438230311498,
+  "derivative_scope": "Total-energy control only, not a spin-phonon matrix element or relaxation rate."
+}

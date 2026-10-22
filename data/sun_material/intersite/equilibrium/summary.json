@@ -1,0 +1,67 @@
+{
+  "records": [
+    {
+      "window": 2,
+      "site0_population_on_repeat1": 0.20736817864388898,
+      "site1_population_on_repeat1": 0.9609805401597449,
+      "scalar_transfer_eV": 0.08187888767028993,
+      "soc_x_eV": -2.3979654415490458e-05,
+      "soc_y_eV": -3.02072820559938e-05,
+      "soc_z_eV": -3.4529794471712404e-05,
+      "soc_norm_eV": 5.1766885374295185e-05,
+      "site_energy_difference_eV": -0.29046684959161784,
+      "repeat_center_distance_nm": 1.0515975730738805,
+      "quaternion_residual_eV": 8.475826490341848e-11,
+      "projector_orthogonality_error": 3.103937426154709e-14
+    },
+    {
+      "window": 4,
+      "site0_population_on_repeat1": 0.008527200641266603,
+      "site1_population_on_repeat1": 0.6167231159337355,
+      "scalar_transfer_eV": -0.2141758387419149,
+      "soc_x_eV": 2.6405146026981555e-05,
+      "soc_y_eV": 0.00011108959048119234,
+      "soc_z_eV": 0.00010348752182662584,
+      "soc_norm_eV": 0.00015410319926530272,
+      "site_energy_difference_eV": 0.03862422192139725,
+      "repeat_center_distance_nm": 1.0515975730738805,
+      "quaternion_residual_eV": 5.450345940381796e-11,
+      "projector_orthogonality_error": 4.8071702035020344e-14
+    },
+    {
+      "window": 8,
+      "site0_population_on_repeat1": 0.019368750261751708,
+      "site1_population_on_repeat1": 0.9866693563688886,
+      "scalar_transfer_eV": -0.08721067747000467,
+      "soc_x_eV": -2.1993408678797476e-05,
+      "soc_y_eV": 9.934821587208641e-06,
+      "soc_z_eV": 4.7562464301620544e-05,
+      "soc_norm_eV": 5.333477960698066e-05,
+      "site_energy_difference_eV": -0.11539310862409824,
+      "repeat_center_distance_nm": 1.0515975730738805,
+      "quaternion_residual_eV": 5.52101355331843e-11,
+      "projector_orthogonality_error": 1.3882447277269034e-14
+    },
+    {
+      "window": 16,
+      "site0_population_on_repeat1": 0.004193178070576088,
+      "site1_population_on_repeat1": 0.9667857611571844,
+      "scalar_transfer_eV": -0.09562965243272409,
+      "soc_x_eV": -1.691336457556196e-05,
+      "soc_y_eV": 1.4842698839739118e-05,
+      "soc_z_eV": 1.2856426232300806e-05,
+      "soc_norm_eV": 2.5916313502881916e-05,
+      "site_energy_difference_eV": -0.0031691538914371264,
+      "repeat_center_distance_nm": 1.0515975730738805,
+      "quaternion_residual_eV": 4.4307588242547376e-11,
+      "projector_orthogonality_error": 3.5313977441610254e-14
+    }
+  ],
+  "elapsed_s": 2146.627736290975,
+  "geometry": "/Users/bouchard/Documents/New project/ciss_barnett_work/codebase_stage/data/sun_material/oligomer_modes/gfn2/2_internal/optimized.sdf",
+  "geometry_sha256": "7295be8cfd81529dd464f4895cbd91559610ba08aa8da027af502ba760c51afe",
+  "method": "PBE density-fitted spin-free X2C scalar Fock plus contracted nuclear one-electron X2C SOC; positive-energy picture-changed Dirac spin",
+  "projection": "Two orthonormal real spatial orbitals, one highest-energy orbital from each half of a repeat-population localized occupied frontier window; four spin orbitals ordered all alpha then all beta.",
+  "limitations": "Not self-consistent spinor DFT, two-electron SOC, polaron states, a packed film, complete basis convergence or a validated hopping-rate approximation.",
+  "script_sha256": "16a9533c9b1fe0dce5f6bbfd9219dc72d2ab6b1405884b0886afc15b9e8cba81"
+}

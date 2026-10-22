@@ -1,0 +1,9 @@
+sample,protocol,tau_fit_ps,lambda_nm,D_nm2_per_ps,absorbing_length_for_escape_time_nm,mobility_implied_cm2_per_Vs,status
+S-A,ISHE,350.0,8.13,0.18884828571428577,25.54114827368502,0.07304977845983655,"D=lambda^2/tau is inferred by the published fit, not independent measurement"
+S-A,ICISS,3500.0,29.51,0.24881145714285718,92.7083992074348,0.09624456877545226,"D=lambda^2/tau is inferred by the published fit, not independent measurement"
+S-B,ISHE,140.0,7.34,0.38482571428571427,23.059290077349083,0.14885723250223418,"D=lambda^2/tau is inferred by the published fit, not independent measurement"
+S-B,ICISS,1600.0,23.11,0.33379506249999996,72.60220622446012,0.12911769505550638,"D=lambda^2/tau is inferred by the published fit, not independent measurement"
+R-C,ISHE,90.0,7.74,0.66564,24.315927138785,0.2574810480809532,"D=lambda^2/tau is inferred by the published fit, not independent measurement"
+R-C,ICISS,1200.0,29.53,0.7266840833333335,92.7712310605066,0.2810939537894559,"D=lambda^2/tau is inferred by the published fit, not independent measurement"
+R-D,ISHE,70.0,11.37,1.8468128571428568,35.71990847131595,0.7143791089275321,"D=lambda^2/tau is inferred by the published fit, not independent measurement"
+R-D,ICISS,400.0,24.91,1.55127025,78.25707300092175,0.6000581242515508,"D=lambda^2/tau is inferred by the published fit, not independent measurement"

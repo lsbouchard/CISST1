@@ -1,0 +1,125 @@
+{
+  "arguments": {
+    "tag": "stack3p6",
+    "orbitals": 8,
+    "spacing": 0.002,
+    "gamma": 0.03,
+    "mu": 0.1,
+    "bias": 0.05,
+    "spin_bias": 0.0,
+    "axis": 2,
+    "feedback": true,
+    "escape": 0.0,
+    "scale": 1.0,
+    "tail": 1.0,
+    "tolerance": 1e-12,
+    "occupation_tolerance": 1e-08,
+    "label": "mixing_check_8",
+    "retarded_form": "explicit",
+    "initial": "data/sun_material/driven/stack3p6/driven_8_d2_explicit/solution.npz",
+    "progress": true,
+    "occupation_mixing": 0.8
+  },
+  "operator_sha256": "91c7f7e6671789add14858f1a4a27a7c828813a96a1d55e50d29282fdb1deed8",
+  "solver_sha256": "fde84e0a675c794204ee7548c0930d73d5424deff2f256689a8ab69dd900e67c",
+  "runner_sha256": "3002bcee1ede038722ecddb169a9ee13f2a8f08a741b7d1bf155eae322a14757",
+  "bath": {
+    "source_sha256": "b8da8cf6173df58ca60dcb20b5cd84087860de7e2d35ec1ccc63f5488c792690",
+    "original_modes": 198,
+    "retained_modes": 174,
+    "binned_energies": 89,
+    "cutoff_eV": 0.025851999786435535,
+    "max_frequency_rounding_eV": 0.0009945237398390483,
+    "retained_single_site_reorganization_eV": 0.05490248545376325,
+    "all_mode_single_site_reorganization_eV": 0.061870704035123875,
+    "scale": 1.0,
+    "vertex_definition": "For each site and retained mode: g_h * Q_site (sign irrelevant for this site-independent Fock model). Q_site is the projected Lowdin population. Identical independent monomer baths on both repeats.",
+    "missing": "Actual multiorbital mode derivatives; interchain phonons; explicit SOC modulation; mode coherences; anharmonic soft modes. A diagonal hole-energy derivative is extended to a site-potential operator as a declared model assumption."
+  },
+  "initial_sha256": "7cc2d5c09d60d0ac8bac7a0ae434032ded376771dcf64254b09bde20173915e6",
+  "status": "converged",
+  "result": {
+    "particle_into_device_per_ps": [
+      0.4733504958562143,
+      -0.4733504958576092
+    ],
+    "lead_pauli_spin_into_device_per_ps": [
+      [
+        1.8264530432575648e-09,
+        -7.80382117022812e-09,
+        -5.324630269675016e-09
+      ],
+      [
+        3.3482704592063385e-08,
+        -4.719002643236504e-09,
+        -2.2564753402292264e-08
+      ]
+    ],
+    "energy_into_device_eV_ps": [
+      0.02617426631168476,
+      -0.026174266036279672
+    ],
+    "energy_to_phonons_eV_ps": 2.7545044903517654e-10,
+    "charge_balance_per_ps": -1.3948842081390467e-12,
+    "energy_balance_eV_ps": -4.536141104002433e-14,
+    "spectral_weight_error": 0.0060952018921901305,
+    "minimum_occupied_density_eigenvalue": 0.0009067465439054102,
+    "maximum_occupied_density_eigenvalue": 0.9871859836108966,
+    "electronic_iterations": 176,
+    "history": [
+      {
+        "outer": 0,
+        "electronic_iterations": 62,
+        "residual_eV": 7.588374373312945e-13,
+        "occupation_relative_change": 3.434863983719528e-07,
+        "phonon_balance_ps_inverse": 3.244052948492282e-08
+      },
+      {
+        "outer": 1,
+        "electronic_iterations": 33,
+        "residual_eV": 8.03301869467532e-13,
+        "occupation_relative_change": 1.0469219615480032e-07,
+        "phonon_balance_ps_inverse": 1.0072909853442447e-08
+      },
+      {
+        "outer": 2,
+        "electronic_iterations": 30,
+        "residual_eV": 7.963074644123935e-13,
+        "occupation_relative_change": 3.318516239689304e-08,
+        "phonon_balance_ps_inverse": 3.240239729307426e-09
+      },
+      {
+        "outer": 3,
+        "electronic_iterations": 27,
+        "residual_eV": 8.148481889236336e-13,
+        "occupation_relative_change": 1.0964093156896771e-08,
+        "phonon_balance_ps_inverse": 1.0829410007628937e-09
+      },
+      {
+        "outer": 4,
+        "electronic_iterations": 24,
+        "residual_eV": 8.781309013272676e-13,
+        "occupation_relative_change": 3.783626492188885e-09,
+        "phonon_balance_ps_inverse": 3.770392678625889e-10
+      }
+    ],
+    "occupation_max": 0.6051575785682538,
+    "phonon_net_balance_ps_inverse": 3.770392678625889e-10,
+    "occupations_unconstrained_by_electrons": 0,
+    "feedback": true,
+    "phonon_escape_ps_inverse": 0.0,
+    "physical_spin_2S_over_hbar": [
+      -6.949821509130625e-10,
+      3.7473078509279445e-10,
+      7.531078275108474e-10
+    ],
+    "outgoing_lead_polarization": [
+      -7.073554350333982e-08,
+      9.96936241650426e-09,
+      4.767028576025845e-08
+    ]
+  },
+  "energy_grid_points": 2436,
+  "elapsed_s": 51.166167540999595,
+  "limitations": "Finite generated molecule, assumed nonmagnetic wide-band contacts and chemical potential; independent high-frequency site-potential modes; fixed phonon frequencies and clamped coherent displacement. Fock-SCBA plus kinetic occupations, not a complete retarded phonon Dyson calculation, a packed film, intrinsic T1 or absolute Sun voltage."
+}

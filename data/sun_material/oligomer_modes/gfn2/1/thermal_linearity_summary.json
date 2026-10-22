@@ -1,0 +1,93 @@
+{
+  "scope": "Single-mode displacements along straight Cartesian normal coordinates; no relaxation of other coordinates. Deviations test the local harmonic expansion, not a full anharmonic free energy.",
+  "full_sigma_results": [
+    {
+      "mode": 0,
+      "frequency_cm1": 9.762002361891154,
+      "thermal_sigma_multiple": -1.0,
+      "harmonic_neutral_energy_eV": 0.012928360856555183,
+      "linear_hole_energy_change_eV": 0.0112325170650786,
+      "largest_atom_displacement_angstrom": 1.1359717067577169,
+      "actual_neutral_energy_change_eV": 0.7026845450409382,
+      "actual_hole_energy_change_eV": -0.06601763704111363,
+      "neutral_relative_harmonic_error": 53.35217602892403
+    },
+    {
+      "mode": 0,
+      "frequency_cm1": 9.762002361891154,
+      "thermal_sigma_multiple": 1.0,
+      "harmonic_neutral_energy_eV": 0.012928360856555183,
+      "linear_hole_energy_change_eV": -0.0112325170650786,
+      "largest_atom_displacement_angstrom": 1.1359717067577169,
+      "actual_neutral_energy_change_eV": 0.6991273031057972,
+      "actual_hole_energy_change_eV": -0.08765826222679607,
+      "neutral_relative_harmonic_error": 53.07702576242003
+    },
+    {
+      "mode": 1,
+      "frequency_cm1": 15.043848641216087,
+      "thermal_sigma_multiple": -1.0,
+      "harmonic_neutral_energy_eV": 0.012931606595896575,
+      "linear_hole_energy_change_eV": -0.0016816503489767896,
+      "largest_atom_displacement_angstrom": 1.356757530102677,
+      "actual_neutral_energy_change_eV": 0.5854325125524156,
+      "actual_hole_energy_change_eV": -0.0032407396320195403,
+      "neutral_relative_harmonic_error": 44.271444674027094
+    },
+    {
+      "mode": 1,
+      "frequency_cm1": 15.043848641216087,
+      "thermal_sigma_multiple": 1.0,
+      "harmonic_neutral_energy_eV": 0.012931606595896575,
+      "linear_hole_energy_change_eV": 0.0016816503489767896,
+      "largest_atom_displacement_angstrom": 1.356757530102677,
+      "actual_neutral_energy_change_eV": 0.5710653493065365,
+      "actual_hole_energy_change_eV": 0.0010065274623229925,
+      "neutral_relative_harmonic_error": 43.16043320462173
+    },
+    {
+      "mode": 2,
+      "frequency_cm1": 16.68481480122529,
+      "thermal_sigma_multiple": -1.0,
+      "harmonic_neutral_energy_eV": 0.01293289631365066,
+      "linear_hole_energy_change_eV": -0.005569604532699033,
+      "largest_atom_displacement_angstrom": 0.7698355957724946,
+      "actual_neutral_energy_change_eV": 0.059866472623525624,
+      "actual_hole_energy_change_eV": -0.012479149001137557,
+      "neutral_relative_harmonic_error": 3.629007391046398
+    },
+    {
+      "mode": 2,
+      "frequency_cm1": 16.68481480122529,
+      "thermal_sigma_multiple": 1.0,
+      "harmonic_neutral_energy_eV": 0.01293289631365066,
+      "linear_hole_energy_change_eV": 0.005569604532699033,
+      "largest_atom_displacement_angstrom": 0.7698355957724946,
+      "actual_neutral_energy_change_eV": 0.05898848684000768,
+      "actual_hole_energy_change_eV": -0.0014393632636711118,
+      "neutral_relative_harmonic_error": 3.561119598379938
+    },
+    {
+      "mode": 143,
+      "frequency_cm1": 1425.8046093903902,
+      "thermal_sigma_multiple": -1.0,
+      "harmonic_neutral_energy_eV": 0.04428918177593876,
+      "linear_hole_energy_change_eV": 0.04523839891356992,
+      "largest_atom_displacement_angstrom": 0.015024630051221531,
+      "actual_neutral_energy_change_eV": 0.044832942837729206,
+      "actual_hole_energy_change_eV": 0.04419128213385193,
+      "neutral_relative_harmonic_error": 0.012277514281960764
+    },
+    {
+      "mode": 143,
+      "frequency_cm1": 1425.8046093903902,
+      "thermal_sigma_multiple": 1.0,
+      "harmonic_neutral_energy_eV": 0.04428918177593876,
+      "linear_hole_energy_change_eV": -0.04523839891356992,
+      "largest_atom_displacement_angstrom": 0.015024630051221531,
+      "actual_neutral_energy_change_eV": 0.043832187191583216,
+      "actual_hole_energy_change_eV": -0.04603941077903073,
+      "neutral_relative_harmonic_error": -0.010318424636235194
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "approximation": "dilute Born-Markov, inter-orbital secular, exact intra-Kramers blocks; fixed thermal bath",
+  "not_claimed": "No finite-bias coherent correction, forward Hanle voltage, or material fit.",
+  "polarization": "All scalar injections and exits preserve p_a I_2/2, because each TR-even Kramers block is proportional to a unitary.",
+  "prepared_decay": "Canonical p_a times projected physical longitudinal spin; slow-sector autocorrelation, not total local-field susceptibility.",
+  "amplitude_fit": "Scales all phonon rates by eta^2. A small fitted rate/gap is needed for the secular approximation.",
+  "zero_modes": "Eigenvalues below the recorded threshold are unresolved or zero. Except for gap-isolated levels, this classification does not prove an exactly conserved mode.",
+  "source_sha256": "fcc6b6b0eb5e39773d78d6a8dfa5f5b53c54c166675608dfdd510af106cac114"
+}

@@ -155,7 +155,7 @@ def main():
     axes[1].axvline(1e13, color=".5", ls=":")
     axes[1].set(xlabel=r"Assumed step rate $R_{\rm hop}$ (s$^{-1}$)",
                 ylabel=r"Orbital action $I_h|\Omega|/\hbar$",
-                title=r"(b) Semiclassical consistency ($m_*=m_e$)")
+                title=r"(b) Orbital action ($m_*=m_e$)")
     fig.savefig(ROOT/"figures/fig_alignment_validity.pdf", metadata=METADATA)
     plt.close(fig)
     print(json.dumps(summary, indent=2))

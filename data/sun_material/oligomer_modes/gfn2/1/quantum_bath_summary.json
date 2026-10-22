@@ -1,0 +1,8 @@
+{
+  "temperature_K": 300,
+  "huang_rhys_sum": 3.4055042057641334,
+  "single_site_coherent_weight": 2.0156008480199054e-45,
+  "independent_identical_two_site_coherent_weight": 4.062646778538562e-90,
+  "model": "Thermal harmonic modes with diagonal hole-energy coupling. X is the canonical oscillator-displacement operator; C(t)=<X(t)X^dagger(0)>. Independent identical donor and acceptor modes give C(t)^2.",
+  "limitations": "Isolated repeat; no dissipative linewidth, intermolecular phonons, transfer integral, spin-dependent coupling or transport rate. A smooth broadened spectrum would require additional physical input."
+}

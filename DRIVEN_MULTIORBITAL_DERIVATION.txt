@@ -1,0 +1,216 @@
+Driven molecular multiorbital calculation: definitions and scope
+===============================================================
+
+Electronic subspace
+-------------------
+The geometries are generated, side-chain-truncated oligomers and a stacked
+pair. They do not assign the experimental film's absolute handedness,
+packing distribution or enantiomer-resolved structure. Consequently the
+computed polarization is not a quantitative upper bound for that film.
+
+Each calculation uses N scalar frontier orbitals and both spin components,
+so H and all electronic operators are 2N by 2N complex matrices. H is the
+PBE/def2-SVP spin-free X2C mean-field Hamiltonian with nuclear one-electron
+spin-orbit terms, projected into this subspace. H is Hermitian and obeys
+time reversal at zero magnetic field. The two complementary positive
+operators Q_a are projected Lowdin repeat populations, Q_1+Q_2=I. They
+are generally not idempotent projectors. Physical spin is the three
+picture-changed operators 2S_i/hbar, not assumed identical to Pauli spin.
+
+The reservoirs have broadening Gamma_a=gamma Q_a (eV). Their spin splitting
+zeta is defined by mu_up/down=mu +/- zeta/2. Bare Pauli spin defines the
+ideal spin-conserving lead channels; material spin uses the physical
+operators above. These reservoir assumptions are not measured contacts.
+
+Vibrational closure
+-------------------
+The diagonal monomer hole-energy derivative g_nu (eV) is extended to a
+matrix vertex g_nu Q_a. This is an explicit modeling assumption, not an
+ab initio determination of all multiorbital electron-phonon matrix
+elements. Independent copies of the monomer bath couple to the two sites.
+Modes with hbar omega >= k_B*300 K are retained; soft modes require an
+anharmonic treatment. Their omission is not a claim that they are
+unimportant for spin transport. Frequencies are rounded to the uniform
+electronic grid, with Bose populations evaluated at those same energies.
+
+With G^n=-iG^< and G^p=iG^>, both in eV^-1, the Fock in-scattering is
+
+ Sigma^in(E) = sum_(a,nu) g_nu^2 Q_a
+  [(n_a,nu+1)G^n(E+epsilon_nu)+n_a,nu G^n(E-epsilon_nu)]Q_a.
+
+The out-scattering replaces G^n by G^p and interchanges the two energy
+shifts. Sigma^r is the causal principal-value transform of
+Sigma^in+Sigma^out minus i(Sigma^in+Sigma^out)/2. Dyson and Keldysh
+equations are iterated together. Off-diagonal orbital and spin elements
+are retained. Static SOC therefore permits spin mixing even without
+explicit nuclear modulation of the SOC operator.
+
+The explicit-retarded variant evaluates the equivalent continuum expression
+
+ Sigma^r(E) = sum_(a,nu) g_nu^2 Q_a
+  [(n_a,nu+1)G^r(E-epsilon_nu)+n_a,nu G^r(E+epsilon_nu)]Q_a
+  + PV[C](E) - i C(E)/2,
+ C(E) = sum_(a,nu) g_nu^2 Q_a[G^n(E+epsilon_nu)-G^n(E-epsilon_nu)]Q_a.
+
+Here PV[A](E)=P integral dE' A(E')/[2 pi (E-E')]. For one mode,
+D^>(w)=-2 pi i[(n+1)delta(w-epsilon)+n delta(w+epsilon)] and
+D^r(w)=1/(w-epsilon+i0)-1/(w+epsilon+i0), both in eV^-1.
+The expression follows by inserting these in the energy convolution
+i g^2 Q integral dw [G^r(E-w)D^>(w)+G^<(E-w)D^r(w)] Q/(2 pi),
+with G^<=iG^n. It retains the real part of G^r directly
+instead of reconstructing it from the spectral function on a finite
+energy interval. The two forms agree in the continuum, but their grid
+errors differ. The release preserves both as numerical controls. DC and
+AC vertices differentiate whichever retarded form is selected, including
+the G^r/G^a variations and the occupation derivative of its shifted terms.
+The scalar-vertex bare-spin Ward residual is checked independently of the
+stationary total spin balance; the latter can close even when the former
+has a discretization error.
+
+For the corrected discrete PV term, define f(x)=x log|x| with f(0)=0
+and k(j)=[f(j+1)-2f(j)+f(j-1)]/(2 pi), where j is an integer grid lag.
+The kernel k(j+o)-k(j-o) is even for integer phonon offset o. Applying
+this kernel directly, without truncating an intermediate shifted G^n,
+preserves the exchange symmetry of the double energy sum. Its spin-torque
+terms cancel by interchanging the two energy indices and using trace
+cyclicity when [Q_a,sigma_i]=0. The Ward diagnostic uses the rectangular
+sum consistent with the convolution; the separate trapezoidal diagnostic
+retains endpoint-weight errors rather than concealing them.
+
+Phonon occupations obey
+
+ dn/dt = (n+1)A - nB - kappa(n-n_B),
+
+where A and B are electron-hole emission and absorption integrals from
+the same dressed electronic Green functions, in ps^-1. The steady
+solution is n=(A+kappa*n_B)/(B-A+kappa), provided the denominator is
+positive. The driven runs use kappa=0; no relaxation time is fitted.
+This is kinetic occupation feedback with fixed vibrational frequencies,
+not a full retarded phonon Dyson calculation. The mean displacement is
+clamped; static Hartree displacement and geometry relaxation are absent.
+
+Currents and response
+--------------------
+Particle current into the device is
+
+ J_a = integral dE Tr[Sigma_a^in G^p-Sigma_a^out G^n]/(2 pi hbar).
+
+It has units ps^-1 with hbar in eV ps. The corresponding energy current
+inserts E. A lead Pauli-current component inserts sigma_i; physical
+angular momentum carried by that ideal lead component is hbar/2 times
+the Pauli current. Charge current requires the electron-charge sign.
+The reported polarization is the outgoing Pauli current divided by the
+outgoing particle current, a dimensionless fraction.
+
+DC response differentiates both the electronic self-energy and, when
+enabled, the steady occupation equation. At zero field the implemented
+spin-force convention gives 2*dJ_L/dzeta_L+dJ_L^spin/d(mu_L-mu_R)=0.
+The factor two follows from the spin-conjugate force zeta/2. Tests check
+this relation and compare the derivative against nonlinear solutions.
+
+The normalized open-circuit electrochemical response is
+ d(mu_L-mu_R)/dzeta_L = -G_charge,spin/G_charge,charge.
+It is not Sun's measured voltage. An absolute comparison additionally
+requires the spin-pumping source, contact and film geometry, conversion
+to sheet current, and the device resistance and excitation-area factor.
+There is also a geometry difference: Sun's spin-pumping source enters at
+the film interface and diffuses through its thickness, while the voltage
+is measured laterally. A spin-biased terminal on this two-terminal pair
+does not implement that injection/detection geometry. A spatial network
+with the appropriate source and voltage terminals is needed before the
+normalized pair coefficient can be interpreted as an experimental voltage.
+
+The AC calculation differentiates the same Fock electronic functional
+at two energies, with a probe delta H=-h_probe*(2S_z/hbar)/2. Its phonon
+occupations remain fixed during the AC probe. It predicts a contacted
+pair susceptibility, not the fully coupled electronic-phonon response.
+Here Omega=hbar*omega is the probe energy in eV, omega is angular frequency,
+and chi is the response of the dimensionless physical spin 2S_z/hbar to
+h_probe (eV), so chi has units eV^-1. The phase ratio
+hbar*Im(chi)/(Omega*Re(chi)) has units ps and need not be a single T1.
+
+Likewise L^2*G_N/C is only a formal diffusion coefficient under the
+additional uniform-diffusive-wire assumption. A pair calculation cannot
+establish that assumption, a bulk mobility, or a film transport network.
+Here L is the repeat-center separation in nm, G_N is the derivative of
+particle current with respect to chemical-potential drop (ps^-1 eV^-1),
+and C is the derivative of device particle number with respect to a common
+reservoir chemical potential (eV^-1). Electrical conductance in siemens
+cannot be substituted directly for G_N in this expression.
+
+Heating and angular momentum are different observables
+-----------------------------------------------------
+For real mass-normalized displacement vectors e_a,nu and canonical
+coordinates Q_nu,P_nu, u_a=sum_nu e_a,nu Q_nu/sqrt(m_a).
+The quadratic vibrational angular momentum about equilibrium is
+
+ L_i = sum_(nu,mu) Lambda_i,nu,mu Q_nu P_mu,
+ Lambda_i,nu,mu = sum_a (e_a,nu cross e_a,mu)_i.
+
+Lambda is antisymmetric in the mode indices, and its diagonal vanishes.
+This can be seen directly by interchanging the two vectors in the cross
+product. A state diagonal in independent real-mode occupation numbers
+has zero off-diagonal <Q_nu P_mu> and hence zero mean L from this term.
+The equilibrium-position contribution also vanishes when mean momenta
+are zero. Circular-mode imbalances require the corresponding coherence
+in a real-mode basis. Thus a larger scalar phonon occupation does not
+establish a directed angular-momentum bias or a Barnett polarization.
+Two independent interchain sliding force operators are calculated as
+an additional microscopic input, without assigning unverified phonon
+frequencies, damping, or a directed angular momentum to them.
+The limitation is the occupation-only closure, not a general prohibition
+on angular momentum generated by electron-phonon coupling. The present
+calculation does not establish a material-specific sampled-bath affinity,
+because its chiral packing and momentum-resolved coupling remain unspecified.
+Electronic helical motion does not require a nonzero mean phonon angular
+momentum. A thermal phonon bath can exchange energy and angular momentum
+with a directed electronic orbital distribution. The two mechanisms must
+not be conflated.
+
+Electronic orbital diagnostic
+----------------------------
+The additional orbital calculation evaluates L(O)=(r-O) cross p about
+the generated pair's heavy-atom centroid O. Three Hermitian 2N-by-2N
+matrices represent L/hbar in the same scalar frontier basis, with the
+identity in spin space. The sign is checked by L_z p_x=+i hbar p_y in an
+atomic p shell; origin translation is checked by L(O+d)=L(O)-d cross p.
+This is a leading nonrelativistic canonical orbital observable, not a
+relativistically picture-changed operator. Its driven expectation is an
+orbital moment about a specified origin and can include an extrinsic
+transport contribution; it does not alone establish closed-loop currents.
+It is not molecular mechanical rotation, a phonon
+population, or an angular velocity. No Barnett field is inferred merely
+by dividing this mean by a guessed molecular moment of inertia.
+
+Intersite force operators
+------------------------
+Let X_q=S_q^(-1/2) be the symmetric AO orthogonalizer at displacement q,
+and let W_q be the unitary polar factor of X_0^dagger S_0q X_q, where
+S_0q is the cross-geometry overlap. If V_N contains N reference frontier
+orbitals in the orthonormal AO frame, the transported coefficients are
+C_q=X_q W_q^dagger V_N. Their normalization follows by inserting
+X_q^dagger S_q X_q=I and W_q W_q^dagger=I into C_q^dagger S_q C_q.
+The matrices C_q^dagger H_q C_q are differenced at q=+/-0.02 Angstrom.
+All N windows are nested restrictions of one full-AO-aligned derivative.
+Each displacement gives four N-by-N Pauli components, or one Hermitian
+2N-by-2N operator K_q=partial H/partial q in eV/Angstrom; force is -K_q.
+Known zero-field time reversal is imposed, with raw derivatives and the
+removed numerical norm retained. No finite-displacement convergence is
+claimed from this single step size.
+
+For a stable physical normal mode, quantization would instead require
+g_nu=sum_(a,alpha) (partial H/partial R_a,alpha) e_a,alpha,nu
+sqrt(hbar/(2 M_a omega_nu)), an electronic matrix in energy units.
+The rigid-sliding derivatives alone do not determine that eigenvector,
+normalization or frequency. The free generated pair is nonstationary
+under these slides; its GFN2 curvature diagnostic cannot be substituted
+for a stable packed-film dynamical matrix.
+
+Method references
+-----------------
+Frederiksen et al., Phys. Rev. B 75, 205413 (2007),
+https://doi.org/10.1103/PhysRevB.75.205413
+Lee, Jean and Sanvito, Phys. Rev. B 79, 085120 (2009),
+https://doi.org/10.1103/PhysRevB.79.085120
+Honeychurch and Kosov, Phys. Rev. B 107, 035410 (2023),
+https://doi.org/10.1103/PhysRevB.107.035410

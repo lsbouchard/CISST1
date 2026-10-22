@@ -1,0 +1,167 @@
+{
+  "arguments": {
+    "tag": "stack3p6",
+    "orbitals": 8,
+    "spacing": 0.002,
+    "gamma": 0.03,
+    "mu": 0.1,
+    "tail": 1.0,
+    "feedback": true,
+    "retarded_form": "explicit",
+    "label": "response_8_d2_g30_explicit"
+  },
+  "bath": {
+    "source_sha256": "b8da8cf6173df58ca60dcb20b5cd84087860de7e2d35ec1ccc63f5488c792690",
+    "original_modes": 198,
+    "retained_modes": 174,
+    "binned_energies": 89,
+    "cutoff_eV": 0.025851999786435535,
+    "max_frequency_rounding_eV": 0.0009945237398390483,
+    "retained_single_site_reorganization_eV": 0.05490248545376325,
+    "all_mode_single_site_reorganization_eV": 0.061870704035123875,
+    "scale": 1.0,
+    "vertex_definition": "For each site and retained mode: g_h * Q_site (sign irrelevant for this site-independent Fock model). Q_site is the projected Lowdin population. Identical independent monomer baths on both repeats.",
+    "missing": "Actual multiorbital mode derivatives; interchain phonons; explicit SOC modulation; mode coherences; anharmonic soft modes. A diagonal hole-energy derivative is extended to a site-potential operator as a declared model assumption."
+  },
+  "operator_sha256": "91c7f7e6671789add14858f1a4a27a7c828813a96a1d55e50d29282fdb1deed8",
+  "solver_sha256": "192fe68c2dc90fb2059dd87f7b52201f2bbfb933868ec7cf6fc9684a8bc3d9cf",
+  "status": "converged",
+  "equilibrium": {
+    "particle_into_device_per_ps": [
+      3.567496498666677e-15,
+      1.8724418029128997e-16
+    ],
+    "lead_pauli_spin_into_device_per_ps": [
+      [
+        1.619999273243947e-19,
+        -1.416866813052983e-19,
+        -2.816206090876513e-17
+      ],
+      [
+        -8.905580123878754e-20,
+        6.192628381857161e-20,
+        5.979420533028446e-17
+      ]
+    ],
+    "energy_into_device_eV_ps": [
+      1.230930926848547e-16,
+      -6.63622321934612e-17
+    ],
+    "energy_to_phonons_eV_ps": 7.72173616761124e-17,
+    "charge_balance_per_ps": 3.7547406789579674e-15,
+    "energy_balance_eV_ps": -2.0486501184718903e-17,
+    "spectral_weight_error": 0.006089209266787897,
+    "minimum_occupied_density_eigenvalue": 0.000889650000796199,
+    "maximum_occupied_density_eigenvalue": 0.9871895357235104,
+    "electronic_iterations": 92,
+    "history": [
+      {
+        "outer": 0,
+        "electronic_iterations": 92,
+        "residual_eV": 8.673617379884035e-13,
+        "occupation_relative_change": 0.0,
+        "phonon_balance_ps_inverse": 6.765421556309548e-17
+      }
+    ],
+    "occupation_max": 0.5767384005391404,
+    "phonon_net_balance_ps_inverse": 6.765421556309548e-17,
+    "occupations_unconstrained_by_electrons": 0,
+    "feedback": false,
+    "phonon_escape_ps_inverse": 0.0
+  },
+  "inverse": [
+    {
+      "axis": 0,
+      "charge_response_per_ps_eV": -3.195633908810387e-08,
+      "direct_left_spin_response_per_ps_eV": 6.391267818517562e-08,
+      "onsager_residual_per_ps_eV": 8.9678819197161e-18,
+      "open_circuit_electrochemical_voltage_per_spin_splitting": 3.764834260625157e-09,
+      "spin_input_at_open_circuit_per_ps_eV": 4.2441114102513575,
+      "charge_balance_per_ps_eV": 4.333136008022282e-18,
+      "iterations": 115,
+      "vertex_residual": 9.825475173803546e-13,
+      "occupation_residual": 7.51233520919839e-18
+    },
+    {
+      "axis": 1,
+      "charge_response_per_ps_eV": 6.020440335933583e-08,
+      "direct_left_spin_response_per_ps_eV": -1.2040880672242168e-07,
+      "onsager_residual_per_ps_eV": -3.750026615731601e-18,
+      "open_circuit_electrochemical_voltage_per_spin_splitting": -7.092789940137435e-09,
+      "spin_input_at_open_circuit_per_ps_eV": 4.244125619347019,
+      "charge_balance_per_ps_eV": -1.5432410903381318e-18,
+      "iterations": 115,
+      "vertex_residual": 9.836576164962466e-13,
+      "occupation_residual": 2.7111539408140027e-18
+    },
+    {
+      "axis": 2,
+      "charge_response_per_ps_eV": 3.232289452805087e-08,
+      "direct_left_spin_response_per_ps_eV": -6.464578950795382e-08,
+      "onsager_residual_per_ps_eV": -4.518520815231911e-16,
+      "open_circuit_electrochemical_voltage_per_spin_splitting": -3.808018821751707e-09,
+      "spin_input_at_open_circuit_per_ps_eV": 4.244168657550867,
+      "charge_balance_per_ps_eV": 2.378456710368373e-15,
+      "iterations": 115,
+      "vertex_residual": 9.829914666148987e-13,
+      "occupation_residual": 1.0171683688516033e-15
+    }
+  ],
+  "spin_response": [
+    {
+      "probe_energy_eV": 0.0,
+      "angular_frequency_ps_inverse": 0.0,
+      "susceptibility_real_per_eV": 2.6119903234302555,
+      "susceptibility_imag_per_eV": -3.359855623405653e-15,
+      "continuity_norm": 7.667447987636064e-14,
+      "iterations": 78,
+      "residual": 8.160583338430007e-12,
+      "phonon_charge_response_abs": 5.4489498854077935e-17,
+      "phase_time_ps": null
+    },
+    {
+      "probe_energy_eV": 0.002,
+      "angular_frequency_ps_inverse": 3.0385348976190207,
+      "susceptibility_real_per_eV": 2.6023540257792104,
+      "susceptibility_imag_per_eV": 0.15113132139048177,
+      "continuity_norm": 1.0015772170017312e-05,
+      "iterations": 78,
+      "residual": 7.92708214835645e-12,
+      "phonon_charge_response_abs": 1.2394516909214969e-16,
+      "phase_time_ps": 0.019112780536896502
+    },
+    {
+      "probe_energy_eV": 0.004,
+      "angular_frequency_ps_inverse": 6.0770697952380415,
+      "susceptibility_real_per_eV": 2.5739416804259254,
+      "susceptibility_imag_per_eV": 0.29840364502005784,
+      "continuity_norm": 1.9998467733486536e-05,
+      "iterations": 78,
+      "residual": 7.447873799907307e-12,
+      "phonon_charge_response_abs": 9.647926302203526e-17,
+      "phase_time_ps": 0.01907704907644687
+    },
+    {
+      "probe_energy_eV": 0.008,
+      "angular_frequency_ps_inverse": 12.154139590476083,
+      "susceptibility_real_per_eV": 2.467725456412611,
+      "susceptibility_imag_per_eV": 0.5679983455900194,
+      "continuity_norm": 3.996328830687454e-05,
+      "iterations": 77,
+      "residual": 8.210232307762617e-12,
+      "phonon_charge_response_abs": 8.082612640167877e-17,
+      "phase_time_ps": 0.018937646679612025
+    }
+  ],
+  "particle_conductance_per_ps_eV": 8.488113121558097,
+  "conductance_S": 1.3599456510109185e-06,
+  "compressibility_per_eV": 5.255264024617832,
+  "conductance_over_compressibility_per_ps": 1.615163973074666,
+  "pair_center_distance_nm": 0.4920365840057018,
+  "formal_diffusion_if_uniform_diffusive_wire_nm2_ps": 0.39103119788137675,
+  "formal_mobility_if_uniform_diffusive_wire_cm2_Vs": 0.15125762073019575,
+  "mobility_is_material_prediction": false,
+  "inverse_voltage_is_Sun_prediction": false,
+  "limitations": "DC differentiates the same Fock functional and, when requested, the kinetic phonon occupations. AC is vertex-consistent but phonon occupations are held fixed during the probe. The phase time is a contacted-device response, not intrinsic T1. G/C converted using the pair separation assumes a uniform diffusive wire; a single molecular pair does not establish that assumption. Inverse voltage is normalized to a lead spin chemical-potential splitting, not an experimentally determined spin-pumping source.",
+  "elapsed_s": 892.0959746669978
+}

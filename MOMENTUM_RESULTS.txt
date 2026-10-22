@@ -1,0 +1,117 @@
+FINITE MOMENTUM TRANSPORT AND MATCHED SPIN DYNAMICS
+10 October 2026
+
+WHAT WAS CALCULATED
+
+A static five-site helical Rashba channel between two spin-degenerate Fermi
+reservoirs, with reciprocal momentum-resolved SOC fluctuations. Spatial/spin
+coherences, Pauli occupations, finite-band contact embeddings, and inelastic
+energy transfer are retained. The retarded self-energy includes its real part.
+There is no imposed spin target, Barnett Zeeman term, residence time or T1.
+
+The approximation is self-consistent Fock with a fixed thermal phonon covariance
+and a clamped zero coherent phonon mean. Hartree displacement is excluded from
+BOTH the steady state and the response. This is not a claim of exact many-body
+transport or a replacement for a material-specific electron-phonon calculation.
+The older Fock-plus-Hartree benchmark remains separate and unchanged.
+
+The dynamical calculation differentiates the same Fock functional at energies
+(E+hbar*omega,E), including its response vertex. It predicts accumulated physical
+spin and drain-spin response to a small longitudinal field on the channel.
+The exported field-removal curve is the deviation from the biased steady state.
+It is not the total remaining CISS polarization. The one-body occupation matrix
+has eigenvalues in [0,1]; it is not a unit-trace spin density matrix.
+
+REFERENCE RESULTS
+
+The hopping energy is t; time is measured in hbar/t. No SI value of t is fitted.
+The response CSV's omega is hbar*omega_physical/t. Susceptibilities use 1/t,
+and spin-weighted particle-rate response per field energy uses 1/hbar.
+Inputs: five sites, step pi/4, R/b=0.7, mean SOC ratio 0.15, noise amplitude 0.08,
+lead hopping 2t, contact hoppings t, mu_L=1.4t, mu_R=0.6t, kB*T=0.15t,
+Ohmic cutoff 0.5t, and acoustic scale hbar*c_s/b=t. All are synthetic.
+
+Net particle rate into right lead:             0.1866569 t/hbar
+Net drain spin per particle:                   0.00375614 percent
+Gross extraction spin polarization:            0.00263145 percent
+Longitudinal susceptibility at zero frequency:  1.0330056 /t
+Integrated longitudinal response time:         2.96254 hbar/t
+Elastic-control response time:                 2.96560 hbar/t
+
+Net spin per particle subtracts back-injection from the drain. Gross extraction
+contains electrons from either reservoir and is not source-resolved transmission.
+Neither quantity is a voltage or an inverse-CISS conversion coefficient.
+
+Keeping the local phonon frequency spectrum fixed, the uniform bath gives
+0.00647171 percent net drain spin per particle. Acoustic scale 0.5t gives
+-0.000183348 percent. The negative value remains negative on a finer grid
+(-0.000183291 percent). This finite-channel sign change is computed directly;
+it is not obtained by substituting a velocity into the trajectory criterion.
+
+For contact hoppings 0.7t, t, and 1.4t, the integrated response times are
+5.93966, 2.96254, and 1.93491 hbar/t. Contact escape dominates this protocol.
+The finer weak-contact calculation gives 5.93990 hbar/t. A fitted decay of
+accumulated spin therefore need not be the active spin-lattice alignment time.
+
+ANALYTICAL CONSEQUENCE
+
+For a regular weak-noise fixed point with open contacts, nonzero elastic charge
+current and nonsingular zero-frequency susceptibility,
+P_net = C_P*eta^2 + O(eta^4), whereas
+tau_int = tau_elastic + C_tau*eta^2 + O(eta^4).
+Every Fock contraction is quadratic in eta. The elastic single-orbital chain
+has unpolarized transmission, while its contact-attached susceptibility is
+finite. Expanding the two ratios proves these expressions. The coefficients
+need not be positive; the limit is not uniform when the contacts close or a
+bound state becomes undamped. Data in small_noise.csv check the scaling.
+
+NUMERICAL EVIDENCE
+
+Twenty steady-state samples include medium/fine grids, spatial-bath controls,
+enantiomer/current reversal, equilibrium, elastic transport and contact changes.
+The full susceptibility is sampled at 203 frequencies for the reference on
+each of two energy/bath grids, and for the elastic control: 609 response rows.
+Additional checks refine the reference again, extend the phonon cutoff and
+electronic window, and refine the negative-signal and weak-contact cases.
+
+Fifteen new tests include charge/energy/spin-torque balance, thermal detailed
+balance, static finite differences, ac matrix continuity, energy-unit and
+spin-frame covariance, exact two-oscillator scattering, and weak-noise scaling.
+The elastic relaxation curve is checked independently by exact unitary
+propagation in long finite leads before boundary reflections return.
+The reference response is NOT extracted from a one-electron self-energy width.
+
+Numerical differences, not formal error bounds:
+  Maximum coarse/fine susceptibility difference / chi(0): 3.6534e-5
+  Maximum normalized relaxation-curve difference:        2.5438e-5
+  Fine spectral reconstruction error in chi(0):          7.4603e-6
+  Reference spin-ratio change on further grid halving:   2.8133e-5 relative
+  Reference spin-ratio change on phonon-tail extension:  2.1990e-4 relative
+The full response satisfies matrix continuity to norm below 9.2e-13 in the
+stored dimensionless units. Stationary relative charge balance is below
+8.5e-14. These checks do not bound the error of the Fock approximation itself.
+
+REPRODUCTION
+
+make momentum PYTHON=/path/to/python
+  Recompute dc and ac data, independent controls and the manuscript figure.
+python scripts/benchmark_momentum.py --resume
+  Resume a source-matched local checkpoint; checkpoints are not distributed.
+make validate PYTHON=/path/to/python
+  Regenerate/validate figures and stored data, run all 98 tests, and recompute
+  representative old and momentum-resolved transport cases and an ac response.
+
+The code archive includes all CSV/JSON data and source scripts. The minimal
+Overleaf archive contains only self-contained main.tex and 17 figure PDFs.
+This release has not been committed or uploaded to GitHub in this task.
+
+INTERPRETATION AND LIMITS
+
+This closes the finite-channel steady-signal/dynamical-response calculation for
+the specified synthetic weak-coupling model. It does not establish large CISS
+polarization, a polymer T1, or agreement with a Hanle/voltage experiment. Material
+vertices, phonon spectra and contact geometry are still needed for that claim.
+The response includes coherent motion and contact escape and need not have one
+decay pole. Its integrated time is a protocol-specific low-frequency coefficient,
+not automatically a spin population T1. Crossed phonon diagrams, a dynamical
+coherent bath displacement, and bath heating are outside this calculation.

@@ -1,0 +1,23 @@
+Draft only. No message has been sent.
+
+For a material-specific forward calculation of the Sun et al. PII-2T results,
+the following existing data would remove the principal ambiguities:
+
+1. Atomistic topology and representative equilibrated coordinates/trajectories
+   for the PII-2T oligomers/assemblies, with full sidechain identity, packing
+   conditions, handedness assignment and any normal modes or force constants.
+   The structural models in Park et al. (2022) would be a useful starting point.
+2. For the exact R-PII2T and S-PII2T Figure 3 specimens: polymer thickness,
+   NiFe thickness, voltage-probe geometry, sheet resistance and any measured
+   cross-plane charge transport. Please distinguish these from Table III batches.
+3. Raw B_FMR(theta), linewidths, fitted magnetization angles, microwave field
+   calibration and spin-pumping amplitude versus angle for those specimens.
+4. Unnormalized Hanle voltages, uncertainties/repeats, background subtraction,
+   and relative alignment of the two detector configurations.
+5. Clarification of the Para/Perp mobility ordering in Fig.4 source data versus
+   Supplementary Table I, and density-direction labels in that table versus
+   its preceding prose.
+
+These are requests for existing structure/measurement records, not a request
+for a new experiment. Without them, generated conformers and detector fits
+must remain explicitly conditional.

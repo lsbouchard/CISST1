@@ -1,0 +1,16 @@
+{
+  "angle_offset_deg": 1.0,
+  "energy_Eh": -2292.858384330578,
+  "nao": 690,
+  "electrons": 284,
+  "converged": true,
+  "gradient_norm": 2.8289547160165807e-06,
+  "elapsed_s": 483.1605214579613,
+  "xyz_sha256": "8e2c2e11d7f0091d21ebd13b676efc61b6c74e9d01cf014c37f2e01db426a584",
+  "script_sha256": "1b2630ee69f9fb01f0598fba31595a57f800720aade84114b16d2df60e0ce465",
+  "pyscf_version": "2.14.0",
+  "basis": "def2-svp",
+  "PBE_grid_level": 2,
+  "scalar_method": "density-fitted spin-free X2C PBE",
+  "soc_method": "contracted-basis one-electron X2C, on spin-free density"
+}

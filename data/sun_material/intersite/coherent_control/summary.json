@@ -1,0 +1,253 @@
+{
+  "maxima": [
+    {
+      "orbitals": 4,
+      "contact_broadening_eV": 0.001,
+      "energy_from_scalar_HOMO_eV": -0.15,
+      "transmission": 2.66172196813278e-05,
+      "spin_transmission_x": 9.63718415705693e-16,
+      "spin_transmission_y": -1.7207410369290184e-15,
+      "spin_transmission_z": -5.760492337916917e-15,
+      "polarization_norm": 2.2875259498461417e-10,
+      "charge_reciprocity_error": 5.421010862427522e-20
+    },
+    {
+      "orbitals": 4,
+      "contact_broadening_eV": 0.01,
+      "energy_from_scalar_HOMO_eV": -0.15,
+      "transmission": 0.0026581595647526546,
+      "spin_transmission_x": 9.619403483452184e-13,
+      "spin_transmission_y": -1.717552181081627e-12,
+      "spin_transmission_z": -5.749844149008102e-12,
+      "polarization_norm": 2.286356851831467e-09,
+      "charge_reciprocity_error": 4.7704895589362195e-18
+    },
+    {
+      "orbitals": 4,
+      "contact_broadening_eV": 0.1,
+      "energy_from_scalar_HOMO_eV": -0.15,
+      "transmission": 0.23415214921354802,
+      "spin_transmission_x": 8.06393482009244e-10,
+      "spin_transmission_y": -1.4386446680545111e-09,
+      "spin_transmission_z": -4.8186490224139036e-09,
+      "polarization_norm": 2.1751107450711967e-08,
+      "charge_reciprocity_error": 4.163336342344337e-16
+    },
+    {
+      "orbitals": 8,
+      "contact_broadening_eV": 0.001,
+      "energy_from_scalar_HOMO_eV": -0.15,
+      "transmission": 2.8856560903154235e-05,
+      "spin_transmission_x": 1.524459783822332e-15,
+      "spin_transmission_y": 6.846361851675421e-16,
+      "spin_transmission_z": -7.62454709664343e-15,
+      "polarization_norm": 2.704943940211581e-10,
+      "charge_reciprocity_error": 7.792703114739563e-20
+    },
+    {
+      "orbitals": 8,
+      "contact_broadening_eV": 0.01,
+      "energy_from_scalar_HOMO_eV": -0.15,
+      "transmission": 0.002881849905057732,
+      "spin_transmission_x": 1.5216878278614432e-12,
+      "spin_transmission_y": 6.830591710216915e-13,
+      "spin_transmission_z": -7.61049148628562e-12,
+      "polarization_norm": 2.7035164297784188e-09,
+      "charge_reciprocity_error": 3.469446951953614e-18
+    },
+    {
+      "orbitals": 8,
+      "contact_broadening_eV": 0.1,
+      "energy_from_scalar_HOMO_eV": -0.15,
+      "transmission": 0.254356463429376,
+      "spin_transmission_x": 1.2789561944556767e-09,
+      "spin_transmission_y": 5.467793216712476e-10,
+      "spin_transmission_z": -6.40592088713989e-09,
+      "polarization_norm": 2.5771667620590197e-08,
+      "charge_reciprocity_error": 1.0547118733938987e-15
+    },
+    {
+      "orbitals": 16,
+      "contact_broadening_eV": 0.001,
+      "energy_from_scalar_HOMO_eV": -0.15,
+      "transmission": 3.0288785345957376e-05,
+      "spin_transmission_x": 4.136195955307098e-14,
+      "spin_transmission_y": 3.143857673901244e-14,
+      "spin_transmission_z": -1.6159466172629713e-14,
+      "polarization_norm": 1.7963368405831212e-09,
+      "charge_reciprocity_error": 1.3552527156068805e-20
+    },
+    {
+      "orbitals": 16,
+      "contact_broadening_eV": 0.01,
+      "energy_from_scalar_HOMO_eV": -0.15,
+      "transmission": 0.0030248591069577876,
+      "spin_transmission_x": 4.1287993933011695e-11,
+      "spin_transmission_y": 3.1382119737351836e-11,
+      "spin_transmission_z": -1.613154174158066e-11,
+      "polarization_norm": 1.7955122642689366e-08,
+      "charge_reciprocity_error": 3.0357660829594124e-18
+    },
+    {
+      "orbitals": 16,
+      "contact_broadening_eV": 0.1,
+      "energy_from_scalar_HOMO_eV": -0.15,
+      "transmission": 0.26674856535219293,
+      "spin_transmission_x": 3.4810329384780976e-08,
+      "spin_transmission_y": 2.6438311736741242e-08,
+      "spin_transmission_z": -1.3679471626923536e-08,
+      "polarization_norm": 1.7170673445140067e-07,
+      "charge_reciprocity_error": 1.1102230246251565e-16
+    },
+    {
+      "orbitals": 32,
+      "contact_broadening_eV": 0.001,
+      "energy_from_scalar_HOMO_eV": -0.15,
+      "transmission": 3.0295307935682874e-05,
+      "spin_transmission_x": 7.360532312356406e-14,
+      "spin_transmission_y": 3.425220080452588e-14,
+      "spin_transmission_z": -7.991941698428947e-14,
+      "polarization_norm": 3.760362265517586e-09,
+      "charge_reciprocity_error": 4.743384504624082e-20
+    },
+    {
+      "orbitals": 32,
+      "contact_broadening_eV": 0.01,
+      "energy_from_scalar_HOMO_eV": -0.15,
+      "transmission": 0.0030254845582434005,
+      "spin_transmission_x": 7.347420275731874e-11,
+      "spin_transmission_y": 3.419078332158906e-11,
+      "spin_transmission_z": -7.977506268866934e-11,
+      "polarization_norm": 3.7586336223839604e-08,
+      "charge_reciprocity_error": 1.3010426069826053e-18
+    },
+    {
+      "orbitals": 32,
+      "contact_broadening_eV": 0.1,
+      "energy_from_scalar_HOMO_eV": -0.15,
+      "transmission": 0.26657215470781537,
+      "spin_transmission_x": 6.198623908623659e-08,
+      "spin_transmission_y": 2.8812232805630772e-08,
+      "spin_transmission_z": -6.713367939430024e-08,
+      "polarization_norm": 3.5941123078022256e-07,
+      "charge_reciprocity_error": 8.881784197001252e-16
+    },
+    {
+      "orbitals": 64,
+      "contact_broadening_eV": 0.001,
+      "energy_from_scalar_HOMO_eV": -0.15,
+      "transmission": 3.0417074892909295e-05,
+      "spin_transmission_x": 7.44319214094602e-14,
+      "spin_transmission_y": 3.374376019515237e-14,
+      "spin_transmission_z": -8.698509475918176e-14,
+      "polarization_norm": 3.923884390235128e-09,
+      "charge_reciprocity_error": 7.453889935837843e-20
+    },
+    {
+      "orbitals": 64,
+      "contact_broadening_eV": 0.01,
+      "energy_from_scalar_HOMO_eV": -0.15,
+      "transmission": 0.003037647974637443,
+      "spin_transmission_x": 7.429939288461456e-11,
+      "spin_transmission_y": 3.36816382534345e-11,
+      "spin_transmission_z": -8.683001951996505e-11,
+      "polarization_norm": 3.922108653363949e-08,
+      "charge_reciprocity_error": 4.336808689942018e-18
+    },
+    {
+      "orbitals": 64,
+      "contact_broadening_eV": 0.1,
+      "energy_from_scalar_HOMO_eV": -0.15,
+      "transmission": 0.26766943259016146,
+      "spin_transmission_x": 6.268699046127665e-08,
+      "spin_transmission_y": 2.8247348151075493e-08,
+      "spin_transmission_z": -7.324219314375213e-08,
+      "polarization_norm": 3.7530956607227907e-07,
+      "charge_reciprocity_error": 4.996003610813204e-16
+    },
+    {
+      "orbitals": 128,
+      "contact_broadening_eV": 0.001,
+      "energy_from_scalar_HOMO_eV": -0.15,
+      "transmission": 3.044249842734558e-05,
+      "spin_transmission_x": 7.206367313590527e-14,
+      "spin_transmission_y": 3.435093837874393e-14,
+      "spin_transmission_z": -8.265179447970727e-14,
+      "polarization_norm": 3.774681774658737e-09,
+      "charge_reciprocity_error": 1.6940658945086007e-20
+    },
+    {
+      "orbitals": 128,
+      "contact_broadening_eV": 0.01,
+      "energy_from_scalar_HOMO_eV": -0.15,
+      "transmission": 0.0030401871015484244,
+      "spin_transmission_x": 7.193309172205768e-11,
+      "spin_transmission_y": 3.428821314663179e-11,
+      "spin_transmission_z": -8.25001482060439e-11,
+      "polarization_norm": 3.772827909103186e-08,
+      "charge_reciprocity_error": 8.673617379884035e-19
+    },
+    {
+      "orbitals": 128,
+      "contact_broadening_eV": 0.1,
+      "energy_from_scalar_HOMO_eV": -0.15,
+      "transmission": 0.26789442053835566,
+      "spin_transmission_x": 6.050029411774753e-08,
+      "spin_transmission_y": 2.8799655152917782e-08,
+      "spin_transmission_z": -6.922878678650157e-08,
+      "polarization_norm": 3.5963739940559103e-07,
+      "charge_reciprocity_error": 4.440892098500626e-16
+    }
+  ],
+  "symmetry_checks": [
+    {
+      "orbitals": 4,
+      "raw_time_reversal_residual_eV": 7.344359381273714e-10,
+      "raw_hermiticity_residual_eV": 2.633370316941692e-14,
+      "removed_roundoff_norm_eV": 3.672179691682602e-10,
+      "enforced_time_reversal_residual_eV": 0.0
+    },
+    {
+      "orbitals": 8,
+      "raw_time_reversal_residual_eV": 1.236109987465047e-09,
+      "raw_hermiticity_residual_eV": 7.423157122638902e-14,
+      "removed_roundoff_norm_eV": 6.180549942903397e-10,
+      "enforced_time_reversal_residual_eV": 0.0
+    },
+    {
+      "orbitals": 16,
+      "raw_time_reversal_residual_eV": 2.504924988095349e-09,
+      "raw_hermiticity_residual_eV": 1.8016366226584516e-13,
+      "removed_roundoff_norm_eV": 1.2524624961677535e-09,
+      "enforced_time_reversal_residual_eV": 0.0
+    },
+    {
+      "orbitals": 32,
+      "raw_time_reversal_residual_eV": 4.675452774266465e-09,
+      "raw_hermiticity_residual_eV": 4.767390391303093e-13,
+      "removed_roundoff_norm_eV": 2.337726395486738e-09,
+      "enforced_time_reversal_residual_eV": 0.0
+    },
+    {
+      "orbitals": 64,
+      "raw_time_reversal_residual_eV": 8.068620528756887e-09,
+      "raw_hermiticity_residual_eV": 1.7764686039229907e-12,
+      "removed_roundoff_norm_eV": 4.034310330329446e-09,
+      "enforced_time_reversal_residual_eV": 0.0
+    },
+    {
+      "orbitals": 128,
+      "raw_time_reversal_residual_eV": 1.515174487026276e-08,
+      "raw_hermiticity_residual_eV": 8.395584814012782e-12,
+      "removed_roundoff_norm_eV": 7.575873149740003e-09,
+      "enforced_time_reversal_residual_eV": 0.0
+    }
+  ],
+  "geometry": "data/sun_material/oligomer_modes/gfn2/2_internal/optimized.sdf",
+  "geometry_tag": "equilibrium",
+  "geometry_sha256": "7295be8cfd81529dd464f4895cbd91559610ba08aa8da027af502ba760c51afe",
+  "contacts": "Gamma_L=gamma I_spin tensor Q_L, Gamma_R=gamma I_spin tensor (I-Q_L), where Q_L is the projected Lowdin atom population on repeat 0.",
+  "method": "Elastic retarded Green function; ideal unpolarized spin-conserving wide-band leads; outgoing Pauli-channel spin polarization.",
+  "scope": "Sensitivity control, not a material prediction. Contact gamma and chemical potential are scanned, not determined. No phonon dynamics, current-induced nuclear torque, two-electron SOC or macroscopic mobility. This tests a different, coherence-retaining approximation from independent hopping.",
+  "numerical_limits": "A 1 meV energy grid does not certify maxima of narrow resonances; the finite frontier window and lead mapping require further convergence."
+}

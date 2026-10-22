@@ -1,0 +1,24 @@
+{
+  "atom_order_and_bond_graph_preserved": true,
+  "frames": 201,
+  "minimum_bond_length_A": 0.9794630471875176,
+  "maximum_bond_length_A": 1.872134453098185,
+  "maximum_fractional_bond_change_from_optimized": 0.12009341835608422,
+  "limitation": "Coordinate checks, not bond-order dynamics or an experimental structural assignment.",
+  "stacks": [
+    {
+      "file": "stack_3.6.sdf",
+      "atoms": 136,
+      "fragments": 2,
+      "minimum_interchain_distance_A": 1.8810190376495395,
+      "minimum_heavy_interchain_distance_A": 3.1917661662471453
+    },
+    {
+      "file": "stack_4.4.sdf",
+      "atoms": 136,
+      "fragments": 2,
+      "minimum_interchain_distance_A": 2.503208465150276,
+      "minimum_heavy_interchain_distance_A": 3.422340062004359
+    }
+  ]
+}

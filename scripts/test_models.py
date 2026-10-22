@@ -325,6 +325,20 @@ class SpectralTests(unittest.TestCase):
 
 
 class HahnMechanismTests(unittest.TestCase):
+    def test_explicit_geometry_projection(self):
+        from hahn_transport import SY, SZ
+        for omega in (-2.0, 0.7):
+            for a in (-0.8, 0.0, 0.9):
+                for ratio in (0.1, 0.7, 3.0):
+                    for chi in (-1, 1):
+                        w = np.array([0.0, -a, chi * ratio * a - omega])
+                        gap = np.linalg.norm(w)
+                        h = (-a * SY + (chi * ratio * a - omega) * SZ) / 2
+                        _, eigenvectors = np.linalg.eigh(h)
+                        coupling = (-SY + chi * ratio * SZ) / np.sqrt(1 + ratio**2)
+                        element = eigenvectors[:, 0].conj() @ coupling @ eigenvectors[:, 1]
+                        self.assertAlmostEqual(abs(element)**2, omega**2 / ((1 + ratio**2) * gap**2), places=13)
+
     def test_signed_rashba_and_symmetry(self):
         from hahn_transport import Helix
         for zeta in [-.3, 0., .3, 2.]:

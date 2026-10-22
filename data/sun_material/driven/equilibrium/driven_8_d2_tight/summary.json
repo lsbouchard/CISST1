@@ -1,0 +1,568 @@
+{
+  "arguments": {
+    "tag": "equilibrium",
+    "orbitals": 8,
+    "spacing": 0.002,
+    "gamma": 0.03,
+    "mu": 0.1,
+    "bias": 0.05,
+    "spin_bias": 0.0,
+    "axis": 2,
+    "feedback": true,
+    "escape": 0.0,
+    "scale": 1.0,
+    "tail": 1.0,
+    "tolerance": 1e-12,
+    "occupation_tolerance": 1e-08,
+    "label": "driven_8_d2_tight"
+  },
+  "operator_sha256": "ee2fb529cb55d85672b8b3e6cae5493e0c8e3aac7bf6e93f0bede9d856e04f22",
+  "solver_sha256": "b48b4027139976c510e423219c9d9f8dfa82afe181f517c217d98aee8c0de835",
+  "runner_sha256": "6d1b80f0d940889ddf4c4aee866ef3be4c101b2b99049059dbec73bc830d1b4d",
+  "bath": {
+    "source_sha256": "b8da8cf6173df58ca60dcb20b5cd84087860de7e2d35ec1ccc63f5488c792690",
+    "original_modes": 198,
+    "retained_modes": 174,
+    "binned_energies": 89,
+    "cutoff_eV": 0.025851999786435535,
+    "max_frequency_rounding_eV": 0.0009945237398390483,
+    "retained_single_site_reorganization_eV": 0.05490248545376325,
+    "all_mode_single_site_reorganization_eV": 0.061870704035123875,
+    "scale": 1.0,
+    "vertex_definition": "For each site and retained mode: g_h * Q_site (sign irrelevant for this site-independent Fock model). Q_site is the projected Lowdin population. Identical independent monomer baths on both repeats.",
+    "missing": "Actual multiorbital mode derivatives; interchain phonons; explicit SOC modulation; mode coherences; anharmonic soft modes. A diagonal hole-energy derivative is extended to a site-potential operator as a declared model assumption."
+  },
+  "status": "converged",
+  "result": {
+    "particle_into_device_per_ps": [
+      1.830544059977968,
+      -1.8305440599786684
+    ],
+    "lead_pauli_spin_into_device_per_ps": [
+      [
+        -6.779876121355733e-09,
+        -4.998767649131066e-09,
+        8.850782917320248e-09
+      ],
+      [
+        -9.154067373612486e-10,
+        8.843534592237073e-10,
+        9.584381023391692e-09
+      ]
+    ],
+    "energy_into_device_eV_ps": [
+      0.09010807376614968,
+      -0.09010807072821156
+    ],
+    "energy_to_phonons_eV_ps": 3.0379443663365926e-09,
+    "charge_balance_per_ps": -7.003286839335487e-13,
+    "energy_balance_eV_ps": -6.243051803547293e-15,
+    "spectral_weight_error": 0.0060158355849726855,
+    "minimum_occupied_density_eigenvalue": 0.0010918176577604194,
+    "maximum_occupied_density_eigenvalue": 0.9894517066915388,
+    "electronic_iterations": 3124,
+    "history": [
+      {
+        "outer": 0,
+        "electronic_iterations": 79,
+        "residual_eV": 9.063444439405544e-13,
+        "occupation_relative_change": 0.04705136867685363,
+        "phonon_balance_ps_inverse": 0.004756354091474024
+      },
+      {
+        "outer": 1,
+        "electronic_iterations": 65,
+        "residual_eV": 7.214229214014267e-13,
+        "occupation_relative_change": 0.03587511762304103,
+        "phonon_balance_ps_inverse": 0.0036275516643094613
+      },
+      {
+        "outer": 2,
+        "electronic_iterations": 64,
+        "residual_eV": 8.426037645392626e-13,
+        "occupation_relative_change": 0.02746037226799742,
+        "phonon_balance_ps_inverse": 0.0027707074114683775
+      },
+      {
+        "outer": 3,
+        "electronic_iterations": 63,
+        "residual_eV": 9.727496586009465e-13,
+        "occupation_relative_change": 0.021085402213543603,
+        "phonon_balance_ps_inverse": 0.0021193756855893663
+      },
+      {
+        "outer": 4,
+        "electronic_iterations": 63,
+        "residual_eV": 7.905065491087271e-13,
+        "occupation_relative_change": 0.016232329236613992,
+        "phonon_balance_ps_inverse": 0.0016235685356209492
+      },
+      {
+        "outer": 5,
+        "electronic_iterations": 62,
+        "residual_eV": 8.998080058830737e-13,
+        "occupation_relative_change": 0.012523618861013717,
+        "phonon_balance_ps_inverse": 0.001245620055207626
+      },
+      {
+        "outer": 6,
+        "electronic_iterations": 62,
+        "residual_eV": 7.245037902947615e-13,
+        "occupation_relative_change": 0.009680622836182028,
+        "phonon_balance_ps_inverse": 0.000957107705761736
+      },
+      {
+        "outer": 7,
+        "electronic_iterations": 61,
+        "residual_eV": 8.18262124724356e-13,
+        "occupation_relative_change": 0.00749567816311735,
+        "phonon_balance_ps_inverse": 0.0007365544341807473
+      },
+      {
+        "outer": 8,
+        "electronic_iterations": 60,
+        "residual_eV": 9.215406215901112e-13,
+        "occupation_relative_change": 0.005812843683719209,
+        "phonon_balance_ps_inverse": 0.0005677098911896702
+      },
+      {
+        "outer": 9,
+        "electronic_iterations": 60,
+        "residual_eV": 7.380485111951884e-13,
+        "occupation_relative_change": 0.004514314686844224,
+        "phonon_balance_ps_inverse": 0.0004596053937948883
+      },
+      {
+        "outer": 10,
+        "electronic_iterations": 59,
+        "residual_eV": 8.288925101851419e-13,
+        "occupation_relative_change": 0.0035106727690171497,
+        "phonon_balance_ps_inverse": 0.00038204842572428684
+      },
+      {
+        "outer": 11,
+        "electronic_iterations": 58,
+        "residual_eV": 9.30228116757803e-13,
+        "occupation_relative_change": 0.002733787535539511,
+        "phonon_balance_ps_inverse": 0.00031705341036317863
+      },
+      {
+        "outer": 12,
+        "electronic_iterations": 58,
+        "residual_eV": 7.444045380111675e-13,
+        "occupation_relative_change": 0.0021315887385879102,
+        "phonon_balance_ps_inverse": 0.00026272250776591954
+      },
+      {
+        "outer": 13,
+        "electronic_iterations": 57,
+        "residual_eV": 8.349154700937333e-13,
+        "occupation_relative_change": 0.0016641799462508988,
+        "phonon_balance_ps_inverse": 0.00021740794062953366
+      },
+      {
+        "outer": 14,
+        "electronic_iterations": 56,
+        "residual_eV": 9.363898545444727e-13,
+        "occupation_relative_change": 0.0013009278408912146,
+        "phonon_balance_ps_inverse": 0.00017968940152416832
+      },
+      {
+        "outer": 15,
+        "electronic_iterations": 56,
+        "residual_eV": 7.502887200416808e-13,
+        "occupation_relative_change": 0.0010182691710660763,
+        "phonon_balance_ps_inverse": 0.00014835021642043388
+      },
+      {
+        "outer": 16,
+        "electronic_iterations": 55,
+        "residual_eV": 8.495426584431698e-13,
+        "occupation_relative_change": 0.0007980505072825221,
+        "phonon_balance_ps_inverse": 0.00012235368711347415
+      },
+      {
+        "outer": 17,
+        "electronic_iterations": 54,
+        "residual_eV": 9.973688541720094e-13,
+        "occupation_relative_change": 0.0006262665337090185,
+        "phonon_balance_ps_inverse": 0.00010082053091494195
+      },
+      {
+        "outer": 18,
+        "electronic_iterations": 54,
+        "residual_eV": 7.980838212517938e-13,
+        "occupation_relative_change": 0.000492098240040676,
+        "phonon_balance_ps_inverse": 8.300796437140344e-05
+      },
+      {
+        "outer": 19,
+        "electronic_iterations": 53,
+        "residual_eV": 9.398593014964263e-13,
+        "occupation_relative_change": 0.0003871778803565234,
+        "phonon_balance_ps_inverse": 6.829071245021204e-05
+      },
+      {
+        "outer": 20,
+        "electronic_iterations": 53,
+        "residual_eV": 7.538969448717125e-13,
+        "occupation_relative_change": 0.0003050260645298861,
+        "phonon_balance_ps_inverse": 5.6144041298531594e-05
+      },
+      {
+        "outer": 21,
+        "electronic_iterations": 52,
+        "residual_eV": 8.888445535149003e-13,
+        "occupation_relative_change": 0.00024061991757625388,
+        "phonon_balance_ps_inverse": 4.612879085248364e-05
+      },
+      {
+        "outer": 22,
+        "electronic_iterations": 52,
+        "residual_eV": 7.144840274975195e-13,
+        "occupation_relative_change": 0.0001900612927595133,
+        "phonon_balance_ps_inverse": 3.787830704789219e-05
+      },
+      {
+        "outer": 23,
+        "electronic_iterations": 51,
+        "residual_eV": 8.437139875638877e-13,
+        "occupation_relative_change": 0.00015032152035619978,
+        "phonon_balance_ps_inverse": 3.108712889428496e-05
+      },
+      {
+        "outer": 24,
+        "electronic_iterations": 50,
+        "residual_eV": 9.95981075391228e-13,
+        "occupation_relative_change": 0.0001190448045636845,
+        "phonon_balance_ps_inverse": 2.5501263954988765e-05
+      },
+      {
+        "outer": 25,
+        "electronic_iterations": 50,
+        "residual_eV": 8.026357356527569e-13,
+        "occupation_relative_change": 9.43966265780144e-05,
+        "phonon_balance_ps_inverse": 2.090987907315406e-05
+      },
+      {
+        "outer": 26,
+        "electronic_iterations": 49,
+        "residual_eV": 9.4840801878604e-13,
+        "occupation_relative_change": 7.494672975712746e-05,
+        "phonon_balance_ps_inverse": 1.7138236578099e-05
+      },
+      {
+        "outer": 27,
+        "electronic_iterations": 49,
+        "residual_eV": 7.655542866302767e-13,
+        "occupation_relative_change": 5.9578707507281966e-05,
+        "phonon_balance_ps_inverse": 1.4041715670758126e-05
+      },
+      {
+        "outer": 28,
+        "electronic_iterations": 48,
+        "residual_eV": 9.051093208256589e-13,
+        "occupation_relative_change": 4.7420076159083804e-05,
+        "phonon_balance_ps_inverse": 1.150077149755964e-05
+      },
+      {
+        "outer": 29,
+        "electronic_iterations": 48,
+        "residual_eV": 7.315259509255156e-13,
+        "occupation_relative_change": 3.778813854150997e-05,
+        "phonon_balance_ps_inverse": 9.4166990335081e-06
+      },
+      {
+        "outer": 30,
+        "electronic_iterations": 47,
+        "residual_eV": 8.65307825392847e-13,
+        "occupation_relative_change": 3.0148029891824726e-05,
+        "phonon_balance_ps_inverse": 7.70808361492785e-06
+      },
+      {
+        "outer": 31,
+        "electronic_iterations": 47,
+        "residual_eV": 7.00162150479855e-13,
+        "occupation_relative_change": 2.408017216029013e-05,
+        "phonon_balance_ps_inverse": 6.307834536372833e-06
+      },
+      {
+        "outer": 32,
+        "electronic_iterations": 46,
+        "residual_eV": 8.282263763703668e-13,
+        "occupation_relative_change": 1.9254999907689785e-05,
+        "phonon_balance_ps_inverse": 5.1607115324932284e-06
+      },
+      {
+        "outer": 33,
+        "electronic_iterations": 45,
+        "residual_eV": 9.79216707719388e-13,
+        "occupation_relative_change": 1.5413312637929345e-05,
+        "phonon_balance_ps_inverse": 4.221266490717079e-06
+      },
+      {
+        "outer": 34,
+        "electronic_iterations": 45,
+        "residual_eV": 7.937539514557557e-13,
+        "occupation_relative_change": 1.2350983786649426e-05,
+        "phonon_balance_ps_inverse": 3.4521337500311583e-06
+      },
+      {
+        "outer": 35,
+        "electronic_iterations": 44,
+        "residual_eV": 9.382494781107198e-13,
+        "occupation_relative_change": 9.907046965586568e-06,
+        "phonon_balance_ps_inverse": 2.8226122661002134e-06
+      },
+      {
+        "outer": 36,
+        "electronic_iterations": 44,
+        "residual_eV": 7.611689056830073e-13,
+        "occupation_relative_change": 7.954402974653975e-06,
+        "phonon_balance_ps_inverse": 2.3074915555636177e-06
+      },
+      {
+        "outer": 37,
+        "electronic_iterations": 43,
+        "residual_eV": 8.997247391562269e-13,
+        "occupation_relative_change": 6.392561928984944e-06,
+        "phonon_balance_ps_inverse": 1.886080725614983e-06
+      },
+      {
+        "outer": 38,
+        "electronic_iterations": 43,
+        "residual_eV": 7.304712390521217e-13,
+        "occupation_relative_change": 5.141968463791893e-06,
+        "phonon_balance_ps_inverse": 1.5414064729150911e-06
+      },
+      {
+        "outer": 39,
+        "electronic_iterations": 42,
+        "residual_eV": 8.630318681923654e-13,
+        "occupation_relative_change": 4.139558601340595e-06,
+        "phonon_balance_ps_inverse": 1.2595512879701176e-06
+      },
+      {
+        "outer": 40,
+        "electronic_iterations": 42,
+        "residual_eV": 7.012723735044801e-13,
+        "occupation_relative_change": 3.335277107931142e-06,
+        "phonon_balance_ps_inverse": 1.0291079510574286e-06
+      },
+      {
+        "outer": 41,
+        "electronic_iterations": 41,
+        "residual_eV": 8.288925101851419e-13,
+        "occupation_relative_change": 2.6893436230533514e-06,
+        "phonon_balance_ps_inverse": 8.407302105901265e-07
+      },
+      {
+        "outer": 42,
+        "electronic_iterations": 40,
+        "residual_eV": 9.787171073583067e-13,
+        "occupation_relative_change": 2.170104294592261e-06,
+        "phonon_balance_ps_inverse": 6.8676304513203e-07
+      },
+      {
+        "outer": 43,
+        "electronic_iterations": 40,
+        "residual_eV": 7.96418486714856e-13,
+        "occupation_relative_change": 1.752340900610616e-06,
+        "phonon_balance_ps_inverse": 5.609385840734532e-07
+      },
+      {
+        "outer": 44,
+        "electronic_iterations": 39,
+        "residual_eV": 9.396372568915012e-13,
+        "occupation_relative_change": 1.4159383890128166e-06,
+        "phonon_balance_ps_inverse": 4.581262057160723e-07
+      },
+      {
+        "outer": 45,
+        "electronic_iterations": 39,
+        "residual_eV": 7.648326416642703e-13,
+        "occupation_relative_change": 1.1448336937110945e-06,
+        "phonon_balance_ps_inverse": 3.741273162313763e-07
+      },
+      {
+        "outer": 46,
+        "electronic_iterations": 38,
+        "residual_eV": 9.013900736931646e-13,
+        "occupation_relative_change": 9.261848754683878e-07,
+        "phonon_balance_ps_inverse": 3.05506846773676e-07
+      },
+      {
+        "outer": 47,
+        "electronic_iterations": 38,
+        "residual_eV": 7.338574192772285e-13,
+        "occupation_relative_change": 7.497140986145475e-07,
+        "phonon_balance_ps_inverse": 2.494550483678193e-07
+      },
+      {
+        "outer": 48,
+        "electronic_iterations": 37,
+        "residual_eV": 8.638645354608343e-13,
+        "occupation_relative_change": 6.071868244585039e-07,
+        "phonon_balance_ps_inverse": 2.036741068110054e-07
+      },
+      {
+        "outer": 49,
+        "electronic_iterations": 37,
+        "residual_eV": 7.036593530074242e-13,
+        "occupation_relative_change": 4.91998996755309e-07,
+        "phonon_balance_ps_inverse": 1.662852409309301e-07
+      },
+      {
+        "outer": 50,
+        "electronic_iterations": 36,
+        "residual_eV": 8.273937091018979e-13,
+        "occupation_relative_change": 3.9884886435133027e-07,
+        "phonon_balance_ps_inverse": 1.3575253109479601e-07
+      },
+      {
+        "outer": 51,
+        "electronic_iterations": 35,
+        "residual_eV": 9.71223101942087e-13,
+        "occupation_relative_change": 3.2347627027791226e-07,
+        "phonon_balance_ps_inverse": 1.1082056649777683e-07
+      },
+      {
+        "outer": 52,
+        "electronic_iterations": 35,
+        "residual_eV": 7.912559496503491e-13,
+        "occupation_relative_change": 2.6245489103822647e-07,
+        "phonon_balance_ps_inverse": 9.046335910402326e-08
+      },
+      {
+        "outer": 53,
+        "electronic_iterations": 34,
+        "residual_eV": 9.277023593767808e-13,
+        "occupation_relative_change": 2.1302658458160505e-07,
+        "phonon_balance_ps_inverse": 7.384251835169942e-08
+      },
+      {
+        "outer": 54,
+        "electronic_iterations": 34,
+        "residual_eV": 7.559508574672691e-13,
+        "occupation_relative_change": 1.7296939245241968e-07,
+        "phonon_balance_ps_inverse": 6.027305695689711e-08
+      },
+      {
+        "outer": 55,
+        "electronic_iterations": 33,
+        "residual_eV": 8.848477506262498e-13,
+        "occupation_relative_change": 1.4049175543321182e-07,
+        "phonon_balance_ps_inverse": 4.919535991423918e-08
+      },
+      {
+        "outer": 56,
+        "electronic_iterations": 33,
+        "residual_eV": 7.211453656452704e-13,
+        "occupation_relative_change": 1.1414820874817422e-07,
+        "phonon_balance_ps_inverse": 4.015231218519599e-08
+      },
+      {
+        "outer": 57,
+        "electronic_iterations": 32,
+        "residual_eV": 8.427702979929563e-13,
+        "occupation_relative_change": 9.277156359895178e-08,
+        "phonon_balance_ps_inverse": 3.2770534220266656e-08
+      },
+      {
+        "outer": 58,
+        "electronic_iterations": 31,
+        "residual_eV": 9.829359548518823e-13,
+        "occupation_relative_change": 7.541881557893492e-08,
+        "phonon_balance_ps_inverse": 2.6745092024729744e-08
+      },
+      {
+        "outer": 59,
+        "electronic_iterations": 31,
+        "residual_eV": 8.011924457207442e-13,
+        "occupation_relative_change": 6.132756639387014e-08,
+        "phonon_balance_ps_inverse": 2.1826964317558928e-08
+      },
+      {
+        "outer": 60,
+        "electronic_iterations": 30,
+        "residual_eV": 9.329759187437503e-13,
+        "occupation_relative_change": 4.988099284679072e-08,
+        "phonon_balance_ps_inverse": 1.78127900606756e-08
+      },
+      {
+        "outer": 61,
+        "electronic_iterations": 30,
+        "residual_eV": 7.60669305321926e-13,
+        "occupation_relative_change": 4.0579909180333815e-08,
+        "phonon_balance_ps_inverse": 1.4536537322820675e-08
+      },
+      {
+        "outer": 62,
+        "electronic_iterations": 29,
+        "residual_eV": 8.835709941479308e-13,
+        "occupation_relative_change": 3.301996126260057e-08,
+        "phonon_balance_ps_inverse": 1.1862626846104174e-08
+      },
+      {
+        "outer": 63,
+        "electronic_iterations": 29,
+        "residual_eV": 7.204792318304953e-13,
+        "occupation_relative_change": 2.6873601739489804e-08,
+        "phonon_balance_ps_inverse": 9.680386263422047e-09
+      },
+      {
+        "outer": 64,
+        "electronic_iterations": 28,
+        "residual_eV": 8.352207814255053e-13,
+        "occupation_relative_change": 2.1875224318943666e-08,
+        "phonon_balance_ps_inverse": 7.899446232556562e-09
+      },
+      {
+        "outer": 65,
+        "electronic_iterations": 27,
+        "residual_eV": 9.657830091214237e-13,
+        "occupation_relative_change": 1.7809481761475825e-08,
+        "phonon_balance_ps_inverse": 6.446047416328038e-09
+      },
+      {
+        "outer": 66,
+        "electronic_iterations": 27,
+        "residual_eV": 7.877032359715486e-13,
+        "occupation_relative_change": 1.4501662828715846e-08,
+        "phonon_balance_ps_inverse": 5.259982232760918e-09
+      },
+      {
+        "outer": 67,
+        "electronic_iterations": 26,
+        "residual_eV": 9.084955010507656e-13,
+        "occupation_relative_change": 1.1809890876433288e-08,
+        "phonon_balance_ps_inverse": 4.292087071172679e-09
+      },
+      {
+        "outer": 68,
+        "electronic_iterations": 26,
+        "residual_eV": 7.407963131811357e-13,
+        "occupation_relative_change": 9.619063264321239e-09,
+        "phonon_balance_ps_inverse": 3.5022559487923877e-09
+      }
+    ],
+    "occupation_max": 0.6757802949622154,
+    "phonon_net_balance_ps_inverse": 3.5022559487923877e-09,
+    "occupations_unconstrained_by_electrons": 0,
+    "feedback": true,
+    "phonon_escape_ps_inverse": 0.0,
+    "physical_spin_2S_over_hbar": [
+      -9.500863615632393e-11,
+      1.5090719598173793e-10,
+      -6.559756878313228e-10
+    ],
+    "outgoing_lead_polarization": [
+      5.000735887077834e-10,
+      -4.831096276557324e-10,
+      -5.235810070315041e-09
+    ]
+  },
+  "energy_grid_points": 2444,
+  "elapsed_s": 401.89284091698937,
+  "limitations": "Finite generated molecule, assumed nonmagnetic wide-band contacts and chemical potential; independent high-frequency site-potential modes; fixed phonon frequencies and clamped coherent displacement. Fock-SCBA plus kinetic occupations, not a complete retarded phonon Dyson calculation, a packed film, intrinsic T1 or absolute Sun voltage."
+}

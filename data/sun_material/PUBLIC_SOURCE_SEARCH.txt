@@ -1,0 +1,29 @@
+Public-source search, 2026-10-10
+
+Sun et al. (2024): https://doi.org/10.1038/s41563-024-01838-8
+Used published Figure 3 and Figure 4 source cells and Supplementary Table I.
+The article PDF was supplied by the user; no unpublished data were supplied.
+No device-specific numeric polymer thickness, angle-resolved FMR source table,
+or atomistic assembly trajectory was located in these accessible records.
+
+Park et al. (2022): https://doi.org/10.1038/s41467-022-30420-6
+Public methods describe construction with PubChem Sketcher/Avogadro,
+Antechamber/Packmol, GAFF and Amber18. The supplement lists PDF, peer-review,
+description and movie files. No Cartesian coordinate or MD trajectory archive
+was located in that list. Butyl-sidechain truncation is described for an
+assembly calculation; it does not make our generated capped repeat a
+coordinate set supplied by the authors.
+
+The Shukla group directs readers to https://github.com/ShuklaGroup from
+https://shuklagroup.org/products/. Inspected the complete public repository
+name/description index via GitHub API (per_page=100, paginated) on this date.
+No PII-2T/polymer assembly repository was identified. Inspected
+https://github.com/ShuklaGroup/Solvent_electron_transport_2025 explicitly:
+its README concerns 4- and 5-mer peptides in solvents, not PII-2T.
+Web searches for PII2T/PII-2T with GitHub and the authors did not locate a
+matching coordinate archive. This is a bounded search, not a claim that no
+public coordinates exist anywhere.
+
+The dataset https://doi.org/10.5281/zenodo.15794449 concerns a different
+ultrafast ICISS/THz-emission publication. It was not substituted for the
+polymer's structures, transport parameters or Hanle source data.

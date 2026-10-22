@@ -1,0 +1,215 @@
+CAN THE PRESENT MECHANISM ACCOUNT FOR LARGE CISS AND THE REPORTED LIFETIMES?
+10 October 2026
+
+BOTTOM LINE
+
+These calculations do not establish a regime that gives large transmitted-spin
+polarization and the reported relaxation behavior with independently justified
+material parameters. The current acoustic Rashba-fluctuation model is not a
+quantitative explanation of the experimental data. This is not a claim that
+every possible Barnett-assisted, spin-orbit, or vibrational CISS mechanism is
+excluded. The calculation is a test of the specified Hamiltonian, bath, and
+contacts. A global optimization over unconstrained material models would not
+answer the experimental question.
+
+There are three distinct outcomes. The two response-resolved broad-contact
+references give small spin signals and rapid contact-attached response. Weak contacts
+can reproduce long response times without generating spin polarization. In
+the energy-secular limit of the same thermal coupling, increasing length or
+residence does not polarize an initially unpolarized ensemble at all.
+
+1. WHAT IS EXPERIMENTALLY CONSTRAINED
+
+Sun et al., Nature Materials 23, 782-789 (2024),
+https://doi.org/10.1038/s41563-024-01838-8.
+
+Supplementary Table III gives R-D: ISHE fit 70 +/- 10 ps, ICISS fit 0.4 +/- 0.1
+ns, diffusion lengths 11.37 and 24.91 nm, and conversion angles 0.0101 and
+0.000762. These angles are NOT transmitted-spin polarizations. The main Figure
+3 uses other samples and gives 25 +/- 5 and 40 +/- 10 ps for ISHE, versus
+2.5 +/- 0.5 and 0.9 +/- 0.1 ns for ICISS. The observables cannot be mixed into
+a single sample-independent longitudinal population T1.
+
+Main Figure 1 reports S-fiber pitch 140 +/- 24 nm and radius 29 +/- 3 nm, versus
+R-fiber pitch 246 +/- 58 nm and radius 41 +/- 4 nm. This is supramolecular
+morphology, not an atomically resolved electron path. The polymer-geometry
+calculation below is explicitly a hypothesis using those geometric scales.
+
+The published source data and their provenance were not modified. An actual
+comparison to ICISS requires the inverse spin-pumping/Hanle voltage response,
+not substitution of a net drain polarization for the reported conversion angle.
+
+2. COHERENT FINITE-CHANNEL CALCULATIONS
+
+The calculation retains all spatial/physical-spin coherences, Fermi reservoirs,
+the causal real and imaginary Fock self-energy, and reciprocal momentum-resolved
+thermal SOC fluctuations. No alignment target or fitted T1 is inserted.
+
+Physical-scale inputs: 300 K; hopping energies screened at 0.05, 0.1 and 0.2 eV;
+mean SOC hopping 1-20 meV at the 0.1 eV reference; RMS SOC fluctuations 1-30 meV;
+sound-speed scenarios 1-5 km/s; and contact hoppings varied independently.
+These electronic and acoustic parameters are screening assumptions, NOT
+measurements of PII2T. Chemical-potential and bias variations are included.
+
+The compact helix has pitch 3.2 nm, radius 0.3565 nm and axial step 0.4 nm.
+The polymer-geometry scenario has pitch 246 nm, radius 41 nm and axial step
+0.5 nm. Acoustic frequencies are restricted by q <= pi/a; the Ohmic cutoff is
+one sixth of that band edge. The broad-contact calculations use a static
+channel, a fixed thermal bath, and zero coherent phonon displacement. They
+omit scalar hopping disorder, optical modes, heating, crossed diagrams and
+electron-electron interactions. In particular this is not a mobility-calibrated
+disordered-polymer transport model.
+
+Two refined 0.1 eV reference calculations, both with 5 meV mean SOC, 5 meV RMS
+fluctuation, and 70 meV contacts:
+
+  Compact, 1.6 nm:       |P_net| about 0.00012 percent;
+                         integrated response about 0.04345 ps.
+  Polymer geometry, 2 nm: P_net about 0.0000085 percent;
+                         integrated response about 0.04349 ps.
+
+The polarization values use an electronic spacing of 0.25 meV. The response
+uses 0.5 meV spacing and extrapolates three low probe frequencies. The spin
+ratios change by about 3.5% and 2.4%, respectively, when refining 0.5 to 0.25
+meV; these are numerical differences, not material error bars. The full input,
+residual, spectral-weight and response records are in the source archive.
+The response is a prepared channel-spin protocol, not a fitted Hanle curve.
+
+The strongest screened short-channel signal occurs in a deliberately strong-
+coupling stress test: a 3.2 nm compact channel with 20 meV mean SOC, 30 meV
+RMS SOC fluctuation and 140 meV contacts gives |P_net|=0.02855 percent at
+0.5 meV grid spacing, versus 0.02873 percent at 1 meV. Its bath self-energy
+reaches 0.605 times the electronic hopping. The close numerical agreement
+does not make this a controlled weak-coupling prediction, and no matched
+70-400 ps response was established for this stress case.
+
+The largest coarse-grid signal among cases with self-energy/hopping below
+0.1 is a low-density, 3.2 nm compact channel with 5 meV mean SOC and RMS
+fluctuation, 70 meV contacts, and chemical-potential center -0.1 eV. Its
+|P_net| decreases from 0.0014337% to 0.0009462%, 0.0008217% and 0.0007898%
+as the energy grid is refined from 1 to 0.5, 0.25 and 0.125 meV. The last
+change is about 4.0%; the corresponding spectral-weight error is 1.84e-5
+and self-energy/hopping is 0.0613. This diagnostic subset is not a theorem
+of weak-coupling accuracy. No matched relaxation response was calculated
+for this candidate. The generated inventory retains all grid points, so its
+raw maximum of 0.0014337% must not be read as a converged physical maximum.
+
+The remaining scan is screening evidence, not a certified upper bound. The
+self-consistent coherent runs in the accepted scan cover 5 and 9 sites
+(1.6-4 nm); longer channels are treated separately in the weak-contact limit
+below. The intermediate-coherence regime at longer lengths is not covered by
+this scan. Preliminary longer coherent runs with the rejected discretization
+are not evidence about that regime. Large
+self-energies flag loss of a weak-coupling interpretation; a converged SCBA
+iteration does not establish many-body accuracy. Under-resolved and timed-out
+cases are retained and labeled, not interpreted as absence of a physical
+solution. The machine-readable summary separates those cases.
+
+3. LONGER CHANNELS AND WEAK CONTACTS
+
+For 17, 65 and 129 sites, the dilute weak-contact calculation diagonalizes the
+same static Hamiltonian and keeps every full Kramers pair. Its one-electron
+space has dimension 2N. Each pair has a 2 x 2 density matrix, and the retained
+physical-spin dynamics is a real 3N x 3N matrix. Only coherences between
+different orbital energies are discarded. Lengths extend to 51.2 nm for the
+compact helix and 64 nm for the polymer-geometry scenario. Mean SOC hopping
+is tested at 1, 5 and 20 meV.
+
+The one-phonon rates are evaluated at the actual orbital energy differences
+with the same acoustic dispersion and thermal spectrum. Physical spin is
+compressed into each doublet from the laboratory spin operator; the doublet
+Pauli coordinates are not identified with physical spin by assumption.
+
+For a time-reversal-even standing-wave coupling between Kramers pairs a and b,
+write M_ab = m0 I + i m . sigma, with real coefficients in paired bases.
+Then M_ab M_ab^dagger = (m0^2 + |m|^2) I. Consequently every transition maps
+p_b I/2 to a scalar multiple of I/2. Arbitrary positive scalar transition
+rates and spin-blind injection/escape preserve this unpolarized subspace.
+There is finite charge transport under bias, but no generated physical-spin
+polarization in this secular approximation. This identity does not apply to
+the inter-orbital coherences retained by the full Fock calculation, nor to
+spin-active contacts, driven chiral baths, or general interacting multiorbital
+transport. A change of frame alone cannot remove this restriction.
+
+An 8 nm polymer-geometry channel with 0.1 meV RMS noise and 5 meV mean SOC has
+no interlevel one-acoustic-phonon transitions within the chosen band. Contact
+hoppings 9.2705 and 3.8781 meV give integrated prepared-spin decay times of 70
+and 400 ps, respectively, while the generated polarization is identically zero.
+The maximum projected escape-rate/level-gap ratios are 0.0211 and 0.00370.
+The corresponding 1/e times are 49.9 and 285.2 ps: these are not single-pole
+decays. Matching an integrated time is NOT fitting the published Hanle voltage.
+
+For the isolated longer channels, the acoustic mechanism is much slower in
+the weak-coupling examples. Scaling the bath amplitude to force the integrated
+time to 70 or 400 ps commonly drives rates beyond the interlevel spacing.
+Those extrapolations are recorded as validity diagnostics, not accepted fits.
+The spectral weights and 1/e times are also exported because an integrated
+time can be dominated by a weak, long-lived tail. Rates below the numerical
+threshold are labeled unresolved or nondecaying, not automatically exact
+conservation laws.
+
+A separate random-unitary hopping control exactly reproduces all four Table
+III pairs of numerical relaxation rates with completely positive maps and the
+published inferred diffusion constants. Its outgoing polarization is also zero.
+This is a constructed rate-matched counterexample, NOT an acoustic-bath
+prediction, an assignment of the experimental detector axes, or a data fit.
+
+4. CONDITIONAL THERMAL ALIGNMENT LENGTHS
+
+As a separate check, the collective thermal-flight model has the optimized
+envelope max_x tanh(x)[1-exp(-C/x)], with C=pi*N_turn*hbar/(kB*T*T1) in its
+Barnett-dominated c=d=1 limit. This is not a bound on arbitrary spatial baths,
+contact postselection, or general CISS. It also assumes the quoted lifetime is
+the matched active population lifetime, which the Hanle experiment has not
+established for this model.
+
+Even under these assumptions, at 300 K and T1=70 ps:
+  10% polarization needs at least 106.5 active turns;
+  50% polarization needs at least 935.1 active turns.
+At pitch 3.4 nm these are 0.362 and 3.18 micrometers of directed active path.
+At pitch 246 nm they are 26.2 and 230 micrometers. A 30 nm active segment of
+the latter helix has an optimized envelope of only 0.0139%; taking 400 ps
+instead gives 0.00244%. The envelope already optimizes the traversal speed.
+Passive contact storage or backtracking is not equivalent to adding directed
+active turns. These estimates do not promote the morphological pitch to a
+known microscopic electron trajectory.
+
+5. NUMERICAL CONTROL AND REPRODUCTION
+
+The new FFT contractions agree with the original discrete-mode solver for
+general complex matrices and for the matched response. An initial off-grid
+interpolation method produced spurious equilibrium lead spin currents. Its
+outputs and source are quarantined under rejected_interpolation_screen and
+excluded from all physical conclusions. The corrected positive bath-bin
+quadrature preserves thermal detailed balance exactly at the discrete energy
+transfer, retains the symmetrized spatial covariance, and passes the zero-
+equilibrium-spin test. The original manuscript's on-grid 0.00376% calculation
+does not use this new interpolation and was not changed.
+
+Eight additional tests cover the FFT identity, positive rates, thermal balance,
+lead spin at equilibrium, response equivalence, Kramers projection, bath
+scaling, contact scaling and fitted completely positive spin maps. They are
+separate from the manuscript's original 98 tests. Run make feasibility-check.
+Run complete_feasibility_scan.py for the bounded three-worker dc screen and
+scan_transport_feasibility.py for individual refinements and response runs.
+All accepted and failed calculations retain their input and source fingerprints.
+
+6. WHAT THIS MEANS FOR THE PAPER
+
+The work supports a conditional mechanism and a consistency analysis, not a
+validated explanation of large experimental CISS. Neither increasing T1^{-1}
+nor extending the contact residence supplies a spin-selective target by itself.
+The calculation must generate that target and its relaxation from the same
+microscopic coupling, in the actual measurement geometry.
+
+The decisive next material calculation is a physically justified set of
+spin/orbital and scalar electron-phonon vertices for a structurally constrained
+PII2T packing ensemble, including relevant optical modes. It must reproduce
+charge transport and physical-spin dynamics before predicting the inverse
+spin-pumping voltage. Coherent multiorbital pathways or spin-active contacts
+must be explicit if they are responsible for evading the unpolarized secular
+subspace. Fitting a polarization target independently of a relaxation time
+would not close the mechanism.
+
+No manuscript claim of agreement with experiment, no new ab initio material
+calculation, and no GitHub upload is made in this feasibility study.

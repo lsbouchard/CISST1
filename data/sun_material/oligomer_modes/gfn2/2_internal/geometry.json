@@ -1,0 +1,6 @@
+{
+  "energy_Eh": -207.74894990750735,
+  "max_gradient_Eh_bohr": 1.3687156034151278e-07,
+  "optimizer": "geomeTRIC 1.1.1",
+  "scope": "Generated isolated GFN2-xTB oligomer; local geometry optimization, not experimental film structure."
+}

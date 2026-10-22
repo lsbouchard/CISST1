@@ -1,0 +1,23 @@
+{
+  "logs_and_binary_caches_preserved": true,
+  "coupling_matrices_reproduced": true,
+  "maximum_absolute_difference": 0.0,
+  "preserved_sha256": {
+    "torsion_p0.0.log": "94b68a79c9c1e49b2c379f77d60811c1bd6eb66458f5e710b163ac6292ca17bf",
+    "torsion_m0.5.npz": "d282f7ded6b3b9f26d4e6bb742eab5dae8e8d718c0351375cd82ff1365ea9c99",
+    "torsion_p0.5.chk": "b6a694073746cd9cd25f285a3dddc53b459a00bb345b64adc14d2f5d7cf5ba1b",
+    "torsion_p0.0.chk": "487cf40e8bc6b50a9568fc52514b53aeee2a340cf20f99ca4d2eb136338b986a",
+    "torsion_p0.5.log": "6b53a06237dcc1c7fa498657c7b8d0ad975aaad1db94e2ec635d49ef19a8a839",
+    "torsion_p1.0.log": "64b9e51be37c0a94fe6e18bbfec526676341a33687c154f6cc16b24a4c3ad17d",
+    "torsion_m1.0.npz": "09e8d61bdd9001cfae91b2ba0fbd8011eeeb7813867b65470d2ae70a34de56dd",
+    "torsion_p1.0.chk": "0b4c3635ab859ffef4d2136f71cb7e778638f69da7a2fcb3f434f596a725e2d8",
+    "torsion_m1.0.chk": "645fc91f3d4e7e8891ad51bf7a8778c303765c6e7d1c18cbc500f8dee7a6a41f",
+    "torsion_p1.0.npz": "d40e27d4b33e33fbb970a38093d30c6468d44c6866e222e1aec3841b51b2ef5d",
+    "torsion_m1.0.log": "7bb75e1f1a9685565d56de44e9d5a7fb8d049fdbb4dc185a3b2a89a9325707a8",
+    "torsion_p0.0.npz": "bb2324bad13234e1a18d07d25eb34271cdd2f64fb4375d7d96a653e7e57fb7e8",
+    "torsion_m0.5.log": "17db04a5bdc8714544971bdc8cb0d8c10516dbc426a7eed08055ec9a6682824f",
+    "torsion_m0.5.chk": "c60fc6d8e22e261e70b69e68a6730c7f3d108bf1bfb469ce3582b747242648da",
+    "torsion_p0.5.npz": "512758048bde83e87bcc4e0dfc3654e77055d4fa79ede506057097372c875c91"
+  },
+  "runner_sha256": "29c636d5671405cd02bff9631ea264f704a876baa528ce6bc9feeb5a86625d63"
+}

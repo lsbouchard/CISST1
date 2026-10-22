@@ -1,0 +1,74 @@
+{
+  "scope": "Derivative of a geometry-dependent spectral active-space Hamiltonian, separate from the fixed full-AO-frame pilot.",
+  "orbitals": 8,
+  "orbital_indices_zero_based": [
+    138,
+    139,
+    140,
+    141,
+    142,
+    143,
+    144,
+    145
+  ],
+  "projector": "P(q)=C(q)C(q)^dagger on the specified scalar frontier orbitals times spin; moving projectors, not a fixed full-space projector",
+  "connection": "polar factor of C(0)^dagger S(0,q) C(q), 8x8 per spin",
+  "scalar_norm_eV_per_rad": 0.4986339544740243,
+  "SOC_norm_eV_per_rad": 0.002280417975985079,
+  "scalar_step_relative_change": 0.0006089935040176291,
+  "SOC_step_relative_change": 0.0006486483287357445,
+  "hermiticity_error": 6.103577387325249e-12,
+  "overlaps": [
+    {
+      "offset_deg": 0.0,
+      "minimum_singular_value": 0.9999999999999553
+    },
+    {
+      "offset_deg": -1.0,
+      "minimum_singular_value": 0.9967511601329556
+    },
+    {
+      "offset_deg": 1.0,
+      "minimum_singular_value": 0.9967491549747733
+    },
+    {
+      "offset_deg": -0.5,
+      "minimum_singular_value": 0.9991857033845097
+    },
+    {
+      "offset_deg": 0.5,
+      "minimum_singular_value": 0.9991853888344582
+    }
+  ],
+  "cache_sha256": {
+    "torsion_p0.0.npz": "bb2324bad13234e1a18d07d25eb34271cdd2f64fb4375d7d96a653e7e57fb7e8",
+    "torsion_m1.0.npz": "09e8d61bdd9001cfae91b2ba0fbd8011eeeb7813867b65470d2ae70a34de56dd",
+    "torsion_p1.0.npz": "d40e27d4b33e33fbb970a38093d30c6468d44c6866e222e1aec3841b51b2ef5d",
+    "torsion_m0.5.npz": "d282f7ded6b3b9f26d4e6bb742eab5dae8e8d718c0351375cd82ff1365ea9c99",
+    "torsion_p0.5.npz": "512758048bde83e87bcc4e0dfc3654e77055d4fa79ede506057097372c875c91"
+  },
+  "scalar_diagonal_derivatives_eV_per_rad": [
+    -0.03031348363799714,
+    0.007809303850594741,
+    -0.012250274337468815,
+    -0.10805992968255106,
+    -0.04823895863025368,
+    0.1830117142715537,
+    0.17565717966116473,
+    -0.06892815544409996
+  ],
+  "eigenvalue_derivatives_eV_per_rad": [
+    -0.030319176832028526,
+    0.007780430390858081,
+    -0.012222733487736236,
+    -0.10806356834524153,
+    -0.048239839970941695,
+    0.1830130081249187,
+    0.17562114524767908,
+    -0.06889602884655345
+  ],
+  "caveat": "Moving-projector SOC derivatives include orbital-subspace response; no eliminated-state dynamical correction, normal modes, two-electron SOC or physical-spin picture change.",
+  "script_sha256": "8c73b7772222a7db05c30d8bd6ca2ec9576f4616e6079e7f6ac654245bae164d",
+  "central8_scalar_norm_eV_per_rad": 0.4986339544740243,
+  "central8_SOC_norm_eV_per_rad": 0.002280417975985079
+}

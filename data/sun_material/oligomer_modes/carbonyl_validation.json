@@ -1,0 +1,31 @@
+{
+  "models": [
+    {
+      "repeats": 1,
+      "carbonyl_dominant_mode_min_cm1": 1894.3368365892115,
+      "carbonyl_dominant_mode_max_cm1": 1897.0189792208805,
+      "total_stretch_weight_in_selected_modes": 0.9682406357271289
+    },
+    {
+      "repeats": 2,
+      "carbonyl_dominant_mode_min_cm1": 1893.6381042572066,
+      "carbonyl_dominant_mode_max_cm1": 1897.1956152552912,
+      "total_stretch_weight_in_selected_modes": 0.9679824292513537
+    },
+    {
+      "repeats": 4,
+      "carbonyl_dominant_mode_min_cm1": 1893.1936147323863,
+      "carbonyl_dominant_mode_max_cm1": 1897.1323610344714,
+      "total_stretch_weight_in_selected_modes": 0.9679066138882562
+    }
+  ],
+  "experimental_reference": {
+    "doi": "10.1021/acs.langmuir.2c00570",
+    "url": "https://schroeder.scs.illinois.edu/wp-content/uploads/2022/06/acs.langmuir.2c00570.pdf",
+    "observable": "Raman C=O stretching band in PII-2T films, not the Sun spin device",
+    "thick_film_value_cm1": 1695.6,
+    "monolayer_SiO2_cm1": 1697.5,
+    "monolayer_graphene_cm1": 1701.0
+  },
+  "conclusion": "The force field has not passed quantitative vibrational validation. Bond-stretch projection weights are not Raman intensities; do not rescale all modes to fit this band."
+}

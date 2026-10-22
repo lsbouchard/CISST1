@@ -1,0 +1,16 @@
+{
+  "geometry_sha256": "d0aa7987a81ebc24adb9da08ed2bcb3fa2205f76a9a029c7a7b75d14127bbba9",
+  "basis": "def2-svp",
+  "grid": 2,
+  "energy_Eh": -4585.707442534311,
+  "converged": true,
+  "nao": 1380,
+  "electrons": 568,
+  "producer_sha256": "07fe34f947007e3451df8b4166021cbbe600345411446f9bb8a30c7ec7fe01fd",
+  "guess_checkpoint": "/Users/bouchard/Documents/New project/ciss_barnett_work/codebase_stage/data/sun_material/intersite/stack3p6/scf.chk",
+  "guess_type": "AO-attached occupied space, orthonormalized in new AO metric; no real-space orbital projection",
+  "guess_electrons": 567.9999999999999,
+  "gradient_tolerance": 1e-07,
+  "extra_cycle_check": false,
+  "elapsed_s": 1823.7430899590254
+}

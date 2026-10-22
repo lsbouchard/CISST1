@@ -1,0 +1,74 @@
+...timeout from pam:
+
+  DIRAC pam script running:
+
+  user           : bouchard
+  machine        : Louiss-MacBook-Pro-1073.local
+  date and time  : 2026-09-30 16:39:49.603566
+  input dir      : /private/tmp/ciss_dirac_input_sf_p0.00
+  pam command    : /Users/bouchard/Applications/DIRAC/install/share/dirac/pam
+  all pam args   : ['--inp=pilot.inp', '--mol=pilot.mol', '--noarch', '--scratch=/tmp/ciss_dirac_pilot_sf_p0.00', '--timeout=300', '--mb=512']
+  executable     : /Users/bouchard/Applications/DIRAC/install/share/dirac/dirac.x
+  scratch dir    : /tmp/ciss_dirac_pilot_sf_p0.00/bouchard/DIRAC_pilot_3394 (availspace=207.088[GB])
+  output file    : pilot.out
+  DIRAC run      : serial
+  Allowed runtime: 300  seconds. Killing afterwards.
+
+  Setting MKL and OPENMP environment to default values (if not set already)
+   MKL_NUM_THREADS = 1
+   MKL_DYNAMIC = "FALSE"
+   Variabl.OMP_NUM_THREADS =  1
+   OMP_DYNAMIC="FALSE"
+  Setting environment variables (as specified explicitly or in .diracrc)
+
+  Creating the scratch directory.
+  Copying /Users/bouchard/Applications/DIRAC/install/share/dirac/dirac.x to /tmp/ciss_dirac_pilot_sf_p0.00/bouchard/DIRAC_pilot_3394/dirac.x
+  Copying pilot.mol to /tmp/ciss_dirac_pilot_sf_p0.00/bouchard/DIRAC_pilot_3394/MOLECULE.MOL
+  Copying pilot.inp to /tmp/ciss_dirac_pilot_sf_p0.00/bouchard/DIRAC_pilot_3394/DIRAC.INP
+  Basis set libraries (default)    : /private/tmp/ciss_dirac_input_sf_p0.00
+                        /Users/bouchard/Applications/DIRAC/install/share/dirac/basis
+                        /Users/bouchard/Applications/DIRAC/install/share/dirac/basis_dalton
+                        /Users/bouchard/Applications/DIRAC/install/share/dirac/basis_ecp
+  DIRAC command  : /tmp/ciss_dirac_pilot_sf_p0.00/bouchard/DIRAC_pilot_3394/dirac.x (PID=3397)
+  content of the (master) scratch directory
+  ------------------------------------------------------------------------------
+                     name    size (MB)    last accessed
+  ------------------------------------------------------------------------------
+                   DFDIIS      0.001   09/30/2026 04:39:50 PM
+            CHECKPOINT.h5      0.832   09/30/2026 04:39:50 PM
+                   DFFCK1      0.049   09/30/2026 04:39:50 PM
+                   DFFCKT      0.049   09/30/2026 04:39:50 PM
+                  dirac.x     22.843   09/30/2026 04:39:49 PM
+             interface_ao      0.004   09/30/2026 04:39:50 PM
+                  AOMOSLR      0.342   09/30/2026 04:39:50 PM
+                   DFEVEC      0.425   09/30/2026 04:39:50 PM
+                   DFCMOS      0.047   09/30/2026 04:39:50 PM
+             MOLECULE.MOL      0.000   09/30/2026 04:39:49 PM
+                  AOMOMAT      0.048   09/30/2026 04:39:50 PM
+                DIRAC.INP      0.000   09/30/2026 04:39:49 PM
+        schema_labels.txt      0.024   09/30/2026 04:39:50 PM
+                  LOWDMAT      0.024   09/30/2026 04:39:50 PM
+                   DFFCK2      0.049   09/30/2026 04:39:50 PM
+                 AOPROPER      0.000   09/30/2026 04:39:50 PM
+                   X2CMAT      0.000   09/30/2026 04:39:50 PM
+                  AOMOlin      0.342   09/30/2026 04:39:50 PM
+                   DFCYCL      0.002   09/30/2026 04:39:50 PM
+             MOLECULE.XYZ      0.000   09/30/2026 04:39:49 PM
+                  MNF.INP      0.001   09/30/2026 04:39:49 PM
+             interface_mo      0.000   09/30/2026 04:39:50 PM
+                   DFFOCK      0.425   09/30/2026 04:39:50 PM
+             OPERATORS.h5      1.156   09/30/2026 04:39:50 PM
+                   DFDENS      0.049   09/30/2026 04:39:50 PM
+                dirac.xml      0.003   09/30/2026 04:39:49 PM
+  ------------------------------------------------------------------------------
+      Total size of all files :      26.717  MB 
+      Disk info:  used    available   capacity [GB]
+               1651.130    207.062     1858.192 
+
+  Copying /tmp/ciss_dirac_pilot_sf_p0.00/bouchard/DIRAC_pilot_3394/CHECKPOINT.h5 to /private/tmp/ciss_dirac_input_sf_p0.00/pilot.h5
+  Native hdf5 checkpoint file was retrieved from scratch directory
+  going to delete the scratch directory ... done
+
+  exit date      : 2026-09-30 16:39:50.488273
+  elapsed time   : 00h00m00s
+  exit           : normal

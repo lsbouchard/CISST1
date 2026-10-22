@@ -1,0 +1,25 @@
+{
+  "records": [
+    {
+      "offset_deg": -0.0625,
+      "energy_Eh": -2292.8584514670674,
+      "elapsed_s": 199.53039962501498,
+      "xyz_sha256": "02c75a6ea8dddcae05234a3a22348af651dc3db4c7dd9848e0d7b12254f305e6",
+      "script_sha256": "52ec41586cfc65ab9308a5e33b9b29f12566c9d52d744db92258450b0b6df95c",
+      "converged": true
+    },
+    {
+      "offset_deg": 0.0625,
+      "energy_Eh": -2292.8584439639944,
+      "elapsed_s": 237.66154387500137,
+      "xyz_sha256": "4f068dd19833c7963bd7585fa1e0d0ab5977265e2e10efafd515877f69b29838",
+      "script_sha256": "52ec41586cfc65ab9308a5e33b9b29f12566c9d52d744db92258450b0b6df95c",
+      "converged": true
+    }
+  ],
+  "scalar_norm_eV_rad": 0.502846703961391,
+  "soc_norm_eV_rad": 0.0011343299762486508,
+  "scalar_relative_step_change": 0.005458408149384076,
+  "soc_relative_step_change": 0.0005561211785618446,
+  "scope": "Full-AO polar transport, fixed central eight orbitals. Finite-step convergence only, not physical bath or phonon-rate convergence."
+}

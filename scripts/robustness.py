@@ -154,9 +154,8 @@ def main():
     ax[0].set(xlabel=r"Frequency $\omega/\Gamma$", ylabel="Common inverse response",
               title="(a) Two-contact injection")
     ax[1].set(xlabel=r"Frequency $\omega/\Gamma$", ylabel="Differential / common magnitude",
-              title="(b) Asymmetry lifts cancellation")
-    for axis in ax:
-        axis.legend(fontsize=7, loc="lower right")
+              title="(b) Contact-asymmetry contrast")
+    # One shared color key keeps the exact-zero symmetry curve unobstructed.
     ax[0].legend(fontsize=7, loc="upper right")
     fig.savefig(ROOT/"figures/fig_reciprocal_ports.pdf", metadata=METADATA)
     plt.close(fig)

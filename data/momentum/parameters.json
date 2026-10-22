@@ -1,0 +1,24 @@
+{
+  "status": "synthetic finite-q Fock SCBA and consistent two-energy response; not a material fit",
+  "model": {
+    "sites": 5,
+    "step": 0.7853981633974483,
+    "t": 1.0,
+    "zeta": 0.15,
+    "pitch_ratio": 0.7,
+    "chi": 1,
+    "eta": 0.08,
+    "lead_hopping": 2.0,
+    "contact_left": 1.0,
+    "contact_right": 1.0
+  },
+  "phonon_mean": "clamped to zero; Hartree diagram excluded in dc and response",
+  "units": "energy t; time hbar/t; particle flux t/hbar; spin flux hbar/2 times sigma flux",
+  "source_hashes": {
+    "momentum_transport.py": "1e68f48d2997945ecf7f9874c24fb671c439bfd6138b43249229aac95f7bdab0",
+    "junction_transport.py": "c5e8bdf70e84408cf1ae617451946669106269a9cace69fa17e14fbaa5c9aa07",
+    "benchmark_momentum.py": "ed219ed4ea58de1b0aeed4c5e54e68a1d1f4f2293e8133e69367b33bffa60aa6"
+  },
+  "steady_rows": 20,
+  "response_rows": 609
+}

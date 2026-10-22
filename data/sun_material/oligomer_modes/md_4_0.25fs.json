@@ -1,0 +1,14 @@
+{
+  "repeats": 4,
+  "dt_fs": 0.25,
+  "production_ps": 20.0,
+  "thermalization_ps": 2,
+  "preparation_thermostat_ps": 0.1,
+  "production_thermostat": "none",
+  "mean_temperature_K": 291.6471877793231,
+  "energy_peak_to_peak_kcal_mol": 0.14383172404188826,
+  "energy_drift_kcal_mol": -0.004643619357580064,
+  "radius_gyration_min_angstrom": 12.095589030633251,
+  "radius_gyration_max_angstrom": 15.497635011021176,
+  "scope": "One classical MMFF94 isolated oligomer trajectory. No solvent, packing, electrons, calibrated damping, or inferred spin lifetime."
+}

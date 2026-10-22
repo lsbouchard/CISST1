@@ -414,6 +414,31 @@ def validate_hahn_outputs():
             assert_close(actual[key], value, key, rtol=1e-9, atol=1e-12)
 
 
+def validate_hopping_outputs():
+    rows = read_rows("hopping_event_count.csv")
+    if len(rows) != 3003:
+        raise AssertionError("incorrect hopping event-count sample count")
+    for index, row in enumerate(rows):
+        epsilon = (0.005, 0.02, 0.1)[index // 1001]
+        count = index % 1001
+        assert_close(float(row["events"]), count, "hopping event count", rtol=0, atol=0)
+        assert_close(float(row["epsilon"]), epsilon, "hopping epsilon", rtol=0, atol=0)
+        expected = 1 - (1 - epsilon)**count
+        assert_close(float(row["polarization_over_target"]), expected, "hopping count polarization")
+    rows = read_rows("hopping_waiting_loss.csv")
+    if len(rows) != 351:
+        raise AssertionError("incorrect hopping waiting-loss sample count")
+    for row, ratio in zip(rows, np.logspace(-3, 4, 351)):
+        assert_close(float(row["hop_rate_over_wait_rate"]), ratio, "hopping clock ratio")
+        assert_close(float(row["events"]), 100, "waiting-loss count", rtol=0, atol=0)
+        assert_close(float(row["epsilon"]), 0.02, "waiting-loss epsilon", rtol=0, atol=0)
+        # Independently sum the finite affine recurrence rather than reuse its quotient.
+        contraction = 0.98 * ratio / (ratio + 1)
+        expected = 0.02 * math.fsum(contraction**j for j in range(100))
+        assert_close(float(row["polarization_over_target"]), expected, "hopping waiting loss")
+        assert_close(float(row["loss_free"]), 1 - 0.98**100, "hopping loss-free limit")
+
+
 def validate_figure_files():
     expected = {
         "fig_model_schematic.pdf",
@@ -430,6 +455,11 @@ def validate_figure_files():
         "fig_hahn_transit.pdf",
         "fig_hahn_baths.pdf",
         "fig_alignment_validity.pdf",
+        "fig_hopping_alignment.pdf",
+        "fig_thermal_alignment_bound.pdf",
+        "fig_spatial_bath.pdf",
+        "fig_momentum_transport.pdf",
+        "fig_alignment_memory.pdf",
     }
     actual = {path.name for path in FIGURES.glob("*.pdf")}
     if actual != expected:
@@ -452,8 +482,107 @@ def main():
     validate_spectral_outputs()
     validate_hahn_outputs()
     validate_quantum_outputs()
+    validate_hopping_outputs()
+    validate_microscopic_controls()
+    validate_alignment_extensions()
     validate_figure_files()
     print("Validated constants, table, figures, and all generated numerical data.")
+
+
+def validate_alignment_extensions():
+    from scipy.optimize import minimize_scalar
+    from spatial_bath import sampled_dynamics
+    from hahn_transport import Helix
+    rows = read_rows("thermal_alignment_envelope.csv")
+    if len(rows) != 321:
+        raise AssertionError("incomplete thermal envelope grid")
+    for row in rows:
+        budget, x, peak = (float(row[k]) for k in ("C", "optimal_x", "sharp_envelope"))
+        assert_close(peak, math.tanh(x)*(-math.expm1(-budget/x)), "envelope value")
+        assert_close(float(row["elementary_bound"]), min(1, budget), "elementary bound")
+        if peak > min(1, budget)+1e-14:
+            raise AssertionError("envelope violates bound")
+        numerical = minimize_scalar(lambda t: -math.tanh(math.exp(t))*(-math.expm1(-budget/math.exp(t))),
+                                    bounds=(-15, 12), method="bounded")
+        assert_close(peak, -numerical.fun, "independent envelope maximization", atol=3e-11)
+    examples = read_rows("thermal_alignment_examples.csv")
+    if len(examples) != 9:
+        raise AssertionError("incomplete lifetime examples")
+    for row in examples:
+        t1 = float(row["hypothetical_matched_T1_ps"])*1e-12
+        n, temperature = float(row["active_turns"]), float(row["temperature_K"])
+        budget = math.pi*n*HBAR/(KB*temperature*t1)
+        assert_close(float(row["C"]), budget, "SI thermal budget")
+        omega = float(row["optimal_abs_Omega_per_s"])
+        assert_close(float(row["optimal_equivalent_field_T"]), omega/GAMMA_E_ABS, "optimal field")
+        assert_close(float(row["optimal_transit_ps"]), 2*math.pi*n/omega*1e12, "optimal transit")
+        assert_close(float(row["sharp_envelope"]), math.tanh(HBAR*omega/(2*KB*temperature))
+                     *(-math.expm1(-2*math.pi*n/(omega*t1))), "physical envelope")
+    curves = read_rows("thermal_alignment_speed.csv")
+    if len(curves) != 1284:
+        raise AssertionError("incomplete speed curves")
+    for row in curves:
+        budget, x = float(row["C"]), float(row["x"])
+        assert_close(float(row["polarization_over_axis"]), math.tanh(x)*(-math.expm1(-budget/x)), "speed curve")
+    rows = read_rows("spatial_bath_comparison.csv")
+    if len(rows) != 402:
+        raise AssertionError("incomplete spatial bath grid")
+    for row in rows:
+        mach = float(row["mach"])
+        model = Helix(omega=mach, g=.01*mach)
+        for key, value in sampled_dynamics(model, mach, turns=100).items():
+            assert_close(float(row[key]), value, "spatial bath "+key)
+        assert_close(float(row["collective_target"]), model.target(), "collective target")
+        assert_close(float(row["collective_Pz_exit"]), float(model.polarization(200*math.pi/mach)), "collective exit")
+        if float(row["max_rate_over_gap"]) >= 1e-5 or float(row["max_rate_times_tau_scale"]) >= 2.4e-4 or float(row["transit_over_tau_scale"]) <= 20:
+            raise AssertionError("spatial bath scale separation differs from manuscript")
+
+
+def validate_microscopic_controls():
+    rows = read_rows('kramers_hopping_controls.csv')
+    if len(rows) != 200:
+        raise AssertionError('Expected 40 cases with five times each.')
+    for row in rows:
+        for name in ('doublet_x', 'doublet_y', 'doublet_z'):
+            assert_close(float(row[name]), 0., name, atol=1e-12)
+        assert_close(float(row['trace']), 1., 'Kramers trace', atol=1e-12)
+        eigenvalue = float(row['minimum_eigenvalue'])
+        if not math.isfinite(eigenvalue) or eigenvalue < -1e-12:
+            raise AssertionError('Nonpositive Kramers control.')
+    raw = read_rows('sun2024/figure4_raw_cells.csv')
+    first_sheet = raw[0]['sheet']
+    cells = {r['cell']: r['original_value'] for r in raw if r['sheet'] == first_sheet}
+    if cells['C1'] != 'ICISS x 5':
+        raise AssertionError('Published ICISS scale label changed.')
+    derived = read_rows('sun2024/conversion_lengths_nm.csv')
+    reported = {r['sample']: r for r in read_rows('sun2024/supplement_table_III.csv')}
+    for index, row in enumerate(derived, 2):
+        if row['sample'] != cells[f'A{index}']:
+            raise AssertionError('Source sample ordering mismatch.')
+        assert_close(float(row['ICISS_length_nm']), float(cells[f'C{index}'])/5, 'ICISS unscaling')
+        assert_close(float(row['ISHE_length_nm']), float(cells[f'B{index}']), 'ISHE source')
+        original = reported[row['sample'].replace(' ', '')]
+        for protocol in ('ISHE', 'ICISS'):
+            expected = float(original['lambda_'+protocol+'_nm'])*float(original['theta_'+protocol])
+            # Distinct published representations differ by up to 1.1%; do not overwrite either.
+            assert_close(float(row[protocol+'_length_nm']), expected, protocol+' cross-source consistency', rtol=.02)
+    records = read_rows('dirac_pilot/energies.csv')
+    if len(records) != 6:
+        raise AssertionError('Expected six DIRAC engine controls.')
+    energies = {(r['model'], float(r['symmetric_bond_displacement_A'])): float(r['energy_Eh']) for r in records}
+    summary = json.loads((DATA/'dirac_pilot/summary.json').read_text())
+    for r in records:
+        if not math.isfinite(float(r['energy_Eh'])):
+            raise AssertionError('Nonfinite pilot energy.')
+        tag = ('sf' if r['model'] == 'spinfree-X2C' else 'soc')+f"_{float(r['symmetric_bond_displacement_A']):+.2f}".replace('+', 'p').replace('-', 'm')
+        folder = DATA/'dirac_pilot'/tag
+        import hashlib
+        inputs = (folder/'pilot.inp').read_bytes()+(folder/'pilot.mol').read_bytes()
+        if hashlib.sha256(inputs).hexdigest() != r['input_sha256']:
+            raise AssertionError('DIRAC input provenance mismatch.')
+    correction = lambda q: energies['X2C-AMFI', q]-energies['spinfree-X2C', q]
+    assert_close(summary['relativistic_minus_spinfree_energy_Eh'], correction(0), 'DIRAC energy difference')
+    assert_close(summary['central_derivative_of_energy_difference_Eh_per_A'], (correction(.01)-correction(-.01))/.02, 'DIRAC derivative')
 
 
 def validate_quantum_outputs():

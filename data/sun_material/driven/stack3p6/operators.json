@@ -1,0 +1,38 @@
+{
+  "geometry": "stack/stack_3.6.sdf",
+  "geometry_sha256": "1723383bdd78e6e72ffb23771dbbdc39b49b4471f07bc71a5d1e60669b966bf8",
+  "scalar_HOMO_eV": -4.564454595305004,
+  "records": [
+    {
+      "orbitals": 4,
+      "dimension": 8,
+      "removed_H_symmetry_error_eV": 2.943613510051509e-10,
+      "max_spin_pauli_difference": 6.862469268300404e-05,
+      "population_sum_error": 0.0
+    },
+    {
+      "orbitals": 8,
+      "dimension": 16,
+      "removed_H_symmetry_error_eV": 6.592919246542214e-10,
+      "max_spin_pauli_difference": 7.237613654830969e-05,
+      "population_sum_error": 0.0
+    },
+    {
+      "orbitals": 16,
+      "dimension": 32,
+      "removed_H_symmetry_error_eV": 1.1437696707059387e-09,
+      "max_spin_pauli_difference": 8.369972806221078e-05,
+      "population_sum_error": 0.0
+    },
+    {
+      "orbitals": 32,
+      "dimension": 64,
+      "removed_H_symmetry_error_eV": 2.4002032911209795e-09,
+      "max_spin_pauli_difference": 0.00010259881310263471,
+      "population_sum_error": 0.0
+    }
+  ],
+  "physical_spin": "Three 2N-by-2N operators 2S/hbar, picture-changed with the same contracted nuclear X2C decoupling.",
+  "limitation": "Finite generated pair, PBE/def2-SVP scalar density with nuclear one-electron SOC; not a film network or full two-electron relativistic response.",
+  "producer_sha256": "2b3ea2a3766b7559bcad45cb6156f31da1c54121c4895fc4d3688e9ab30d866f"
+}

@@ -1,0 +1,50 @@
+sheet,cell,cell_type,original_value
+Fig 4a StC conversion ,B1,s,ISHE
+Fig 4a StC conversion ,C1,s,ICISS x 5
+Fig 4a StC conversion ,A2,s,S- A
+Fig 4a StC conversion ,B2,n,1.8800000000000001E-2
+Fig 4a StC conversion ,C2,n,-9.4000000000000004E-3
+Fig 4a StC conversion ,A3,s,S- B
+Fig 4a StC conversion ,B3,n,2.1499999999999998E-2
+Fig 4a StC conversion ,C3,n,-2.6970000000000001E-2
+Fig 4a StC conversion ,A4,s,R- C
+Fig 4a StC conversion ,B4,n,1.9300000000000001E-2
+Fig 4a StC conversion ,C4,n,2.954E-2
+Fig 4a StC conversion ,A5,s,R- D
+Fig 4a StC conversion ,B5,n,0.1149
+Fig 4a StC conversion ,C5,n,9.5000000000000001E-2
+Fig 4a mobility,A1,s,Sample(printing speed)
+Fig 4a mobility,B1,s,Para
+Fig 4a mobility,C1,s,Perp
+Fig 4a mobility,A2,s,S-A(2.5)
+Fig 4a mobility,B2,n,9.6240000000000006E-2
+Fig 4a mobility,C2,n,7.3039999999999994E-2
+Fig 4a mobility,A3,s,S-B(5)
+Fig 4a mobility,B3,n,0.12914
+Fig 4a mobility,C3,n,0.14782999999999999
+Fig 4a mobility,A4,s,R-C(6)
+Fig 4a mobility,B4,n,0.28125
+Fig 4a mobility,C4,n,0.25342999999999999
+Fig 4a mobility,A5,s,R-D(50)
+Fig 4a mobility,B5,n,0.6
+Fig 4a mobility,C5,n,0.71435999999999999
+Fig 4b spin relaxation,A1,s,Mobility
+Fig 4b spin relaxation,B1,s,"ts,ISHE-1"
+Fig 4b spin relaxation,C1,s,Mobility
+Fig 4b spin relaxation,D1,s,"ts,ICISS-1"
+Fig 4b spin relaxation,A2,n,8.1000000000000003E-2
+Fig 4b spin relaxation,B2,n,2.8571399999999998
+Fig 4b spin relaxation,C2,n,7.3039999999999994E-2
+Fig 4b spin relaxation,D2,n,0.28571000000000002
+Fig 4b spin relaxation,A3,n,0.15
+Fig 4b spin relaxation,B3,n,6.6666699999999999
+Fig 4b spin relaxation,C3,n,0.14782999999999999
+Fig 4b spin relaxation,D3,n,0.625
+Fig 4b spin relaxation,A4,n,0.3
+Fig 4b spin relaxation,B4,n,11.11111
+Fig 4b spin relaxation,C4,n,0.25342999999999999
+Fig 4b spin relaxation,D4,n,0.83333000000000002
+Fig 4b spin relaxation,A5,n,0.6
+Fig 4b spin relaxation,B5,n,16.66667
+Fig 4b spin relaxation,C5,n,0.71435999999999999
+Fig 4b spin relaxation,D5,n,2.5

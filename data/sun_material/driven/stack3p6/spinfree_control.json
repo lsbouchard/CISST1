@@ -1,0 +1,33 @@
+{
+  "rows": [
+    {
+      "probe_energy_eV": 0.002,
+      "angular_frequency_ps_inverse": 3.0385348976190207,
+      "susceptibility_real_per_eV": 2.6130587475217246,
+      "susceptibility_imag_per_eV": 0.15103953273832543,
+      "continuity_norm": 2.8875544463925996e-06,
+      "iterations": 64,
+      "residual": 9.196025178658103e-12,
+      "phonon_charge_response_abs": 6.419844466134402e-14,
+      "model": "SOC",
+      "phase_time_ps": 0.01902292217004644,
+      "closed_electronic_spin_commutator_eV": 0.004491032450933347
+    },
+    {
+      "probe_energy_eV": 0.002,
+      "angular_frequency_ps_inverse": 3.0385348976190207,
+      "susceptibility_real_per_eV": 2.6130667747545706,
+      "susceptibility_imag_per_eV": 0.1510402232791275,
+      "continuity_norm": 2.887554220088385e-06,
+      "iterations": 64,
+      "residual": 9.196125473539045e-12,
+      "phonon_charge_response_abs": 4.004591777990305e-23,
+      "model": "spin_free",
+      "phase_time_ps": 0.019022950703446832,
+      "closed_electronic_spin_commutator_eV": 0.0
+    }
+  ],
+  "contact_escape_time_ps": 0.02194039855158692,
+  "producer_sha256": "2137217f0a9ab1283c636bdb927af43d87e9c35343f21cd421545698f5a565da",
+  "interpretation": "Bare Pauli spin used for a matched SOC on/off control. Spin-independent electron-phonon vertices conserve total bare spin when SOC is absent. A finite response phase in that limit is not intrinsic spin-lattice relaxation."
+}
