@@ -2,6 +2,8 @@
 """Independent regression tests for contacts and reciprocal device dynamics."""
 
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import patch
 import numpy as np
 from scipy.integrate import solve_bvp
@@ -9,9 +11,19 @@ from scipy.integrate import solve_bvp
 from solve_contact_transparency import solve_profile, contact_observables, residuals
 from reciprocal_device import Device, slowest_pole, asymmetric_pole, infer_parameters
 import validate_outputs as validator
+import solve_contact_transparency as contacts
 
 
 class ContactTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.fixture = TemporaryDirectory()
+        cls.addClassCleanup(cls.fixture.cleanup)
+        cls.fixture_path = Path(cls.fixture.name)
+        with patch.object(contacts, 'DATA', cls.fixture_path), \
+                patch.object(contacts, 'FIG', cls.fixture_path):
+            contacts.main()
+
     def test_independent_bvp(self):
         for L, tl, tr, pe in [(2., 1., 1., 0.), (3., .3, 2., 1.5), (3., 2., .3, -1.5), (2., 0., 0., 2.)]:
             x = np.linspace(0, L, 101)
@@ -50,7 +62,8 @@ class ContactTests(unittest.TestCase):
         original = validator.read_rows
         for mode in ["nan", "forgery"]:
             def changed(filename):
-                rows = [dict(r) for r in original(filename)]
+                with patch.object(validator, 'DATA', self.fixture_path):
+                    rows = [dict(r) for r in original(filename)]
                 if mode == "nan" and filename == "contact_validation.csv":
                     rows[0]["max_abs_ode_residual"] = "nan"
                 if mode == "forgery" and filename == "contact_transparency.csv":
