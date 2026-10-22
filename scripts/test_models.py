@@ -10,7 +10,7 @@ from scipy.integrate import solve_bvp
 
 from solve_contact_transparency import solve_profile, contact_observables, residuals
 from reciprocal_device import Device, slowest_pole, asymmetric_pole, infer_parameters
-import validate_outputs as validator
+import check_outputs as checker
 import solve_contact_transparency as contacts
 
 
@@ -58,13 +58,13 @@ class ContactTests(unittest.TestCase):
             mean = solve_profile(L, 0., absorbing=True).average()
             self.assertAlmostEqual(mean, 1-2*np.tanh(L/2)/L, delta=1e-10)
 
-    def test_validator_rejects_nan_and_forgery(self):
-        original = validator.read_rows
+    def test_checker_rejects_nan_and_forgery(self):
+        original = checker.read_rows
         for mode in ["nan", "forgery"]:
             def changed(filename):
-                with patch.object(validator, 'DATA', self.fixture_path):
+                with patch.object(checker, 'DATA', self.fixture_path):
                     rows = [dict(r) for r in original(filename)]
-                if mode == "nan" and filename == "contact_validation.csv":
+                if mode == "nan" and filename == "contact_checks.csv":
                     rows[0]["max_abs_ode_residual"] = "nan"
                 if mode == "forgery" and filename == "contact_transparency.csv":
                     for r in rows:
@@ -74,9 +74,9 @@ class ContactTests(unittest.TestCase):
                                         "left_outward_flux_norm", "right_outward_flux_norm", "total_outward_flux_norm"):
                                 r[key] = "0"
                 return rows
-            with patch.object(validator, "read_rows", changed):
+            with patch.object(checker, "read_rows", changed):
                 with self.assertRaises(AssertionError):
-                    validator.validate_contacts()
+                    checker.check_contacts()
 
 
 class ReciprocalTests(unittest.TestCase):
@@ -291,7 +291,7 @@ class SpectralTests(unittest.TestCase):
             loaded = np.linalg.eigvalsh(np.diag(rates)+alpha*np.outer(vertex, vertex))
             self.assertAlmostEqual(loaded[0], .1)
             self.assertAlmostEqual(loaded[1], 1.)
-        # A degenerate level has a PSD sum of residues, not necessarily rank one.
+        # A degenerate level has a positive-semidefinite sum of residues.
         overlaps = np.array([[1., 2., 3.], [2., -1., 1.]])
         residue = overlaps.T@overlaps
         self.assertLess(residue[0, 1]**2, residue[0, 0]*residue[1, 1])

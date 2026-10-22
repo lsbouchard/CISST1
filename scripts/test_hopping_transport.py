@@ -55,7 +55,7 @@ class HoppingTests(unittest.TestCase):
                                    float(poisson_population(time, a, target, r, gamma)), places=13)
 
     def test_poisson_count_average(self):
-        # Average the exact fixed-count result, not a deterministic mean count.
+        # Average over the Poisson distribution of event counts.
         from scipy.stats import poisson
         t, r, a, target = 0.6, 5, 0.65, 0.9
         count = np.arange(101)

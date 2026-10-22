@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate generated numerical data against the manuscript equations."""
+"""Check generated numerical data against the manuscript equations."""
 
 from pathlib import Path
 import csv
@@ -35,7 +35,7 @@ def assert_close(actual, expected, label, rtol=2e-12, atol=1e-14):
         )
 
 
-def validate_constants():
+def check_constants():
     rows = read_rows("model_constants.csv")
     actual = {row["constant"]: float(row["value"]) for row in rows}
     expected = {
@@ -50,7 +50,7 @@ def validate_constants():
         assert_close(actual[key], value, key, rtol=0.0, atol=0.0)
 
 
-def validate_barnett():
+def check_barnett():
     rows = read_rows("barnett_estimate.csv")
     if len(rows) != 601:
         raise AssertionError(f"expected 601 Barnett rows, found {len(rows)}")
@@ -101,7 +101,7 @@ def parse_tex_number(cell):
     return float(mantissa) * 10.0 ** int(exponent.rstrip("}"))
 
 
-def validate_barnett_table():
+def check_barnett_table():
     table_path = TABLES / "barnett_table.tex"
     rows = []
     for line in table_path.read_text(encoding="utf-8").splitlines():
@@ -121,7 +121,7 @@ def validate_barnett_table():
         assert_close(percent_shown, percent, f"table P_B[{index}]", rtol=6e-3)
 
 
-def validate_relaxation():
+def check_relaxation():
     rows = read_rows("relaxation_response.csv")
     if len(rows) != 800:
         raise AssertionError(f"expected 800 relaxation rows, found {len(rows)}")
@@ -137,7 +137,7 @@ def validate_relaxation():
         assert_close(as_float(row, "lag_deg"), lag, f"lag[{index}]")
 
 
-def validate_length_scaling():
+def check_length_scaling():
     rows = read_rows("length_scaling.csv")
     if len(rows) != 700:
         raise AssertionError(f"expected 700 length rows, found {len(rows)}")
@@ -163,7 +163,7 @@ def validate_length_scaling():
         )
 
 
-def validate_diffusion_map():
+def check_diffusion_map():
     rows = read_rows("diffusion_landscape_grid.csv")
     if len(rows) != 200 * 220:
         raise AssertionError(f"expected 44000 diffusion rows, found {len(rows)}")
@@ -174,9 +174,9 @@ def validate_diffusion_map():
         assert_close(as_float(row, "ell_s_nm"), ell_nm, f"ell_s[{index}]")
 
 
-def validate_contacts():
-    validation = read_rows("contact_validation.csv")
-    expected_validation_cases = {
+def check_contacts():
+    checks = read_rows("contact_checks.csv")
+    expected_checks_cases = {
         "absorbing",
         "partial",
         "reflecting",
@@ -184,9 +184,9 @@ def validate_contacts():
         "asymmetric_negative_drift",
         "reflecting_with_drift",
     }
-    if len(validation) != len(expected_validation_cases) or {row["case"] for row in validation} != expected_validation_cases:
-        raise AssertionError("contact validation cases are incomplete")
-    for row in validation:
+    if len(checks) != len(expected_checks_cases) or {row["case"] for row in checks} != expected_checks_cases:
+        raise AssertionError("contact checks cases are incomplete")
+    for row in checks:
         for key in ("max_abs_ode_residual", "max_abs_boundary_residual", "max_abs_balance_residual"):
             value = as_float(row, key)
             if not math.isfinite(value) or value < 0:
@@ -208,7 +208,7 @@ def validate_contacts():
         for i, value in enumerate(lengths):
             assert_close(value, .05 + (8. - .05) * i / 219, f"contact length grid {case}[{i}]")
     from solve_contact_transparency import solve_profile, residuals
-    for row in validation:
+    for row in checks:
         if row["case"] in {"absorbing", "partial", "reflecting"}:
             continue
         L = as_float(row, "length_over_ell")
@@ -224,8 +224,7 @@ def validate_contacts():
         total_flux = as_float(row, "total_outward_flux_norm")
         if row["case"] not in {"partial", "reflecting", "absorbing"}:
             raise AssertionError(f"unknown contact case: {row['case']}")
-        # An independent zero-drift hyperbolic solution checks actual profiles,
-        # not just algebraic relations between values stored by the generator.
+        # Compare profiles against the zero-drift hyperbolic solution.
         t = math.tanh(length / 2)
         if row["case"] == "absorbing":
             expected_mean, expected_flux = 1 - 2 * t / length, t
@@ -270,7 +269,7 @@ def validate_contacts():
             assert_close(average, 1.0, f"reflecting mean[{index}]")
 
 
-def validate_device_outputs():
+def check_device_outputs():
     from reciprocal_device import Device, slowest_pole, infer_parameters, node_rate
     device = Device()
     rows = read_rows("device_admittance.csv")
@@ -328,7 +327,7 @@ def validate_device_outputs():
     assert_close(summary["reduced_chi_squared"], sum(fit.fun**2)/15, "reduced chi squared", rtol=1e-8)
 
 
-def validate_robustness():
+def check_robustness():
     from robustness import contact_fits, length_information, load_data, port_data, elimination_data
     samples, fits = contact_fits()
     expected_sets = [("contact_misspecification.csv", samples),
@@ -362,7 +361,7 @@ def validate_robustness():
         np.testing.assert_allclose(actual[key], value, rtol=1e-12)
 
 
-def validate_spectral_outputs():
+def check_spectral_outputs():
     from spectral_tests import example_data
     modes, frequency, loads, summary = example_data()
     for filename, expected in [("spectral_modes.csv", modes), ("spectral_admittance.csv", frequency),
@@ -386,7 +385,7 @@ def validate_spectral_outputs():
             assert_close(actual[key], value, key, rtol=1e-8, atol=1e-10)
 
 
-def validate_hahn_outputs():
+def check_hahn_outputs():
     from hahn_transport import example_data
     alignment, transit, baths, summary = example_data()
     for filename, expected in [("hahn_alignment.csv", alignment), ("hahn_soc_transit.csv", transit),
@@ -414,7 +413,7 @@ def validate_hahn_outputs():
             assert_close(actual[key], value, key, rtol=1e-9, atol=1e-12)
 
 
-def validate_hopping_outputs():
+def check_hopping_outputs():
     rows = read_rows("hopping_event_count.csv")
     if len(rows) != 3003:
         raise AssertionError("incorrect hopping event-count sample count")
@@ -432,14 +431,14 @@ def validate_hopping_outputs():
         assert_close(float(row["hop_rate_over_wait_rate"]), ratio, "hopping clock ratio")
         assert_close(float(row["events"]), 100, "waiting-loss count", rtol=0, atol=0)
         assert_close(float(row["epsilon"]), 0.02, "waiting-loss epsilon", rtol=0, atol=0)
-        # Independently sum the finite affine recurrence rather than reuse its quotient.
+        # Sum the finite affine recurrence.
         contraction = 0.98 * ratio / (ratio + 1)
         expected = 0.02 * math.fsum(contraction**j for j in range(100))
         assert_close(float(row["polarization_over_target"]), expected, "hopping waiting loss")
         assert_close(float(row["loss_free"]), 1 - 0.98**100, "hopping loss-free limit")
 
 
-def validate_figure_files(skip_transport=False):
+def check_figure_files(skip_transport=False):
     expected = {
         "fig_model_schematic.pdf",
         "fig_barnett_estimate.pdf",
@@ -477,26 +476,26 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--skip-transport', action='store_true')
     args = parser.parse_args()
-    validate_constants()
-    validate_barnett()
-    validate_barnett_table()
-    validate_relaxation()
-    validate_length_scaling()
-    validate_diffusion_map()
-    validate_contacts()
-    validate_device_outputs()
-    validate_robustness()
-    validate_spectral_outputs()
-    validate_hahn_outputs()
-    validate_quantum_outputs()
-    validate_hopping_outputs()
-    validate_microscopic_controls()
-    validate_alignment_extensions()
-    validate_figure_files(skip_transport=args.skip_transport)
-    print("Validated constants, table, figures, and all generated numerical data.")
+    check_constants()
+    check_barnett()
+    check_barnett_table()
+    check_relaxation()
+    check_length_scaling()
+    check_diffusion_map()
+    check_contacts()
+    check_device_outputs()
+    check_robustness()
+    check_spectral_outputs()
+    check_hahn_outputs()
+    check_quantum_outputs()
+    check_hopping_outputs()
+    check_microscopic_controls()
+    check_alignment_extensions()
+    check_figure_files(skip_transport=args.skip_transport)
+    print("Output checks passed.")
 
 
-def validate_alignment_extensions():
+def check_alignment_extensions():
     from scipy.optimize import minimize_scalar
     from spatial_bath import sampled_dynamics
     from hahn_transport import Helix
@@ -516,7 +515,7 @@ def validate_alignment_extensions():
     if len(examples) != 9:
         raise AssertionError("incomplete lifetime examples")
     for row in examples:
-        t1 = float(row["hypothetical_matched_T1_ps"])*1e-12
+        t1 = float(row["input_T1_ps"])*1e-12
         n, temperature = float(row["active_turns"]), float(row["temperature_K"])
         budget = math.pi*n*HBAR/(KB*temperature*t1)
         assert_close(float(row["C"]), budget, "SI thermal budget")
@@ -545,7 +544,7 @@ def validate_alignment_extensions():
             raise AssertionError("spatial bath scale separation differs from manuscript")
 
 
-def validate_microscopic_controls():
+def check_microscopic_controls():
     rows = read_rows('kramers_hopping_controls.csv')
     if len(rows) != 200:
         raise AssertionError('Expected 40 cases with five times each.')
@@ -558,7 +557,7 @@ def validate_microscopic_controls():
             raise AssertionError('Nonpositive Kramers control.')
 
 
-def validate_quantum_outputs():
+def check_quantum_outputs():
     from quantum_helix import example_data
     turns, scales, quantum, summary = example_data()
     for filename, expected in [("alignment_turns.csv", turns), ("orbital_recoil_scales.csv", scales),

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Electrical spectral weights and certified fast-mode truncation bounds.
+"""Electrical spectral weights and fast-mode truncation bounds.
 
 Inputs use the SI conventions of reciprocal_device.Device. Figure inputs are
-synthetic reference units. Bounds exclude measurement and model uncertainty.
+dimensionless reference units.
 """
 
 import json
@@ -25,8 +25,8 @@ def tail_bracket(rate, weight, dc_tail, cutoff, alpha):
     """Bracket first visible loaded rate from one mode and a gapped dc tail.
 
     rate, cutoff [1/s]; weight [S/m^2/s]; dc_tail [S/m^2]; alpha [ohm m^2].
-    The caller must establish that all omitted visible rates exceed cutoff.
-    Raises ValueError when the sufficient gap condition cannot be certified.
+    cutoff is a lower bound on omitted visible rates. The upper bound lies
+    below cutoff.
     """
     values = np.asarray([rate, weight, dc_tail, cutoff, alpha])
     if not np.isfinite(values).all() or min(rate, weight) <= 0:
@@ -38,7 +38,7 @@ def tail_bracket(rate, weight, dc_tail, cutoff, alpha):
     shift = alpha * weight / (1 + alpha * dc_tail)
     upper = rate + shift
     if upper >= cutoff:
-        raise ValueError("unresolved-mode gap does not certify this load")
+        raise ValueError("loaded upper bound reaches the omitted-mode cutoff")
     if dc_tail == 0:
         return upper, upper
     # Solve for a dimensionless shift fraction to avoid pole singularities and
@@ -123,7 +123,7 @@ def main():
     axes[0].legend(fontsize=8, frameon=False)
     load = [r["RG"] for r in loads]
     axes[1].fill_between(load, [r["lower_rate"] for r in loads], [r["upper_rate"] for r in loads],
-                         color="#a4d9bf", label="Certified fast-mode bounds")
+                         color="#a4d9bf", label="Fast-mode bounds")
     axes[1].semilogx(load, [r["exact_rate"] for r in loads], color="#202020", label="Full device")
     axes[1].semilogx(load, [r["omitted_tail_rate"] for r in loads], color="#8a4c91", ls=":",
                     label="Fast modes discarded")

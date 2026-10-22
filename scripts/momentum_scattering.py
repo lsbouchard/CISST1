@@ -7,7 +7,7 @@ from hahn_transport import SZ,IDENTITY
 
 
 def scattering(model,energy=1.2,phonon_energy=.4,sound_energy=1.,states=3):
-    """Exact finite phonon-number resolvent; incoming phonon vacuum, no Fermi sea."""
+    """Finite phonon-number resolvent for one electron and a phonon vacuum."""
     if states < 2 or int(states) != states:
         raise ValueError("at least two phonon states per oscillator required")
     H,_ = model.operators()
@@ -53,8 +53,8 @@ def born_ground(model,energy=1.2,phonon_energy=.4,sound_energy=1.):
 def elastic_box_decay(model,times,lead_sites=100,temperature=.25,mu=1.):
     """Independent equilibrium field-removal dynamics in long finite leads.
 
-    Exact thermal matrix derivative and unitary propagation; useful before
-    reflections return from the lead ends, not a biased phonon calculation.
+    Thermal matrix derivative and unitary propagation on times shorter than
+    the lead-end reflection time.
     """
     from scipy.linalg import eigh
     from scipy.special import expit

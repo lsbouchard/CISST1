@@ -2,8 +2,8 @@
 """Conserving finite helical junction with a thermal Rashba-amplitude bath.
 
 Reference units: energy t, time hbar/t, particle current t/hbar. All matrices
-act on C^(2*sites), ordered (site, physical spin up/down). No Barnett Zeeman
-term or spin-relaxation target is added to the static laboratory Hamiltonian.
+act on C^(2*sites), ordered (site, physical spin up/down). The static
+laboratory Hamiltonian contains orbital hopping and helical Rashba SOC.
 """
 from dataclasses import dataclass
 import numpy as np
@@ -231,10 +231,9 @@ class Solution:
         return hermitian(np.trapezoid(self.occupied, self.energies, axis=0)/(2*np.pi))
 
     def observables(self):
-        """Lead currents are INTO the channel; spin-rate uses sigma_z, not Sz.
+        """Lead currents point into the channel; spin-rate is weighted by sigma_z.
 
-        Net drain ratio and gross extraction polarization are distinct outputs.
-        Convert sigma_z rate to spin angular momentum current by hbar/2.
+        Spin angular-momentum current equals (hbar/2)*spin_rate.
         """
         spin = np.kron(np.eye(self.model.sites), SZ)
         incoming = np.einsum('peij,eji->pe', self.lead_in, self.empty).real
@@ -298,10 +297,9 @@ def solve(model=Junction(), bath=None, energies=None, chemical_potentials=(1.4, 
           basis=None, lead_occupations=None):
     """Full spin-matrix Fock+Hartree SCBA with Fermi leads and thermal phonons.
 
-    Convergence is checked against the unmixed self-energy fixed point. Energy
-    window, grid, bath quadrature and approximation errors need separate tests.
-    Optional spin-independent occupations (2,NE), between 0 and 1, permit a
-    controlled dilute-beam comparison; those reservoirs are not Fermi baths.
+    The residual is evaluated at the unmixed self-energy fixed point.
+    Optional spin-independent occupations have shape (2,NE), with values
+    between 0 and 1, and replace the Fermi lead distributions.
     """
     bath = ThermalBath.ohmic() if bath is None else bath
     energies = energy_grid() if energies is None else np.asarray(energies, dtype=float)
@@ -387,8 +385,7 @@ def scalar_gauge_transmission(model, energies):
 def dilute_scattering(model, energy, phonon_energy=.4, states=4, source=0, return_retarded=False):
     """Exact truncated one-electron, ground-phonon multichannel scattering.
 
-    No Fermi sea is modeled here. This is an independent dilute/vacuum benchmark,
-    not a replacement for the finite-occupation SCBA calculation.
+    One incident electron and a phonon vacuum define the incoming state.
     """
     if not isinstance(states, (int, np.integer)) or states < 2 or source not in (0, 1) or not np.isfinite([energy, phonon_energy]).all() or phonon_energy <= 0:
         raise ValueError("at least two phonon states, positive energy, and source 0/1 required")

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regenerate the finite-junction benchmark, controls and conditional feasibility map."""
+"""Finite-junction transport, control cases, and parameter map."""
 from dataclasses import asdict, replace
 from pathlib import Path
 import argparse
@@ -26,7 +26,7 @@ def write_rows(name, rows):
 
 
 def elastic_dwell(model, energy=1.):
-    """Spin-averaged elastic injectivity time [hbar/t], not a directed active time."""
+    """Spin-averaged elastic injectivity time [hbar/t]."""
     H, _ = model.operators()
     sigma, gamma = model.embeddings(np.array([energy]))
     GR = np.linalg.inv(energy*np.eye(len(H))-H-sigma[:, 0].sum(axis=0))
@@ -35,7 +35,7 @@ def elastic_dwell(model, energy=1.):
 
 def main(resume=False):
     DATA.mkdir(parents=True, exist_ok=True)
-    # Partial reruns must not retain a completed metadata record from older data.
+    # Clear metadata before starting a new run.
     (DATA/'parameters.json').unlink(missing_ok=True)
     base = Junction()
     cache = {}
@@ -166,9 +166,9 @@ def main(resume=False):
             scattering.append(dict(phonon_states=states, eta=eta, **dilute_scattering(model, 1.2, states=states)))
     write_rows('dilute_scattering.csv', scattering)
     resolved = [r for r in map_rows if r['numerically_resolved']]
-    summary = dict(status='synthetic finite-junction benchmark; not an experimental fit or material identification',
+    summary = dict(status='finite-junction transport',
                    method='Full spin-matrix Fock+Hartree SCBA; spin-degenerate finite-band Fermi leads; thermal Ohmic amplitude bath',
-                   provenance={**fingerprint, 'generator_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest()},
+                   sources={**fingerprint, 'generator_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest()},
                    units=dict(energy='t', time='hbar/t', particle_current='t/hbar', spin_rate='sigma_z-weighted particle current; multiply by hbar/2',
                               spin_torque='t', heat_current='t^2/hbar'),
                    reference_model=asdict(base), reference_temperature=.15, reference_mu=[1.4, .6],
@@ -176,12 +176,7 @@ def main(resume=False):
                    reference=reference, reference_relative_discretization_differences=differences,
                    max_resolved_net_Pz=float(max(abs(r['net_spin_per_particle_right']) for r in resolved)),
                    max_tested_net_Pz=float(max(abs(r['net_spin_per_particle_right']) for r in map_rows+variations)),
-                   resolved_map_points=len(resolved), total_map_points=len(map_rows),
-                   scientific_limits=['SCBA is a weak-coupling approximation; numerical convergence does not certify its physical accuracy',
-                                      'No unique scalar T1 is extracted from a steady-state calculation',
-                                      'Gross extraction polarization is not the same as source-resolved transmission',
-                                      'Elastic reference dwell time is not a directed active alignment time',
-                                      'Material SOC, effective mass and phonon vertex remain unmeasured inputs'])
+                   resolved_map_points=len(resolved), total_map_points=len(map_rows))
     (DATA/'parameters.json').write_text(json.dumps(summary, indent=2, allow_nan=False)+'\n')
     write_figures(map_rows, variations, controls)
     print(json.dumps(summary, indent=2, allow_nan=False), flush=True)
@@ -203,7 +198,7 @@ def write_figures(map_rows, variations, controls):
     axes[1].plot([r['value'] for r in contact], [100*r['extraction_Pz_right'] for r in contact], color='#ad3d38', marker='s', label='Gross extraction')
     axes[1].set(xlabel='Contact hopping / t', ylabel='Physical-spin signal (%)', title='(b) Contacts and observable')
     axes[1].legend(frameon=False, fontsize=8)
-    fig.savefig(FIGURES/'fig_junction_feasibility.pdf', metadata={**METADATA, 'Title': 'Conditional finite-junction feasibility'})
+    fig.savefig(FIGURES/'fig_junction_feasibility.pdf', metadata={**METADATA, 'Title': 'Finite-junction parameter map'})
     plt.close(fig)
     fig, axes = plt.subplots(1, 2, figsize=(7.1, 2.9), layout='constrained')
     controls_by_name = {r['check']: r for r in controls}
@@ -229,11 +224,11 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument('--resume', action='store_true', help='reuse checkpoints only when solver, runtime and inputs match')
-    modes.add_argument('--plots-only', action='store_true', help='validate stored data and regenerate figures without repeating the full scan')
+    modes.add_argument('--plots-only', action='store_true', help='check stored data and regenerate figures without repeating the full scan')
     args = parser.parse_args()
     if args.plots_only:
-        from validate_junction import main as validate, read
-        validate()
+        from check_junction import main as check, read
+        check()
         write_figures(read('feasibility.csv'), read('variations.csv'), read('controls.csv'))
     else:
         main(resume=args.resume)

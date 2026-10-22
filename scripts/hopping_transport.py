@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Conditional directed hopping with active alignment and unbiased waiting loss."""
+"""Directed hopping with active alignment and unbiased waiting loss."""
 
 import numpy as np
 from generate_figures import configure_plotting, save_pdf, write_csv

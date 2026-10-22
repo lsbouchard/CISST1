@@ -4,7 +4,7 @@
 Bath dispersion omega_q=c_s*|q|, symmetric Ohmic weights with q cutoff q_c.
 mach=v_z/c_s is signed; omega_c=c_s*q_c [1/s]; theta=kB*T/(hbar*omega_c).
 The exactly sonic path has a zero-frequency delta peak and is excluded.
-The model is a small-recoil trajectory example, not a polymer phonon spectrum.
+Small-recoil trajectory approximation.
 """
 import json
 import numpy as np
@@ -18,15 +18,14 @@ def _check(mach, theta, omega_c):
     if not np.isfinite([mach, theta, omega_c]).all() or min(theta, omega_c) <= 0:
         raise ValueError("finite velocity and positive temperature/cutoff required")
     if abs(mach) == 1:
-        raise ValueError("sonic sampling is singular; a Markov spectrum is not defined")
+        raise ValueError("singular spectrum at |mach|=1")
 
 
 def log_branch_spectrum(frequency, mach, theta=.2, omega_c=1.):
     """Log of two nonnegative spectral contributions, each in seconds.
 
     Branch epsilon=+/-1 labels the wavevector of an annihilation mode.
-    A creation event has the reversed spectral q. Keeping that distinction
-    is essential when applying the wavevector-resolved KMS identity.
+    A creation event has the reversed spectral q.
     """
     _check(mach, theta, omega_c)
     if not np.isfinite(frequency):
@@ -42,7 +41,7 @@ def log_branch_spectrum(frequency, mach, theta=.2, omega_c=1.):
 
 
 def spectrum(frequency, mach, theta=.2, omega_c=1.):
-    """Positive sampled S_v(frequency) [s]. May underflow at enormous gaps."""
+    """Positive sampled S_v(frequency) [s]."""
     return float(np.exp(logsumexp(log_branch_spectrum(frequency, mach, theta, omega_c))))
 
 
@@ -55,12 +54,10 @@ def affinity(gap, mach, theta=.2, omega_c=1.):
 
 
 def sampled_dynamics(model, mach, turns=10.):
-    """Return physical Pz target/exit, rates, and weak-coupling diagnostics.
+    """Return physical Pz target/exit, rates, and scale ratios.
 
-    model is the existing Helix with physical rate units. mach must correspond
-    to its prescribed trajectory for a material interpretation.
-    tau_scale is a conservative nominal correlation scale, not a rigorous
-    exponential correlation time for the Ohmic bath's algebraic tail.
+    model is a Helix with physical rate units and axial speed mach*c_s.
+    tau_scale=max(1,1/theta)/(omega_c*min(|1-mach|,|1+mach|)).
     """
     if not np.isfinite(turns) or turns <= 0:
         raise ValueError("positive active turns required")
@@ -87,22 +84,21 @@ def infer_affinity(polarization, nz, gamma1, transit):
     """Infer sampled affinity from a calibrated spin-flux measurement.
 
     nz is the physical z component of the dressed unit axis. gamma1 [1/s]
-    and transit [s] must describe that same channel, bias, and preparation.
-    The returned affinity is dimensionless. Saturated or incompatible inputs
-    are rejected; experimental uncertainties are not inferred by this function.
+    and transit [s] refer to the same channel, bias, and preparation.
+    The returned affinity is dimensionless.
     """
     if not np.isfinite([polarization, nz, gamma1, transit]).all() or abs(polarization) > 1 or not 0 < abs(nz) <= 1 or min(gamma1, transit) <= 0:
         raise ValueError("physical polarization/axis and positive finite rate/transit required")
     ratio = -polarization/(nz*(-np.expm1(-gamma1*transit)))
     if abs(ratio) >= 1:
-        raise ValueError("saturated or incompatible input: finite affinity is not identifiable")
+        raise ValueError("affinity inversion requires |polarization/(nz*(1-exp(-gamma1*transit)))|<1")
     return float(2*np.arctanh(ratio))
 
 
 def inversion_threshold(gap_speed_ratio):
     """Critical |v|/c_s for nu/omega_c=gap_speed_ratio*|v|/c_s.
 
-    For this symmetric exponential-cutoff acoustic bath only. Returns infinity
+    Symmetric exponential-cutoff acoustic bath. Returns infinity
     if the positive ratio is >=2: then no finite supersonic speed inverts the
     populations. The threshold is independent of temperature and noise amplitude.
     """
@@ -143,14 +139,14 @@ def main():
         reference.append(dict(mach=mach, collective_target=model.target(),
                               collective_Pz_exit=float(model.polarization(200*np.pi/model.omega))))
     write_csv("spatial_bath_collective_reference.csv", reference)
-    metadata = dict(status="synthetic reciprocal acoustic amplitude bath; not a measured phonon spectrum",
+    metadata = dict(status="reciprocal acoustic amplitude bath",
                     theta=.2, zeta=.15, radius_over_pitch=.7, rho=1.,
                     g_over_abs_Omega=.01, active_turns=100, excluded_mach_interval=[.8, 1.2],
                     critical_mach=inversion_threshold(float(np.hypot(.15, .7*.15-1))),
                     maximum_rate_over_gap=max(r["max_rate_over_gap"] for r in rows),
                     maximum_rate_times_nominal_correlation_scale=max(r["max_rate_times_tau_scale"] for r in rows),
                     minimum_transit_over_nominal_correlation_scale=min(r["transit_over_tau_scale"] for r in rows),
-                    recoil_requirement="b_h*|q| << |k| for appreciably weighted modes; k not assigned")
+                    recoil_requirement="b_h*|q| << |k| for appreciably weighted modes")
     (ROOT/"data/spatial_bath_parameters.json").write_text(json.dumps(metadata, indent=2)+"\n")
     plt.rcParams.update({"font.size": 9, "axes.spines.top": False, "axes.spines.right": False})
     fig, axes = plt.subplots(1, 2, figsize=(7.1, 2.9), layout="constrained")

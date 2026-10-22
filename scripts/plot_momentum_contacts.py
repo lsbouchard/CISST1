@@ -3,7 +3,7 @@
 import csv
 import numpy as np
 from reciprocal_device import ROOT, METADATA, plt
-from contact_sweep import validate
+from contact_sweep import check
 
 
 def read(name):
@@ -12,7 +12,7 @@ def read(name):
 
 
 def main():
-    validate()
+    check()
     steady, spectra, decay = [read(name) for name in ('steady.csv', 'response.csv', 'relaxation.csv')]
     plt.rcParams.update({'font.size': 9, 'axes.spines.top': False, 'axes.spines.right': False})
     fig, axes = plt.subplots(2, 2, figsize=(7.1, 5.5), layout='constrained')

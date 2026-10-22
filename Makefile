@@ -3,11 +3,11 @@ export OMP_NUM_THREADS = 1
 export OPENBLAS_NUM_THREADS = 1
 export MKL_NUM_THREADS = 1
 
-.PHONY: all reproduce quick figures transport validate test
+.PHONY: all reproduce quick figures transport check test
 .NOTPARALLEL:
 all: reproduce
 
-reproduce: figures transport validate
+reproduce: figures transport check
 
 figures:
 	$(PYTHON) scripts/generate_figures.py
@@ -26,18 +26,18 @@ figures:
 
 transport:
 	$(PYTHON) scripts/benchmark_momentum.py --resume
-	$(PYTHON) scripts/validate_momentum.py --calculate-controls
+	$(PYTHON) scripts/check_momentum.py --calculate-controls
 	$(PYTHON) scripts/contact_sweep.py --calculate
 	$(PYTHON) scripts/plot_momentum_contacts.py
-	$(PYTHON) scripts/validate_momentum.py
+	$(PYTHON) scripts/check_momentum.py
 
 quick: figures test
-	$(PYTHON) scripts/validate_outputs.py --skip-transport
+	$(PYTHON) scripts/check_outputs.py --skip-transport
 
 test:
 	$(PYTHON) -m unittest discover -s scripts -p 'test_*.py'
 
-validate: test
-	$(PYTHON) scripts/validate_outputs.py
-	$(PYTHON) scripts/validate_momentum.py
+check: test
+	$(PYTHON) scripts/check_outputs.py
+	$(PYTHON) scripts/check_momentum.py
 	$(PYTHON) scripts/contact_sweep.py

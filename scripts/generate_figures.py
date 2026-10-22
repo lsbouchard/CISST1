@@ -207,7 +207,7 @@ def generate_barnett_outputs():
     axes[0].set_ylabel(r"equilibrium $P_{\rm B}$ (%)")
     axes[0].set_ylim(0, 105)
     axes[0].legend(frameon=False, loc="upper left")
-    axes[0].set_title("(a) Hypothetical thermal alignment", fontsize=8)
+    axes[0].set_title("(a) Thermal alignment", fontsize=8)
 
     axes[1].loglog(rates, field)
     axes[1].set_xlabel(r"hopping rate $R_{\rm hop}$ (s$^{-1}$)")
@@ -356,7 +356,7 @@ def generate_diffusion_landscape():
     ax.set_yscale("log")
     ax.set_xlabel(r"$T_1$ (ns)")
     ax.set_ylabel(r"$D_s$ (m$^2$ s$^{-1}$)")
-    ax.set_title("Kinematic map; continuum validity is not implied", fontsize=8)
+    ax.set_title("Kinematic map", fontsize=8)
     colorbar = fig.colorbar(
         color_mesh,
         ax=ax,

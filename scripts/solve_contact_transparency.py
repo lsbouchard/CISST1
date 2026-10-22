@@ -214,7 +214,7 @@ def main():
     ]
 
     rows = []
-    validation_rows = []
+    checks_rows = []
     for case_key, tau, absorbing, label in cases:
         case_ode_residual = 0.0
         case_boundary_residual = 0.0
@@ -262,7 +262,7 @@ def main():
                     "total_outward_flux_norm": left_flux + right_flux,
                 }
             )
-        validation_rows.append(
+        checks_rows.append(
             {
                 "case": case_key,
                 "length_over_ell": "range_0.05_to_8",
@@ -293,7 +293,7 @@ def main():
             tau_right,
             False,
         )
-        validation_rows.append(
+        checks_rows.append(
             {
                 "case": case_key,
                 "length_over_ell": length,
@@ -306,13 +306,13 @@ def main():
             }
         )
 
-    for validation in validation_rows:
-        if validation["max_abs_ode_residual"] > 1e-10:
-            raise RuntimeError(f"ODE validation failed: {validation}")
-        if validation["max_abs_boundary_residual"] > 1e-10:
-            raise RuntimeError(f"boundary validation failed: {validation}")
-        if validation["max_abs_balance_residual"] > 1e-10:
-            raise RuntimeError(f"balance validation failed: {validation}")
+    for checks in checks_rows:
+        if checks["max_abs_ode_residual"] > 1e-10:
+            raise RuntimeError(f"ODE checks failed: {checks}")
+        if checks["max_abs_boundary_residual"] > 1e-10:
+            raise RuntimeError(f"boundary checks failed: {checks}")
+        if checks["max_abs_balance_residual"] > 1e-10:
+            raise RuntimeError(f"balance checks failed: {checks}")
 
     output_csv = DATA / "contact_transparency.csv"
     with output_csv.open("w", newline="", encoding="utf-8") as handle:
@@ -324,15 +324,15 @@ def main():
         writer.writeheader()
         writer.writerows(rows)
 
-    validation_csv = DATA / "contact_validation.csv"
-    with validation_csv.open("w", newline="", encoding="utf-8") as handle:
+    checks_csv = DATA / "contact_checks.csv"
+    with checks_csv.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(
             handle,
-            fieldnames=list(validation_rows[0].keys()),
+            fieldnames=list(checks_rows[0].keys()),
             lineterminator="\n",
         )
         writer.writeheader()
-        writer.writerows(validation_rows)
+        writer.writerows(checks_rows)
 
     plt.rcParams.update(
         {
@@ -419,7 +419,7 @@ def main():
     )
     plt.close(fig)
 
-    print("Wrote", output_csv, validation_csv, "and contact figure")
+    print("Wrote", output_csv, checks_csv, "and contact figure")
 
 
 if __name__ == "__main__":

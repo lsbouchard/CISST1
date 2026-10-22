@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
-"""Publication layout for the generated bath comparison, without changing data.
-
-The original hahn_transport module also supplies Pauli operators to archived
-transport calculations. Keeping styling here preserves its provenance hash.
-Run after hahn_transport.py; make figures performs both steps.
-"""
+"""Plot the bath comparison from hahn_transport.py output."""
 import csv
 from reciprocal_device import ROOT, METADATA, plt
 

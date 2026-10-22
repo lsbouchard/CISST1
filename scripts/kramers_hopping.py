@@ -6,7 +6,7 @@ import numpy as np
 from scipy.linalg import expm
 
 ROOT = Path(__file__).resolve().parents[1]
-# Doublet coordinates must not be identified with physical spin without projection.
+# Pauli matrices in the Kramers-doublet basis.
 TAU = np.array([[[0, 1], [1, 0]], [[0, -1j], [1j, 0]], [[1, 0], [0, -1]]], dtype=complex)
 
 
@@ -18,7 +18,7 @@ def quaternion(amplitude, vector):
 
 
 def kernel(energies, amplitudes, beta):
-    """Classical-site quantum-doublet generator; energy and time units are synthetic.
+    """Classical-site quantum-doublet generator in dimensionless units.
 
     amplitudes[i,j] maps source j to destination i and reverse blocks are adjoints.
     Detailed-balanced scalar hopping factors multiply each operator channel.
@@ -53,7 +53,7 @@ def kernel(energies, amplitudes, beta):
 
 
 def polarization(state):
-    """Dimensionless doublet Bloch coordinates, not a physical-spin calibration."""
+    """Dimensionless Bloch coordinates in the Kramers-doublet basis."""
     n = state.shape[0]//2
     return np.array([np.trace(np.kron(np.eye(n), s) @ state).real for s in TAU])
 
@@ -81,7 +81,7 @@ def generate():
         writer.writerow(['case', 'time_reference_units', 'doublet_x', 'doublet_y', 'doublet_z', 'trace', 'minimum_eigenvalue'])
         writer.writerows(rows)
     assert max(abs(value) for row in rows for value in row[2:5]) < 1e-12
-    print('Verified 200 finite-time samples: no polarization from an unpolarized single-doublet hopping input.')
+    print('Wrote 200 finite-time samples to data/kramers_hopping_controls.csv.')
 
 
 if __name__ == '__main__':

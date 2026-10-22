@@ -172,7 +172,7 @@ def example_data():
                    base_Gamma1=down+up, base_target=base.target(),
                    SOC_scan=dict(zeta_max=.15, g_max=.08, transit_times=[100., 1000., 10000.]),
                    bath_scan=dict(g_over_omega=.04, helix_turns=10),
-                   status="synthetic mechanism calculations, not a fit to molecular data")
+                   status="helical Rashba alignment with a thermal bath")
     return buildup, soc, baths, summary
 
 

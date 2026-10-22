@@ -1,4 +1,4 @@
-"""Independent checks of finite-memory alignment, not material validation."""
+"""Tests for finite-memory spin alignment."""
 import unittest
 import numpy as np
 from scipy.linalg import expm

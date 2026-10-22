@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate every stored junction sample and recompute one full transport case."""
+"""Check every stored junction sample and recompute one full transport case."""
 import csv
 import hashlib
 import json
@@ -53,7 +53,7 @@ def check_observables(row):
                          row['gross_extraction_left']+row['gross_injection_left'],
                          row['gross_extraction_right']+row['gross_injection_right'], 1e-15)
     if abs(row['phonon_number_collision']) > 1e-7*particle_scale:
-        raise AssertionError('phonons do not conserve electron number')
+        raise AssertionError('electron-number balance failed')
     if row['density_min_eigenvalue'] < -1e-9 or row['density_max_eigenvalue'] > 1.003:
         raise AssertionError('unphysical density eigenvalue')
 
@@ -63,7 +63,7 @@ def main():
     for key, name in [('solver_sha256', 'junction_transport.py'),
                       ('pauli_source_sha256', 'hahn_transport.py'),
                       ('generator_sha256', 'benchmark_junction.py')]:
-        if summary['provenance'][key] != hashlib.sha256((ROOT/'scripts'/name).read_bytes()).hexdigest():
+        if summary['sources'][key] != hashlib.sha256((ROOT/'scripts'/name).read_bytes()).hexdigest():
             raise AssertionError('stored data belong to different source code')
     samples = {name: read(name+'.csv') for name in ['convergence', 'controls', 'feasibility', 'variations', 'dilute_scattering']}
     counts = dict(convergence=5, controls=7, feasibility=12, variations=14, dilute_scattering=16)
@@ -107,7 +107,7 @@ def main():
                        energy_grid(spacing=reference['energy_spacing_used']), tolerance=1e-11).observables()
     for key in ['particle_into_right', 'spin_sigma_into_right', 'extraction_Pz_right', 'net_spin_per_particle_right']:
         np.testing.assert_allclose(reference[key], recomputed[key], atol=1e-11, rtol=1e-7)
-    print('Validated all finite-junction data, controls, conservation, and a fresh transport case.')
+    print('Junction tests passed.')
 
 
 if __name__ == '__main__':

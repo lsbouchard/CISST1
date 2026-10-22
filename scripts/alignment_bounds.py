@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """Sharp thermal alignment envelope for a fixed number of active helical turns.
 
-This is conditional on the collective thermal bath, spin-independent flight,
-constant geometry/SOC ratio, and a matched population lifetime. It is not a
-bound on arbitrary CISS mechanisms or on a Hanle-fit lifetime.
+Collective thermal bath, spin-independent flight, constant geometry/SOC ratio,
+and population lifetime T1.
 """
 import json
 import numpy as np
@@ -71,13 +70,13 @@ def main():
         x, peak = maximum(budget)
         envelope.append(dict(C=budget, optimal_x=x, sharp_envelope=peak,
                              elementary_bound=min(1., budget)))
-    # These lifetimes are hypothetical, not assigned to any experimental sample.
+    # Population-lifetime sweep in picoseconds.
     values = []
     for ps in [1., 10., 25., 50., 70., 100., 400., 900., 2500.]:
         budget = thermal_budget(10, 300, ps*1e-12)
         x, peak = maximum(budget)
         omega = 2*KB*300*x/HBAR
-        values.append(dict(hypothetical_matched_T1_ps=ps, active_turns=10,
+        values.append(dict(input_T1_ps=ps, active_turns=10,
                            temperature_K=300, c=1., d=1., C=budget,
                            elementary_bound=min(1., budget), sharp_envelope=peak,
                            optimal_abs_Omega_per_s=omega,
@@ -88,9 +87,9 @@ def main():
     write_csv("thermal_alignment_envelope.csv", envelope)
     write_csv("thermal_alignment_examples.csv", values)
     write_csv("thermal_alignment_speed.csv", curves)
-    metadata = dict(status="conditional thermal-flight bounds; hypothetical matched lifetimes",
+    metadata = dict(status="thermal-flight alignment envelope; population-lifetime sweep",
                     constants=dict(hbar_J_s=HBAR, kB_J_per_K=KB),
-                    examples="Barnett-dominated c=d=1 limiting envelope; no finite zero-SOC signal is asserted",
+                    examples="Barnett-dominated c=d=1 limiting envelope",
                     optimization="T1 held fixed across traversal frequencies; upper envelope if T1 is bounded below")
     (ROOT/"data/thermal_alignment_parameters.json").write_text(json.dumps(metadata, indent=2)+"\n")
     plt.rcParams.update({"font.size": 9, "axes.spines.top": False, "axes.spines.right": False})

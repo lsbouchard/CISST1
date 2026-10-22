@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Passive contact-resolved spin/charge model; all example inputs are synthetic."""
+"""Passive contact-resolved spin/charge model."""
 
 from dataclasses import dataclass
 import csv
@@ -113,8 +113,8 @@ class Device:
 def asymmetric_pole(length, D, gamma, kappa_left, kappa_right):
     """Lowest scalar Robin rate for finite nonnegative, possibly unequal contacts.
 
-    This does not include local electrical feedback. A phase formulation avoids
-    multiplying large Biot numbers and covers a single reflecting interface.
+    Bare spin-diffusion operator with Robin boundary conditions. The phase
+    formulation covers large Biot numbers and a single reflecting interface.
     """
     if not np.isfinite([length, D, gamma, kappa_left, kappa_right]).all():
         raise ValueError("finite inputs required; use slowest_pole for two absorbing contacts")
@@ -168,7 +168,7 @@ def infer_parameters(lengths, rates, relative_sigma=0.02):
                         xtol=1e-12, ftol=1e-12, gtol=1e-12)
     singular = np.linalg.svd(fit.jac, compute_uv=False)
     if not fit.success or fit.active_mask.any() or singular[-1] <= 1e-8 * singular[0]:
-        raise ValueError("fit failed or parameters are locally unidentifiable; broaden the length range")
+        raise ValueError("fit failed or parameters are locally unidentifiable")
     covariance = np.linalg.inv(fit.jac.T @ fit.jac)
     fit.parameter_scales = np.array([rate_scale * length_scale**2, rate_scale, rate_scale * length_scale])
     fit.x += np.log(fit.parameter_scales)

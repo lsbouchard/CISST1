@@ -61,7 +61,7 @@ def read_rows():
         return list(csv.DictReader(stream))
 
 
-def validate():
+def check():
     metadata = json.loads((DATA/'contact_sweep_parameters.json').read_text())
     assert metadata['source_hashes'] == fingerprint(), 'contact sweep source has changed'
     rows = read_rows()
@@ -75,7 +75,7 @@ def validate():
         fine = float(lookup[contact, 'fine']['integrated_response_time'])
         differences.append(abs(medium/fine-1))
     assert max(differences) < .01, differences
-    # Recomputed anchor points must agree with the original stored calculation.
+    # Compare the three contacts shared with the frequency-response calculation.
     with (DATA/'steady.csv').open() as stream:
         anchors = list(csv.DictReader(stream))
     for label, contact in [('weak_contact', .7), ('finite_q', 1.), ('strong_contact', 1.4)]:
@@ -125,10 +125,10 @@ def main():
                         energy_window=[-5, 9], chemical_potentials=[1.4, .6],
                         sound_energy=1., phonon_cutoff=.5, temperature=.15,
                         contact_grid=GRID.tolist(),
-                        band='Range between medium and fine grids; not a statistical interval or rigorous error bound.',
+                        band='Range between medium and fine grids.',
                         units='contact hopping in t; integrated response time in hbar/t')
         (DATA/'contact_sweep_parameters.json').write_text(json.dumps(metadata, indent=2)+'\n')
-    validate()
+    check()
 
 
 if __name__ == '__main__':

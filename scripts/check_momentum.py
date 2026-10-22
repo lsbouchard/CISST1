@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate and render stored finite-q calculations; compute independent controls."""
+"""Check and render stored finite-q calculations; compute independent controls."""
 from dataclasses import replace
 from pathlib import Path
 import argparse
@@ -72,7 +72,7 @@ def small_noise():
     write('small_noise.csv',values)
 
 
-def validate(fresh=True):
+def check(fresh=True):
     metadata = json.loads((DATA/'parameters.json').read_text())
     for name,digest in metadata['source_hashes'].items():
         assert hashlib.sha256((ROOT/'scripts'/name).read_bytes()).hexdigest()==digest,name
@@ -150,4 +150,4 @@ if __name__=='__main__':
         if args.render:
             from benchmark_momentum import render
             render()
-        validate(fresh=not args.quick)
+        check(fresh=not args.quick)

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Static helical Rashba completion and quantitative trajectory validity tests.
+"""Static helical Rashba Hamiltonian and orbital-recoil scales.
 
 Quantum matrices are H/hbar [1/s], p_phi/hbar and Q/hbar (dimensionless).
-The Fourier truncation is an operator check, not a two-lead scattering model.
+The orbital basis is truncated in angular Fourier modes.
 """
 from dataclasses import replace
 import json
@@ -11,7 +11,7 @@ from hahn_transport import Helix, SY, SZ
 from generate_figures import HBAR, KB, GAMMA_E_ABS, N_TURN
 from reciprocal_device import ROOT, METADATA, plt, write_csv
 
-ELECTRON_MASS = 9.1093837139e-31  # CODATA 2022 [kg]; illustrative m_* only.
+ELECTRON_MASS = 9.1093837139e-31  # CODATA 2022 electron mass [kg].
 
 
 def fourier_operators(cutoff, hbar_over_inertia, zeta, pitch_ratio, chi=1):
@@ -69,8 +69,8 @@ def common_momentum_polarization(ell, time, model=Helix()):
 
     The sign of p_phi follows model.rotation; Q/hbar=p_phi/hbar+/-1/2.
     Mean traversal rotation magnitude is held fixed as ell changes.
-    The fluctuating Rashba coefficient, not g, is the same in both sectors.
-    This returns spin at fixed time, not a spin-resolved transmission flux.
+    Both sectors share the same fluctuating Rashba coefficient.
+    Returns physical spin polarization at fixed time.
     """
     if not np.isfinite(ell) or ell <= 0 or ell == .5:
         raise ValueError("positive orbital action, excluding the zero-gap sector at ell=1/2, required")
@@ -119,7 +119,7 @@ def example_data():
             quantum.append(dict(orbital_action_over_hbar=ell, time_omega_c=time,
                                 common_momentum_Pz=exact, trajectory_Pz=trajectory,
                                 absolute_difference=abs(exact-trajectory)))
-    summary = dict(status="conditional bulk quantum completion; no reservoir transmission fit",
+    summary = dict(status="bulk helical Rashba model",
                    constants=dict(hbar_J_s=HBAR, kB_J_per_K=KB, gamma_e_abs_per_s_T=GAMMA_E_ABS,
                                   steps_per_turn=N_TURN, illustrative_mass_kg=ELECTRON_MASS),
                    illustrative_geometry=dict(radius_m=radius, pitch_m=pitch, inertia_kg_m2=inertia),
@@ -153,7 +153,7 @@ def main():
                    [r["orbital_action_over_hbar"] for r in scales], color="#287c83")
     axes[1].axhline(1, color=".5", ls="--")
     axes[1].axvline(1e13, color=".5", ls=":")
-    axes[1].set(xlabel=r"Assumed step rate $R_{\rm hop}$ (s$^{-1}$)",
+    axes[1].set(xlabel=r"Step rate $R_{\rm hop}$ (s$^{-1}$)",
                 ylabel=r"Orbital action $I_h|\Omega|/\hbar$",
                 title=r"(b) Orbital action ($m_*=m_e$)")
     fig.savefig(ROOT/"figures/fig_alignment_validity.pdf", metadata=METADATA)

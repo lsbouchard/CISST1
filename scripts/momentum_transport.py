@@ -3,8 +3,8 @@
 
 Energy unit t, time hbar/t. The lattice has D=2*N physical-spin states.
 The phonon covariance is fixed and its coherent displacement is clamped to
-zero. No Hartree displacement or phenomenological spin-relaxation rate is
-added. Response arrays are complex and must NOT be Hermitian-projected.
+zero. Self-energies contain the Fock contribution. Response arrays are general
+complex matrices.
 """
 from dataclasses import dataclass
 import numpy as np
@@ -146,8 +146,8 @@ def solve_momentum(model=None, bath=None, energies=None, sound_energy=1.,
 def spin_response(solution, omega, vertex=True, tolerance=1e-10, max_iterations=200, mixing=.8):
     """Response to delta H=-h*sigma_z/2 * exp(-i*omega*t), h in energy units.
 
-    Returns d<sigma_z>/dh and drain d(sigma_z flux)/dh from the SAME Fock
-    functional. `vertex=False` is a diagnostic frozen-self-energy bubble.
+    Returns d<sigma_z>/dh and drain d(sigma_z flux)/dh from the same Fock
+    functional. `vertex=False` gives the frozen-self-energy bubble.
     Two-energy objects have arguments (E+omega,E). Frequencies are grid multiples.
     """
     s = solution
@@ -157,8 +157,8 @@ def spin_response(solution, omega, vertex=True, tolerance=1e-10, max_iterations=
         raise ValueError("nonnegative response frequency must be a grid multiple")
     spin = np.kron(np.eye(s.model.sites), SZ)
     drive = -spin/2
-    # Both legs must retain the entire occupied spectrum, including E near
-    # mu-omega. Padding also evaluates the causal real self-energy tails.
+    # Both energy legs include the occupied spectrum near mu-omega;
+    # padding includes the causal real self-energy tails.
     pad = lambda a: np.pad(a, ((offset, offset), (0, 0), (0, 0)))
     grid = s.energies[0]+spacing*np.arange(-offset, len(s.energies)+offset)
     gn, gp = pad(s.occupied), pad(s.empty)

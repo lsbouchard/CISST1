@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Model-misspecification, dynamic-reduction, and electrical-load calculations.
 
-All parameter sets are synthetic reference units, not experimental estimates.
+Parameter sets use dimensionless reference units.
 """
 import json
 import numpy as np
@@ -148,7 +148,7 @@ def main():
         w = [r['omega'] for r in selected]
         label = rf"$\kappa_R/\kappa_L={ratio:g}$"
         ax[0].loglog(w, [r['common_abs'] for r in selected], color=colors[i], label=label)
-        # Exact symmetry is shown as zero, not as solver roundoff.
+        # The symmetry-forbidden response vanishes exactly.
         values = np.zeros(len(w)) if ratio == 1 else [r['differential_over_common'] for r in selected]
         ax[1].semilogx(w, values, color=colors[i], label=label)
     ax[0].set(xlabel=r"Frequency $\omega/\Gamma$", ylabel="Common inverse response",

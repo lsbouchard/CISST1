@@ -96,7 +96,7 @@ def main():
                 write_csv('response.csv',spectra)
                 print(key,cache[key]['susceptibility_real'],flush=True)
         write_csv('response.csv',spectra)
-    metadata = dict(status='synthetic finite-q Fock SCBA and consistent two-energy response; not a material fit',
+    metadata = dict(status='finite-q Fock SCBA and two-energy response',
                     model=asdict(base),phonon_mean='clamped to zero; Hartree diagram excluded in dc and response',
                     units='energy t; time hbar/t; particle flux t/hbar; spin flux hbar/2 times sigma flux',
                     source_hashes=fingerprint,steady_rows=len(steady),response_rows=len(spectra))

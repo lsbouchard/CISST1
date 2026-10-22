@@ -53,7 +53,7 @@ class AlignmentEnvelopeTests(unittest.TestCase):
         self.assertEqual(d, 0)
         self.assertEqual(d/c*maximum(.1)[1], 0)
 
-    def test_validation(self):
+    def test_checks(self):
         for bad in [0, -1, np.nan, np.inf]:
             with self.assertRaises(ValueError):
                 maximum(bad)

@@ -3,10 +3,6 @@
 Code for *Bath-Controlled Barnett Alignment in Chiral Transport*, by
 Mohamad Niknam and Louis-S. Bouchard.
 
-Calculation/plotting code and tests only. No saved results, manuscript, internal
-notes, or exploratory material-study archive is required. Model inputs are
-specified in the scripts.
-
 ## Install
 
 Use Python 3.12 or later. Run from the repository root:
@@ -23,30 +19,17 @@ python -m pip install -r requirements.txt
 make reproduce PYTHON=python
 ```
 
-This calculates the model results, generates all 18 PDF figure files used in
-the paper (plus the diffusion-landscape diagnostic), and runs numerical checks.
-It writes CSV/JSON data to `data/`, plots to `figures/`, LaTeX tables to `tables/`,
-and restart checkpoints to `build/`. These generated directories are ignored
-by Git. No downloaded data or electronic-structure installation is needed.
+Generates the paper's 18 PDF figure files and the diffusion-landscape plot.
+CSV/JSON files are written to `data/`, plots to `figures/`, LaTeX tables to
+`tables/`, and restart files to `build/`. Model parameters are specified in
+the scripts. Transport calculations resume from matching restart files.
 
-The finite-channel SCBA and frequency-response calculations are substantially
-slower than the other figures; allow hours, depending on hardware. One
-BLAS/OpenMP thread is used by default to avoid oversubscribing small matrices.
-Rerun the same command after interruption: compatible transport checkpoints
-are reused. Use a fresh checkout for a completely uncached calculation.
-
-For a shorter check excluding the Figure 9 transport scan:
+Individual targets:
 
 ```sh
-make quick PYTHON=python
-```
-
-Other commands:
-
-```sh
-make test PYTHON=python        # mathematical and solver regression tests
-make transport PYTHON=python   # Figure 9, including the 15-point contact sweep
-make validate PYTHON=python    # check results after complete regeneration
+make figures PYTHON=python     # figures other than Figure 9
+make transport PYTHON=python   # Figure 9 and its 15-point contact sweep
+make test PYTHON=python        # unit tests
 ```
 
 ## Figure Sources
@@ -67,16 +50,7 @@ make validate PYTHON=python    # check results after complete regeneration
 | 16 | `robustness.py` |
 | 17 | `spectral_tests.py` |
 
-`momentum_transport.py` is the finite-channel solver; `junction_transport.py`
-supplies shared operators. `momentum_scattering.py` supplies independent
-scattering controls. `kramers_hopping.py` checks doublet symmetry. The older
-junction benchmark supports a solver regression test.
-
-## Interpretation
-
-These are specified theoretical models, not material-specific fits to Sun's
-polymer. Physical spin, Kramers pseudospin, and orbital/mechanical angular
-momentum are distinct. A Hanle-fit time is not automatically a population T1.
-Figure 9 shading compares two numerical grids, not statistical confidence
-limits. Validation uses tolerances because BLAS/platform differences can change
-the final digits. Do not edit generated numerical values by hand.
+`momentum_transport.py` contains the finite-channel solver;
+`junction_transport.py` supplies shared operators. `momentum_scattering.py`
+contains the multichannel scattering calculation. `kramers_hopping.py`
+contains the single-doublet hopping model.
