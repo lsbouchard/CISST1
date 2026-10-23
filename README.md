@@ -46,11 +46,13 @@ make test PYTHON=python        # unit tests
 | 9 | `benchmark_momentum.py`, `contact_sweep.py`, `plot_momentum_contacts.py` |
 | 10-11, 13 | `generate_figures.py` |
 | 12 | `solve_contact_transparency.py` |
-| 14-15 | `reciprocal_device.py` |
-| 16 | `robustness.py` |
+| 14-16 | `robustness.py` |
 | 17 | `spectral_tests.py` |
 
 `momentum_transport.py` contains the finite-channel solver;
 `junction_transport.py` supplies shared operators. `momentum_scattering.py`
 contains the multichannel scattering calculation. `kramers_hopping.py`
 contains the single-doublet hopping model.
+
+`alignment_protocols.py` generates the active-turn requirements table,
+paired-preparation dynamics, and resonant thermal-state comparison.

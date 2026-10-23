@@ -23,6 +23,7 @@ figures:
 	$(PYTHON) scripts/alignment_bounds.py
 	$(PYTHON) scripts/spatial_bath.py
 	$(PYTHON) scripts/alignment_memory.py
+	$(PYTHON) scripts/alignment_protocols.py
 
 transport:
 	$(PYTHON) scripts/benchmark_momentum.py --resume

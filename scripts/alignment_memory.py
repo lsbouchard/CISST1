@@ -28,7 +28,7 @@ def vec(matrix):
 
 
 def lindblad(hamiltonian, jumps):
-    """Column-vectorized generator, Hamiltonian/hbar and jumps in rate units."""
+    """Column-vectorized generator; H/hbar [1/time], jumps [1/sqrt(time)]."""
     h=sparse.csc_matrix(hamiltonian); identity=sparse.eye(h.shape[0], format='csc')
     result=-1j*(sparse.kron(identity,h)-sparse.kron(h.T,identity))
     for jump in jumps:
