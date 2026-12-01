@@ -39,6 +39,7 @@ class Junction:
     lead_hopping: float = 2.
     contact_left: float = 1.
     contact_right: float = 1.
+    winding: bool = True
 
     def __post_init__(self):
         values = [self.step, self.t, self.zeta, self.pitch_ratio, self.eta,
@@ -62,6 +63,8 @@ class Junction:
         for j in range(self.sites-1):
             a, b = slice(2*j, 2*j+2), slice(2*j+2, 2*j+4)
             vertex = -.5j*self.t*self.step*(A[j]+A[j+1])/2
+            if not self.winding:
+                vertex = -.5j*self.t*self.step*(-np.cos(self.step/2)*SY+self.chi*self.pitch_ratio*SZ)
             derivative[a, b], derivative[b, a] = vertex, vertex.conj().T
             H[a, b] = -self.t*IDENTITY+self.zeta*vertex
             H[b, a] = H[a, b].conj().T

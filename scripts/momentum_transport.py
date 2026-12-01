@@ -86,6 +86,7 @@ class MomentumKernel:
 @dataclass
 class MomentumSolution(Solution):
     kernel: MomentumKernel
+    stationary_hamiltonian: np.ndarray
 
     def observables(self):
         obs = super().observables()
@@ -112,6 +113,7 @@ def solve_momentum(model=None, bath=None, energies=None, sound_energy=1.,
     H, _ = model.operators()
     spin = np.kron(np.eye(model.sites), SZ)
     H = H-field*spin/2
+    physical_hamiltonian = H
     lead_R, gamma = model.embeddings(energies)
     if basis is not None:
         H, lead_R, gamma = (adjoint(basis)@a@basis for a in [H, lead_R, gamma])
@@ -140,7 +142,8 @@ def solve_momentum(model=None, bath=None, energies=None, sound_energy=1.,
         kernel = MomentumKernel(model, bath, spacing, sound_energy)
     return MomentumSolution(model, bath, energies, chemical_potentials, temperature,
                             'fermi', gr, gn, gp, lead_R, lead_in, lead_out,
-                            sr, si, so, np.zeros_like(H), iteration, float(residual), kernel)
+                            sr, si, so, np.zeros_like(H), iteration, float(residual), kernel,
+                            physical_hamiltonian)
 
 
 def spin_response(solution, omega, vertex=True, tolerance=1e-10, max_iterations=200, mixing=.8):
@@ -169,13 +172,14 @@ def spin_response(solution, omega, vertex=True, tolerance=1e-10, max_iterations=
                   else np.where(grid < mu, 1., np.where(grid == mu, .5, 0.))
                   for mu in s.chemical_potentials])
     lead_in = f[:, :, None, None]*lead_gamma
-    gr = np.linalg.inv(grid[:, None, None]*np.eye(len(spin))-s.model.operators()[0]-lead_R.sum(axis=0)-sr)
+    H = s.stationary_hamiltonian
+    gr = np.linalg.inv(grid[:, None, None]*np.eye(len(spin))-H-lead_R.sum(axis=0)-sr)
     ga = adjoint(gr)
     # The shifted Green function is evaluated from Dyson, including outside
     # the stored spectral window. Lead embeddings there still have real tails.
     lead_plus, _ = s.model.embeddings(grid+omega)
     gr_plus = np.linalg.inv((grid+omega)[:, None, None]*np.eye(len(spin))-
-                            s.model.operators()[0]-lead_plus.sum(axis=0)-shifted(sr, offset))
+                            H-lead_plus.sum(axis=0)-shifted(sr, offset))
     ga_plus = adjoint(gr_plus)
     gn_plus, gp_plus = shifted(gn, offset), shifted(gp, offset)
     di, do, dr, da = (np.zeros_like(gn) for _ in range(4))
@@ -207,7 +211,6 @@ def spin_response(solution, omega, vertex=True, tolerance=1e-10, max_iterations=
                           shifted(si, offset)@dga+di@ga-
                           dgr@si-gr_plus@di)
     bath_collision = integrate(bath_collision)
-    H = s.model.operators()[0]
     commutator = -1j*(H@density-density@H+drive@s.density-s.density@drive)
     continuity = -1j*omega*density-commutator-sum(lead_collision)-bath_collision
     return dict(omega=float(omega), susceptibility=complex(np.trace(spin@density)),

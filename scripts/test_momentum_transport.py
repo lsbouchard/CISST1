@@ -78,6 +78,21 @@ class MomentumTests(unittest.TestCase):
         expected = -(plus.observables()['spin_sigma_into_right']-minus.observables()['spin_sigma_into_right'])/(2*h)
         self.assertAlmostEqual(response['drain_spin_response'].real, expected, delta=2e-8)
 
+    def test_finite_field_response(self):
+        h = 1e-4
+        for field in (.3,.6):
+            solve = lambda b: solve_momentum(self.model,self.bath,self.grid,field=b)
+            s = solve(field)
+            plus,minus = solve(field+h),solve(field-h)
+            dc = spin_response(s,0)
+            np.testing.assert_allclose(dc['density'],(plus.density-minus.density)/(2*h),atol=2e-8)
+            drain = -(plus.observables()['spin_sigma_into_right']-minus.observables()['spin_sigma_into_right'])/(2*h)
+            self.assertAlmostEqual(dc['drain_spin_response'].real,drain,delta=2e-8)
+            self.assertLess(spin_response(s,.1)['continuity_norm'],2e-8)
+        basis = np.kron(np.eye(self.model.sites),np.array([[1,1],[1,-1]])/np.sqrt(2))
+        rotated = solve_momentum(self.model,self.bath,self.grid,field=field,basis=basis)
+        np.testing.assert_allclose(spin_response(rotated,.1)['density'],spin_response(s,.1)['density'],atol=2e-10)
+
     def test_ac_continuity_and_vertex_linearity(self):
         for omega in [.1,.5,2.,8.]:
             response = spin_response(self.s,omega)

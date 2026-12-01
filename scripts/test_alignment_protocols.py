@@ -9,10 +9,21 @@ from alignment_bounds import maximum, response
 from alignment_memory import MemoryMode, vec
 from alignment_protocols import (constrained_maximum, required_budget,
     paired_observables, memory_preparations, interacting_gibbs_alignment,
-    coherent_thermal_alignment)
+    coherent_thermal_alignment, variable_budget)
 
 
 class AlignmentProtocols(unittest.TestCase):
+    def test_variable_optimum_schedule(self):
+        y=1.38
+        p=np.tanh(y)-y/np.cosh(y)**2
+        duration=2*np.log(np.cosh(y))
+        def rhs(u,state):
+            x=np.arccosh(np.exp(u/2))
+            return [np.tanh(x)-state[0],x]
+        measured=solve_ivp(rhs,(0,duration),[0.,0.],rtol=1e-10,atol=1e-12).y[:,-1]
+        np.testing.assert_allclose(measured,[p,variable_budget(p)],rtol=1e-9)
+        self.assertLess(measured[1],required_budget(p))
+
     def test_inverse_envelope(self):
         for target in (.01, .1, .5, .9, .99):
             budget = required_budget(target)

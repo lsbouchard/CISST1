@@ -1,6 +1,7 @@
 """Exposure requirements, paired preparations, and resonant Gibbs alignment."""
 import numpy as np
 from scipy.optimize import brentq
+from scipy.integrate import quad
 from scipy.special import logsumexp
 from scipy.sparse.linalg import expm_multiply
 
@@ -40,6 +41,14 @@ def paired_observables(plus, minus, preparation=1.0):
         raise ValueError('Preparation magnitude must lie in (0,1]')
     plus, minus = np.broadcast_arrays(plus, minus)
     return (plus + minus) / 2, (plus - minus) / (2 * preparation)
+
+
+def variable_budget(p):
+    """Least dimensionless absolute winding at bounded aligning rate."""
+    if not 0 < p < 1:
+        raise ValueError("normalized target must lie in (0,1)")
+    y=brentq(lambda x: np.tanh(x)-x/np.cosh(x)**2-p,0.,30.)
+    return 2*quad(lambda x: x*np.tanh(x),0.,y)[0]
 
 
 def memory_preparations(mode, times, preparation=1.0):
@@ -92,6 +101,10 @@ def main():
         rows.append(dict(target=p, exposure_budget=budget, optimal_gap=gap,
                          attained=value, turns_300K_70ps=turns))
     write_csv('alignment_requirements.csv', rows)
+    scale=np.pi*HBAR*(78/10.5)/(KB*300)*1e12
+    write_csv('dna_exposure.csv',[dict(p=p,constant_ceiling_ps=scale/required_budget(p),
+                                      variable_ceiling_ps=scale/variable_budget(p))
+                                  for p in (.513,.572,.631)])
     (ROOT/'tables/alignment_requirements.tex').write_text(
         '\\begin{tabular}{rrrr}\n'
         '$p$ & $\\mathcal C_p$ & $x_{\\rm opt}$ & $N_{\\min}$\\\\\n'

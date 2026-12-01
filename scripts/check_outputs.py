@@ -458,12 +458,15 @@ def check_figure_files(skip_transport=False):
         "fig_thermal_alignment_bound.pdf",
         "fig_spatial_bath.pdf",
         "fig_momentum_transport.pdf",
+        "fig_winding_transfer.pdf",
         "fig_alignment_memory.pdf",
     }
     actual = {path.name for path in FIGURES.glob("*.pdf")}
     if skip_transport:
         expected.discard("fig_momentum_transport.pdf")
         actual.discard("fig_momentum_transport.pdf")
+        expected.discard("fig_winding_transfer.pdf")
+        actual.discard("fig_winding_transfer.pdf")
     if actual != expected:
         raise AssertionError(f"figure set differs: actual={sorted(actual)}")
     for filename in expected:

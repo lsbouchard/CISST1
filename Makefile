@@ -26,6 +26,8 @@ figures:
 	$(PYTHON) scripts/alignment_protocols.py
 
 transport:
+	$(PYTHON) scripts/winding_transfer.py
+	$(PYTHON) scripts/winding_transfer.py --reservoirs
 	$(PYTHON) scripts/benchmark_momentum.py --resume
 	$(PYTHON) scripts/check_momentum.py --calculate-controls
 	$(PYTHON) scripts/contact_sweep.py --calculate
