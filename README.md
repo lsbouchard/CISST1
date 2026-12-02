@@ -29,6 +29,7 @@ Individual targets:
 ```sh
 make figures PYTHON=python     # figures other than Figures 9 and 10
 make transport PYTHON=python   # reservoir and prepared-beam transport
+make long-helix PYTHON=python  # long-channel spin, charge and population times
 make test PYTHON=python        # unit tests
 ```
 
@@ -64,3 +65,16 @@ currents with the full reference phonon spectrum.
 
 `alignment_protocols.py` generates the active-turn requirements table,
 paired-preparation dynamics, and resonant thermal-state comparison.
+
+`long_helix_sweep.py resolution` generates the DNA-length table. Energies are
+in meV and times in ps. `T1_beam_e_ps` is the e-folding time of the difference
+of opposite dressed populations prepared in the incident orbital distribution;
+`transit_R_ps` is the mean first-passage time conditional on transmission.
+`P0`, `D22`, and `T` are fractions. The `time` calculation writes the full
+population contrast and physical axial spin versus time. `long_helix_discrete.py`
+extends the original finite two-oscillator scattering calculation at fixed
+bond and contact parameters.
+
+`python scripts/long_helix_sweep.py strain` calculates the fixed-twist
+longitudinal-strain vertices and their spin and charge response. The scalar
+and spin-dependent vertices act on the same normal coordinate.

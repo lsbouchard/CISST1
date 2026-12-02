@@ -3,11 +3,11 @@ export OMP_NUM_THREADS = 1
 export OPENBLAS_NUM_THREADS = 1
 export MKL_NUM_THREADS = 1
 
-.PHONY: all reproduce quick figures transport check test
+.PHONY: all reproduce quick figures transport long-helix check test
 .NOTPARALLEL:
 all: reproduce
 
-reproduce: figures transport check
+reproduce: figures transport long-helix check
 
 figures:
 	$(PYTHON) scripts/generate_figures.py
@@ -36,6 +36,15 @@ transport:
 
 quick: figures test
 	$(PYTHON) scripts/check_outputs.py --skip-transport
+
+long-helix:
+	$(PYTHON) scripts/long_helix_sweep.py acoustic
+	$(PYTHON) scripts/long_helix_sweep.py resolution
+	$(PYTHON) scripts/long_helix_sweep.py sensitivity
+	$(PYTHON) scripts/long_helix_sweep.py time
+	$(PYTHON) scripts/long_helix_sweep.py strain
+	$(PYTHON) scripts/long_helix_discrete.py
+	$(PYTHON) scripts/long_helix_discrete.py --levels 5 --order 96 --out data/long_helix_discrete_refined.csv
 
 test:
 	$(PYTHON) -m unittest discover -s scripts -p 'test_*.py'
