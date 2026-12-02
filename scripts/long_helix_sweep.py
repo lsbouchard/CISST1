@@ -41,9 +41,9 @@ def strain_vertex(p, mass_da=660., poisson=.5):
 
 def table(rows,dest):
     ref=max(int(r["nk"]) for r in rows)
-    lines=[r"\begin{table}[t]",r"\caption{Dressed-population and transmitted flight times (ps), outgoing polarization $P(0)$, retained contrast $D_{22}$ and charge yield $T(0)$ (last three in percent). The zone-edge spin-phonon vertex $g$ is in meV.}",
+    lines=[r"\begin{table}[t]",r"\caption{Branch-contrast decay time $\tau_{\rm br}$ and mean transmitted flight time $\tau_R$ (ps), outgoing polarization $P(0)$, retained contrast $D_{22}$ and charge yield $T(0)$ (last three in percent). The zone-edge spin-phonon vertex $g$ is in meV.}",
            r"\label{tab:long_helix}",r"\begin{ruledtabular}",r"\begin{tabular}{rrrrrrr}",
-           r"$N_{\rm bp}$ & $g$ & $T_1^{\rm beam}$ & $\tau_R$ & $P(0)$ & $D_{22}$ & $T(0)$\\",r"\hline"]
+           r"$N_{\rm bp}$ & $g$ & $\tau_{\rm br}$ & $\tau_R$ & $P(0)$ & $D_{22}$ & $T(0)$\\",r"\hline"]
     for row in rows:
         if int(row["nk"])!=ref: continue
         g,t1,tr,p,d,t=(float(row[k]) for k in ("g","T1_beam_e_ps","transit_R_ps","P0","D22","T"))

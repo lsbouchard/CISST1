@@ -67,7 +67,7 @@ currents with the full reference phonon spectrum.
 paired-preparation dynamics, and resonant thermal-state comparison.
 
 `long_helix_sweep.py resolution` generates the DNA-length table. Energies are
-in meV and times in ps. `T1_beam_e_ps` is the e-folding time of the difference
+in meV and times in ps. The CSV field `T1_beam_e_ps` denotes the branch-contrast time in Table V: the e-folding time of the difference
 of opposite dressed populations prepared in the incident orbital distribution;
 `transit_R_ps` is the mean first-passage time conditional on transmission.
 `P0`, `D22`, and `T` are fractions. The `time` calculation writes the full
